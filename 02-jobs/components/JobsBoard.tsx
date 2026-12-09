@@ -1,15 +1,26 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
-import type { Job } from "@/lib/types";
+import { useEffect, useMemo, useRef, useState } from "react";
+import type { BoardJob } from "@/lib/types";
 import { matchesHub } from "@/lib/match";
+
+const REFRESH_COOLDOWN_MS = 60_000;
+
+const desks = [
+  { label: "All Roles", value: "all" },
+  { label: "Software", value: "software" },
+  { label: "AI / ML", value: "ml" },
+  { label: "Electrical", value: "electrical" },
+  { label: "Frontend", value: "frontend" },
+  { label: "Backend / Infra", value: "backend" },
+];
 
 function when(iso: string) {
   return iso.slice(0, 10);
 }
 
-function where(job: Job) {
+function where(job: BoardJob) {
   if (job.remote && job.location) return `Remote · ${job.location}`;
   if (job.remote) return "Remote";
   return job.location || "On-site";
@@ -20,7 +31,7 @@ export function JobsBoard({
   emptyNote,
   keywords,
 }: {
-  initial: Job[];
+  initial: BoardJob[];
   emptyNote?: string;
   keywords?: string[];
 }) {
@@ -34,6 +45,7 @@ export function JobsBoard({
   const [selectedDesk, setSelectedDesk] = useState<string>("all");
   const [showSavedOnly, setShowSavedOnly] = useState(false);
   const [savedJobIds, setSavedJobIds] = useState<string[]>([]);
+  const refreshedAt = useRef(0);
 
   // Load and listen to saved jobs
   useEffect(() => {
@@ -67,30 +79,31 @@ export function JobsBoard({
     }
   }
 
-  const desks = [
-    { label: "All Roles", value: "all" },
-    { label: "Software", value: "software" },
-    { label: "AI / ML", value: "ml" },
-    { label: "Electrical", value: "electrical" },
-    { label: "Frontend", value: "frontend" },
-    { label: "Backend / Infra", value: "backend" },
-  ];
-
   async function refresh() {
+    const now = Date.now();
+    const elapsed = now - refreshedAt.current;
+    if (elapsed < REFRESH_COOLDOWN_MS) {
+      const wait = Math.ceil((REFRESH_COOLDOWN_MS - elapsed) / 1000);
+      setStatus(`Cached snapshot is current. Refresh unlocks in ${wait}s.`);
+      return;
+    }
+    refreshedAt.current = now;
     setPending(true);
-    setStatus("Refreshing from public APIs…");
+    setStatus("Reading the cached snapshot…");
     try {
       const response = await fetch("/api/jobs/live");
-      const payload = (await response.json()) as { jobs: Job[]; fetchedAt: string; count: number };
+      if (!response.ok) throw new Error("snapshot unavailable");
+      const payload = (await response.json()) as { jobs: BoardJob[]; fetchedAt: string; count: number };
       const next = keywords?.length
         ? payload.jobs.filter((job) => matchesHub(job, keywords))
         : payload.jobs;
       setJobs(next);
       setStatus(
-        `${next.length} listings · fetched ${new Date(payload.fetchedAt).toLocaleTimeString()}`,
+        `${next.length} listings · snapshot ${new Date(payload.fetchedAt).toLocaleTimeString()}`,
       );
     } catch {
-      setStatus("Refresh failed. The table below is the last successful server fetch.");
+      refreshedAt.current = 0;
+      setStatus("Refresh failed. The table below is the last snapshot already on this page.");
     } finally {
       setPending(false);
     }

@@ -3,13 +3,13 @@ import { Faq } from "@/components/faq";
 import { JsonLd } from "@/components/chrome";
 import { careerPages } from "@/data/career";
 import { hubs } from "@/data/hubs";
-import { fetchLiveJobs } from "@/lib/jobs";
+import { fetchLiveJobs, toBoardJob } from "@/lib/jobs";
 import { itemListJsonLd } from "@/lib/jsonld";
 import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { JobsBoard } from "@/components/JobsBoard";
 
-export const revalidate = 86400;
+export const revalidate = 7200;
 
 export const metadata = pageMeta({
   title: "Live software jobs",
@@ -46,8 +46,9 @@ export default async function Home() {
             We index software, machine learning, and electrical engineering roles directly from authoritative
             developer feeds (Remote OK, Himalayas, and Arbeitnow). We strip out recruiter bloat, enforce
             strict 30-day freshness expiries, and link directly to original employer application pages. We
-            never harvest resumes, sell applicant data, or scrape spam boards. When you search or refresh
-            the live board, our server queries verified developer endpoints in real time.
+            never harvest resumes, sell applicant data, or scrape spam boards. Search, desk tabs, and the
+            remote toggle run in the browser. Refresh reads the same cached snapshot these pages use, rebuilt
+            every few hours from those feeds.
           </p>
           <p>
             <Link className="stamp" href="/jobs">
@@ -77,7 +78,7 @@ export default async function Home() {
         </aside>
       </div>
       <h2>Latest from the wires</h2>
-      <JobsBoard initial={preview} />
+      <JobsBoard initial={preview.map(toBoardJob)} />
       <Faq
         items={[
           {

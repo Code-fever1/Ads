@@ -17,8 +17,24 @@ export type Job = {
   postedAt: string;
   expiresAt: string | null;
   tags: string[];
-  seniority: string;
 };
+
+/** Fields the live board actually renders. Descriptions stay on the job page only. */
+export type BoardJob = Pick<
+  Job,
+  | "id"
+  | "title"
+  | "company"
+  | "location"
+  | "remote"
+  | "salary"
+  | "excerpt"
+  | "applyUrl"
+  | "sourceLabel"
+  | "sourceHome"
+  | "postedAt"
+  | "tags"
+>;
 
 export type Hub = {
   slug: string;

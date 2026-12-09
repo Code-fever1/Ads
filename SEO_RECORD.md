@@ -86,7 +86,7 @@ Duplicate from Kiln, then change names/domains:
 
 - **Niche**: Software jobs aggregator (electrical/embedded is a supporting filter when feeds match)
 - **Live**: yes
-- **Shipped**: `pageMeta` + canonicals, JobPosting / ItemList / Article / Breadcrumb, OG/Twitter + `opengraph-image`, robots, sitemap (includes live `/job/[id]`), `/feed.xml`, `/llms.txt`, AdSense, Privacy + Ads footer, software-first titles, 301 `/electrical-jobs` → `/electrical-engineer-jobs`, `revalidate = 86400` (24h) across all live routes and API fetches to protect Vercel free-plan ISR budget, Google Tag Manager `GTM-MHVKR5DM` (shared with the hub, cookie domain `toolfolio.page`)
+- **Shipped**: `pageMeta` + canonicals, JobPosting / ItemList / Article / Breadcrumb, OG/Twitter + `opengraph-image` (`force-static`), robots (disallow `/api/` and `/*?*`, AI crawlers included), sitemap from the cached job snapshot (`revalidate = 21600`), `/feed.xml`, `/llms.txt`, AdSense, Privacy + Ads footer, software-first titles, 301 `/electrical-jobs` → `/electrical-engineer-jobs`, public pages `revalidate = 7200`, one `unstable_cache` snapshot (`revalidate: 14400`, ≤100 normalized jobs; HTML stripped once), `/api/jobs/live` serves that snapshot with `s-maxage=3600`, Google Tag Manager `GTM-MHVKR5DM` (shared with the hub, cookie domain `toolfolio.page`)
 - **Search Console**:
   - [x] URL-prefix property: `https://rolepaper.toolfolio.page`
   - [x] Sitemap submitted: `https://rolepaper.toolfolio.page/sitemap.xml` — **Status: SUCCESS** (20 Sep 2026)

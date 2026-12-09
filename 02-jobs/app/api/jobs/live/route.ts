@@ -1,19 +1,20 @@
-import { fetchLiveJobs } from "@/lib/jobs";
+import { getJobSnapshot, toBoardJob } from "@/lib/jobs";
 
-export const revalidate = 86400;
+export const revalidate = 3600;
 
 export async function GET() {
-  const jobs = await fetchLiveJobs(100);
+  const snapshot = await getJobSnapshot();
+  const jobs = snapshot.jobs.map(toBoardJob);
   return Response.json(
     {
-      fetchedAt: new Date().toISOString(),
+      fetchedAt: snapshot.fetchedAt,
       count: jobs.length,
       jobs,
-      note: "Served by Rolepaper from public APIs. Not a scrape of Indeed or LinkedIn.",
+      note: "Cached Rolepaper snapshot of public APIs. Not a live upstream pull, and not a scrape of Indeed or LinkedIn.",
     },
     {
       headers: {
-        "Cache-Control": "public, s-maxage=86400, stale-while-revalidate=3600",
+        "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
       },
     },
   );

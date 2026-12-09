@@ -1,11 +1,11 @@
 import { JsonLd } from "@/components/chrome";
 import { Faq } from "@/components/faq";
 import { JobsBoard } from "@/components/JobsBoard";
-import { fetchLiveJobs } from "@/lib/jobs";
+import { fetchLiveJobs, toBoardJob } from "@/lib/jobs";
 import { itemListJsonLd } from "@/lib/jsonld";
 import { pageMeta } from "@/lib/seo";
 
-export const revalidate = 86400;
+export const revalidate = 7200;
 
 export const metadata = pageMeta({
   title: "Live 100 software and engineering jobs",
@@ -34,7 +34,7 @@ export default async function JobsPage() {
         for JobPosting details. Click Apply to leave Rolepaper. Remote OK listings include a follow
         link to Remote OK as their API terms require.
       </p>
-      <JobsBoard initial={jobs} />
+      <JobsBoard initial={jobs.map(toBoardJob)} />
       <Faq
         items={[
           {

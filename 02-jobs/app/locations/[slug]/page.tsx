@@ -4,13 +4,13 @@ import { JsonLd } from "@/components/chrome";
 import { Crumbs, Faq } from "@/components/faq";
 import { JobsBoard } from "@/components/JobsBoard";
 import { hubs } from "@/data/hubs";
-import { fetchLiveJobs, matchesHub } from "@/lib/jobs";
+import { fetchLiveJobs, matchesHub, toBoardJob } from "@/lib/jobs";
 import { breadcrumbJsonLd, hubListJsonLd } from "@/lib/jsonld";
 import { pageMeta } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export const revalidate = 86400;
+export const revalidate = 7200;
 
 const geoHubs = hubs.filter((hub) => hub.path.startsWith("/locations/"));
 
@@ -58,7 +58,7 @@ export default async function GeoPage({ params }: Props) {
         <p>{hub.intro}</p>
       </article>
       <JobsBoard
-        initial={jobs}
+        initial={jobs.map(toBoardJob)}
         keywords={hub.keywords}
         emptyNote="No open positions currently match this specific municipal filter in our live feed. Explore global remote roles or check back during the next feed cycle."
       />

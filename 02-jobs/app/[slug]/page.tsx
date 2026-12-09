@@ -6,13 +6,13 @@ import { Crumbs, Faq } from "@/components/faq";
 import { JobsBoard } from "@/components/JobsBoard";
 import { careerPages } from "@/data/career";
 import { hubs } from "@/data/hubs";
-import { fetchLiveJobs, matchesHub } from "@/lib/jobs";
+import { fetchLiveJobs, matchesHub, toBoardJob } from "@/lib/jobs";
 import { breadcrumbJsonLd, hubListJsonLd } from "@/lib/jsonld";
 import { pageMeta } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export const revalidate = 86400;
+export const revalidate = 7200;
 
 const roleHubs = hubs.filter((hub) => !hub.path.startsWith("/locations/"));
 
@@ -65,7 +65,7 @@ export default async function HubPage({ params }: Props) {
       </article>
 
       <JobsBoard
-        initial={jobs}
+        initial={jobs.map(toBoardJob)}
         keywords={hub.keywords}
         emptyNote="No active postings match this filter in the current feed window. Check back during daily updates or explore related categories below."
       />

@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next";
 
+export const dynamic = "force-static";
+
 const aiCrawlers = [
   "Googlebot",
   "Google-Extended",
@@ -20,8 +22,12 @@ const aiCrawlers = [
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
-      { userAgent: "*", allow: "/", disallow: ["/api/"] },
-      ...aiCrawlers.map((userAgent) => ({ userAgent, allow: "/" })),
+      { userAgent: "*", allow: "/", disallow: ["/api/", "/*?*"] },
+      ...aiCrawlers.map((userAgent) => ({
+        userAgent,
+        allow: "/",
+        disallow: ["/api/", "/*?*"],
+      })),
     ],
     sitemap: "https://rolepaper.toolfolio.page/sitemap.xml",
     host: "https://rolepaper.toolfolio.page",

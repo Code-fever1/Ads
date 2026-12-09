@@ -8,6 +8,8 @@ import { pageMeta } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
+export const revalidate = 7200;
+
 export function generateStaticParams() {
   return careerPages.map((page) => ({ slug: page.slug }));
 }

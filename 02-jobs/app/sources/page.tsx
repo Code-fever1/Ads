@@ -28,8 +28,8 @@ export default function SourcesPage() {
         <p>
           To expand engineering coverage for regional tech talent across Pakistan, the UAE, and Saudi
           Arabia, we also index public Applicant Tracking System (ATS) feeds directly from verified
-          software and hardware companies using Greenhouse, Lever, and Workable. Every opening is checked
-          hourly and automatically expires after 30 days to guarantee active status.
+          software and hardware companies using Greenhouse, Lever, and Workable. The live board is rebuilt
+          from those feeds every few hours, and listings older than 30 days are removed.
         </p>
       </article>
     </main>

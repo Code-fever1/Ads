@@ -10,7 +10,12 @@ import { pageMeta } from "@/lib/seo";
 
 type Props = { params: Promise<{ id: string }> };
 
-export const revalidate = 86400;
+export const revalidate = 7200;
+
+export async function generateStaticParams() {
+  const jobs = await fetchLiveJobs(100);
+  return jobs.map((job) => ({ id: job.id }));
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;

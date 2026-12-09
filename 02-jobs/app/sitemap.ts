@@ -1,13 +1,15 @@
 import type { MetadataRoute } from "next";
 import { careerPages } from "@/data/career";
 import { hubs } from "@/data/hubs";
-import { fetchLiveJobs } from "@/lib/jobs";
+import { getJobSnapshot } from "@/lib/jobs";
 import { absUrl } from "@/lib/site";
 
-export const revalidate = 86400;
+export const revalidate = 21600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const jobs = await fetchLiveJobs(100);
+  const snapshot = await getJobSnapshot();
+  const jobs = snapshot.jobs;
+  const updated = new Date(snapshot.fetchedAt);
   const staticPaths = [
     "/",
     "/jobs",
@@ -20,7 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...staticPaths.map((path) => ({
       url: absUrl(path),
-      lastModified: new Date(),
+      lastModified: updated,
       changeFrequency: "daily" as const,
       priority: path === "/" || path === "/jobs" ? 1 : 0.7,
     })),

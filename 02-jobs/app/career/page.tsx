@@ -2,6 +2,8 @@ import Link from "next/link";
 import { careerPages } from "@/data/career";
 import { pageMeta } from "@/lib/seo";
 
+export const revalidate = 7200;
+
 export const metadata = pageMeta({
   title: "Career desk for software engineers",
   description:
