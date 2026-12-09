@@ -12,6 +12,7 @@ Copy working patterns from `01-ai-tools` (Kiln). Do not invent a second SEO stac
 - Set `alternates.canonical: "/"` in `app/layout.tsx`. That canonicalizes every URL to the homepage. Each page sets its own canonical via `pageMeta`.
 - Inflate hub metrics. Kiln has **37** tool profiles. Rolepaper caps the live board at **100** software/ML jobs. Electrical is a supporting filter, not a full inventory.
 - Turn on Auto ads until AdSense status is **Ready**.
+- Put the AdSense snippet on `04-lottery` until a gambling-ads certification exists. An unlicensed lottery or betting subdomain on the same publisher ID can put `toolfolio.page` at risk. No `ads.txt` on that subdomain either.
 - Chase head terms: `jobs`, `job search`, `Indeed`, `ChatGPT` login, `electrician near me`.
 
 ## New folder / new site blueprint
@@ -52,13 +53,15 @@ Duplicate from Kiln, then change names/domains:
 
 **Hub** — brand/house only. It is not a ranking site.
 
+**Lotbook** — mid-tail definitions: what a parlay is, how lottery licensing works, decimal versus American odds. The site is a reference and is **not live**. Not “buy lottery tickets,” “best betting site,” or live odds.
+
 ---
 
 ## 1. Apex — toolfolio.page (`00-hub`)
 
 - **Niche**: Publisher hub
 - **Live**: yes
-- **Shipped**: metadata/`pageMeta`, Organization + WebSite JSON-LD, robots + AI crawlers, sitemap, `/llms.txt`, AdSense in `<head>`, **ads.txt**, `/privacy`, `/disclosure`, hub metrics match live inventory (37 tools, up to 100 jobs), intent pills hit real slugs (`/categories/coding`, `/frontend-developer-jobs`)
+- **Shipped**: metadata/`pageMeta`, Organization + WebSite JSON-LD, robots + AI crawlers, sitemap, `/llms.txt`, AdSense in `<head>`, **ads.txt**, `/privacy`, `/disclosure`, hub metrics match live inventory (37 tools, up to 100 jobs), intent pills hit real slugs (`/categories/coding`, `/frontend-developer-jobs`), Google Tag Manager `GTM-MHVKR5DM` with cookie domain `toolfolio.page` (same container on Kiln, Rolepaper, and Lotbook)
 - **Search Console**:
   - [x] URL-prefix property: `https://toolfolio.page`
   - [x] Sitemap submitted: `https://toolfolio.page/sitemap.xml` — **Status: SUCCESS** (20 Sep 2026)
@@ -70,7 +73,7 @@ Duplicate from Kiln, then change names/domains:
 
 - **Niche**: AI tools directory
 - **Live**: yes
-- **Shipped**: `pageMeta` + canonicals, SoftwareApplication / ItemList / FAQPage / Article / Breadcrumb, per-tool `opengraph-image`, robots, sitemap, `/feed.xml`, `/llms.txt`, 37 per-tool JSON profiles (`data/tools/*.json`) with structured `pricingTiers` & `>45d` stale amber warnings, 10 categories, 12 comparisons (including 3-way), 9 best-of rankings, 8 guides, static-only build (`force-static`), AdSense removed per Part A4 until traffic scales, GA4/GSC config placeholders in `lib/site.ts`, `/about`, `/contact`, `/privacy`, `/terms`, `/newsletter`, 301s for `/compare/cursor-vs-claude`, `/compare/cursor-vs-windsurf`, `/compare/chatgpt-vs-gemini`, `/compare/lovable-vs-bolt`, `/categories/code`, `/categories/ai-*`, `/best/best-*`, `/guides/*`, `/affiliate-disclosure`, `/submit-tool`
+- **Shipped**: `pageMeta` + canonicals, SoftwareApplication / ItemList / FAQPage / Article / Breadcrumb, per-tool `opengraph-image`, robots, sitemap, `/feed.xml`, `/llms.txt`, 37 per-tool JSON profiles (`data/tools/*.json`) with structured `pricingTiers` & `>45d` stale amber warnings, 10 categories, 12 comparisons (including 3-way), 9 best-of rankings, 8 guides, static-only build (`force-static`), AdSense removed per Part A4 until traffic scales, GA4/GSC config placeholders in `lib/site.ts`, Google Tag Manager `GTM-MHVKR5DM` (shared with the hub, cookie domain `toolfolio.page`), `/about`, `/contact`, `/privacy`, `/terms`, `/newsletter`, 301s for `/compare/cursor-vs-claude`, `/compare/cursor-vs-windsurf`, `/compare/chatgpt-vs-gemini`, `/compare/lovable-vs-bolt`, `/categories/code`, `/categories/ai-*`, `/best/best-*`, `/guides/*`, `/affiliate-disclosure`, `/submit-tool`
 - **Search Console**:
   - [x] URL-prefix property: `https://kiln.toolfolio.page`
   - [x] Sitemap submitted: `https://kiln.toolfolio.page/sitemap.xml` — **Status: SUCCESS** (20 Sep 2026)
@@ -83,7 +86,7 @@ Duplicate from Kiln, then change names/domains:
 
 - **Niche**: Software jobs aggregator (electrical/embedded is a supporting filter when feeds match)
 - **Live**: yes
-- **Shipped**: `pageMeta` + canonicals, JobPosting / ItemList / Article / Breadcrumb, OG/Twitter + `opengraph-image`, robots, sitemap (includes live `/job/[id]`), `/feed.xml`, `/llms.txt`, AdSense, Privacy + Ads footer, software-first titles, 301 `/electrical-jobs` → `/electrical-engineer-jobs`, `revalidate = 86400` (24h) across all live routes and API fetches to protect Vercel free-plan ISR budget
+- **Shipped**: `pageMeta` + canonicals, JobPosting / ItemList / Article / Breadcrumb, OG/Twitter + `opengraph-image`, robots, sitemap (includes live `/job/[id]`), `/feed.xml`, `/llms.txt`, AdSense, Privacy + Ads footer, software-first titles, 301 `/electrical-jobs` → `/electrical-engineer-jobs`, `revalidate = 86400` (24h) across all live routes and API fetches to protect Vercel free-plan ISR budget, Google Tag Manager `GTM-MHVKR5DM` (shared with the hub, cookie domain `toolfolio.page`)
 - **Search Console**:
   - [x] URL-prefix property: `https://rolepaper.toolfolio.page`
   - [x] Sitemap submitted: `https://rolepaper.toolfolio.page/sitemap.xml` — **Status: SUCCESS** (20 Sep 2026)
@@ -92,7 +95,17 @@ Duplicate from Kiln, then change names/domains:
     - `https://rolepaper.toolfolio.page/jobs` (Live classifieds board)
     - `https://rolepaper.toolfolio.page/remote-jobs` (Top remote role hub)
 
-## 4. Floor Price — TBD (`03-gaming-deals`)
+## 4. Lotbook — lottery.toolfolio.page (`04-lottery`)
+
+- **Niche**: Lottery and betting reference (one wagering niche; not mixed with jobs or AI tools)
+- **Live**: no — built, not deployed. Copy says legal approvals are still open. No tickets, no wagers, no accounts.
+- **Shipped**: `pageMeta` + per-page canonicals, Organization / WebSite / Article / FAQPage / ItemList / Breadcrumb, robots + AI crawlers, sitemap, `/llms.txt`, OG image, 19 desk pages plus home, alias redirects (`/sportsbook`, `/lotto`, `/slots`, `/glossary`, others), Google Tag Manager `GTM-MHVKR5DM` (same container as the hub). **No AdSense tag. No ads.txt.** Footer Privacy + Ads point at the hub.
+- **Search Console**:
+  - [ ] Property added: `https://lottery.toolfolio.page`
+  - [ ] Sitemap submitted
+  - [ ] Seed pages after the domain is actually live
+
+## 5. Floor Price — TBD (`03-gaming-deals`)
 
 - **Niche**: Gaming / gadget deals
 - **Status**: Research only — do not deploy until unique pages exist
