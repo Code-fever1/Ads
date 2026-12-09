@@ -7,6 +7,7 @@ Apex domain: **toolfolio.page**
 | `01-ai-tools` | Kiln | https://kiln.toolfolio.page | AI tools directory |
 | `02-jobs` | Rolepaper | https://rolepaper.toolfolio.page | Tech / electrical jobs aggregator |
 | `03-gaming-deals` | Floor Price | later | Gaming / gadget deals |
+| `04-lottery` | Lotbook | later (`lottery.toolfolio.page`) | Lottery and betting reference, not live |
 
 Each site is a separate Vercel project so one niche cannot take the other down.
 

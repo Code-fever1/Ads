@@ -135,6 +135,27 @@ export default function Home() {
           </div>
           <span className="go-btn soon-btn">In Research</span>
         </div>
+
+        <div className="site-card soon">
+          <span className="idx">04</span>
+          <div className="card-body">
+            <div className="card-header">
+              <h2>Lotbook</h2>
+              <span className="domain-pill soon-pill">Legal review</span>
+            </div>
+            <p className="card-desc">
+              Lottery and betting reference. Still finding legal approvals, so it is not live. No
+              tickets and no wagers until a real license exists.
+            </p>
+            <div className="feature-tags">
+              <span className="ftag">Lottery</span>
+              <span className="ftag">Sports betting</span>
+              <span className="ftag">Odds glossary</span>
+              <span className="ftag">Not an operator</span>
+            </div>
+          </div>
+          <span className="go-btn soon-btn">Not live</span>
+        </div>
       </div>
 
       <section className="ethos-panel">
