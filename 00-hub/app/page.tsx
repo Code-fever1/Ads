@@ -136,16 +136,21 @@ export default function Home() {
           <span className="go-btn soon-btn">In Research</span>
         </div>
 
-        <div className="site-card soon">
+        <a
+          className="site-card"
+          href="https://lottery.toolfolio.page"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           <span className="idx">04</span>
           <div className="card-body">
             <div className="card-header">
               <h2>Lotbook</h2>
-              <span className="domain-pill soon-pill">Legal review</span>
+              <span className="domain-pill">lottery.toolfolio.page</span>
             </div>
             <p className="card-desc">
-              Lottery and betting reference. Still finding legal approvals, so it is not live. No
-              tickets and no wagers until a real license exists.
+              Lottery and betting reference. Still finding legal approvals, so it takes no tickets
+              and no wagers. The pages are public so the terms are defined.
             </p>
             <div className="feature-tags">
               <span className="ftag">Lottery</span>
@@ -154,8 +159,8 @@ export default function Home() {
               <span className="ftag">Not an operator</span>
             </div>
           </div>
-          <span className="go-btn soon-btn">Not live</span>
-        </div>
+          <span className="go-btn">Read the reference →</span>
+        </a>
       </div>
 
       <section className="ethos-panel">

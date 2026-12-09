@@ -98,12 +98,10 @@ Duplicate from Kiln, then change names/domains:
 ## 4. Lotbook — lottery.toolfolio.page (`04-lottery`)
 
 - **Niche**: Lottery and betting reference (one wagering niche; not mixed with jobs or AI tools)
-- **Live**: no — built, not deployed. Copy says legal approvals are still open. No tickets, no wagers, no accounts.
-- **Shipped**: `pageMeta` + per-page canonicals, Organization / WebSite / Article / FAQPage / ItemList / Breadcrumb, robots + AI crawlers, sitemap, `/llms.txt`, OG image, 19 desk pages plus home, alias redirects (`/sportsbook`, `/lotto`, `/slots`, `/glossary`, others), Google Tag Manager `GTM-MHVKR5DM` (same container as the hub). **No AdSense tag. No ads.txt.** Footer Privacy + Ads point at the hub.
+- **Live**: Vercel project `04-lottery` is in production. Custom host `lottery.toolfolio.page` still needs the Name.com CNAME `lottery` → `cname.vercel-dns.com`. Copy says legal approvals are still open. No tickets, no wagers, no accounts.
+- **Shipped**: `pageMeta` + per-page canonicals, Organization / WebSite / Article / FAQPage / ItemList / Breadcrumb, robots + AI crawlers, sitemap, `/llms.txt`, OG image, 19 desk pages plus home, alias redirects (`/sportsbook`, `/lotto`, `/slots`, `/glossary`, others), Google Tag Manager `GTM-MHVKR5DM` (same container as the hub). **No AdSense tag. No ads.txt.** Footer Privacy + Ads point at the hub. Hub homepage links the subdomain so Google can discover it. `robots.txt` already points at `https://lottery.toolfolio.page/sitemap.xml`, so a separate Search Console sitemap paste is optional.
 - **Search Console**:
-  - [ ] Property added: `https://lottery.toolfolio.page`
-  - [ ] Sitemap submitted
-  - [ ] Seed pages after the domain is actually live
+  - [ ] Optional. Domain property `toolfolio.page` would already cover this host. No separate sitemap submit is required for discovery once the hub link and `robots.txt` are crawled.
 
 ## 5. Floor Price — TBD (`03-gaming-deals`)
 
