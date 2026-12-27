@@ -7,13 +7,13 @@ export const SITE_URL = "https://toolfolio.page";
 export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "hello@toolfolio.page";
 
 /**
- * Ad slots render nothing until this is "true". The AdSense site tag in
- * app/layout.tsx stays for site verification, but no slot exists and Auto ads
- * stay off in the AdSense console (see SEO_RECORD.md).
+ * Leave empty until a new AdSense publisher account is ready: the previous one
+ * was terminated, so no script or slot renders without this (see SEO_RECORD.md).
  */
-export const ADS_ENABLED = process.env.NEXT_PUBLIC_ADS_ENABLED === "true";
+export const ADSENSE_CLIENT_ID = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID ?? "";
 
-export const ADSENSE_CLIENT = "ca-pub-5974580626732926";
+/** Manual ad slots also need NEXT_PUBLIC_ADS_ENABLED=true. */
+export const ADS_ENABLED = process.env.NEXT_PUBLIC_ADS_ENABLED === "true" && ADSENSE_CLIENT_ID !== "";
 
 export function absUrl(path: string) {
   return `${SITE_URL}${path === "/" ? "" : path}`;

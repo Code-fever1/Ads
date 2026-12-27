@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Atkinson_Hyperlegible, Libre_Baskerville } from "next/font/google";
 import { JsonLd, NetworkBar, SiteFooter, SiteHeader } from "@/components/chrome";
 import { orgJsonLd, webSiteJsonLd } from "@/lib/jsonld";
+import { ADSENSE_CLIENT_ID } from "@/lib/site";
 import "./globals.css";
 
 const ui = Atkinson_Hyperlegible({
@@ -80,11 +81,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('set','cookie_domain','toolfolio.page');(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MHVKR5DM');`,
           }}
         />
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5974580626732926"
-          crossOrigin="anonymous"
-        />
+        {ADSENSE_CLIENT_ID ? (
+          <script
+            async
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`}
+            crossOrigin="anonymous"
+          />
+        ) : null}
       </head>
       <body className="min-h-full">
         <noscript>

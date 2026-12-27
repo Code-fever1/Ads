@@ -16,8 +16,8 @@ export default function CareerIndex() {
     <main>
       <h1>Career desk</h1>
       <p className="essay">
-        These pages are written to be useful and, later, to hold AdSense without sitting on top of
-        every apply button. They are not medical, legal, or investment advice.
+        Practical career reference guides for engineers, kept separate from the live job board.
+        They are not medical, legal, or investment advice.
       </p>
       <ul>
         {careerPages.map((page) => (

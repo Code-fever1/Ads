@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { ADS_ENABLED, ADSENSE_CLIENT } from "@/lib/site";
+import { ADS_ENABLED, ADSENSE_CLIENT_ID } from "@/lib/site";
 
 declare global {
   interface Window {
@@ -35,7 +35,7 @@ export function AdSlot({ name }: { name: string }) {
       <ins
         className="adsbygoogle"
         style={{ display: "block" }}
-        data-ad-client={ADSENSE_CLIENT}
+        data-ad-client={ADSENSE_CLIENT_ID}
         data-ad-slot={slot}
         data-ad-format="auto"
         data-full-width-responsive="true"

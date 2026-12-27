@@ -1,3 +1,10 @@
+/**
+ * Network AdSense publisher ID (e.g. "ca-pub-XXXXXXXXXXXXXXXX").
+ * Intentionally blank while awaiting a new AdSense account; when empty,
+ * no AdSense script is rendered in the document head.
+ */
+export const ADSENSE_CLIENT_ID = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID ?? "";
+
 export const site = {
   name: "Rolepaper",
   domain: "rolepaper.toolfolio.page",

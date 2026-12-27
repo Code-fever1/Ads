@@ -11,8 +11,8 @@ After the change ships, tick or add the matching site section in that file. Do n
 
 Hard rules from the record:
 
-- One AdSense site: `toolfolio.page`. Same `ca-pub-5974580626732926` snippet on subdomains.
-- `ads.txt` only at `https://toolfolio.page/ads.txt`.
+- One AdSense site: `toolfolio.page`. Eligible sites (`00-hub`, `01-ai-tools`, `02-jobs`) wire the shared snippet via `ADSENSE_CLIENT_ID` (`NEXT_PUBLIC_ADSENSE_CLIENT_ID`) in `lib/site.ts` — keep it empty while no active AdSense account is connected, and never add it to `04-lottery`.
+- `ads.txt` only at `https://toolfolio.page/ads.txt` (do not publish an `ads.txt` with a terminated publisher ID).
 - Never set `alternates.canonical: "/"` on a root layout.
 - Footer Privacy + Ads disclosure must point at the hub URLs.
 - Do not mix niches on one subdomain.

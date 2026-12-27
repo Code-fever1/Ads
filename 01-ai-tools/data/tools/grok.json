@@ -2,7 +2,7 @@
   "slug": "grok",
   "name": "Grok",
   "vendor": "xAI",
-  "website": "https://grok.x.ai",
+  "website": "https://grok.com",
   "affiliateUrl": null,
   "categories": [
     "assistants",
@@ -15,34 +15,50 @@
   ],
   "pricing": "freemium",
   "hasFreeTier": true,
-  "freeTierNote": "Limited Chat, Imagine, and Grok Build.",
+  "freeTierNote": "Limited Chat and Grok Build. Image and video generation is on paid plans.",
   "pricingTiers": [
     {
-      "name": "Plus (X Subscription)",
+      "name": "Plus",
       "priceUsdPerMonth": 8,
-      "note": "$8/mo monthly, or ~$7/mo billed annually ($80/yr)"
+      "note": "$8/mo, or $80/yr (~$7/mo). More Grok and Cursor usage, plus an X checkmark."
+    },
+    {
+      "name": "Premium",
+      "priceUsdPerMonth": 30,
+      "note": "$30/mo, or $300/yr (~$25/mo). 4× Plus usage. Adds Grok Bot, images and video, cloud agents, and code review."
+    },
+    {
+      "name": "Super",
+      "priceUsdPerMonth": 100,
+      "note": "$100/mo, or $1,000/yr (~$84/mo). 15× Plus usage, with earlier features and faster replies at peak times."
+    },
+    {
+      "name": "Ultra",
+      "priceUsdPerMonth": 200,
+      "note": "$200/mo, or $2,000/yr (~$167/mo). 50× Plus usage and the highest limits."
     }
   ],
-  "priceBand": "Free tier; Plus (X Subscription) $8/mo (~$7/mo annual) (Nov 2026)",
-  "bestFor": "People who already pay for X and want a more current, informal assistant",
-  "skipIf": "You need a vendor with boring enterprise procurement",
+  "priceBand": "Free tier; Plus $8/mo; Premium $30/mo; Super $100/mo; Ultra $200/mo (Dec 2026)",
+  "bestFor": "People who want Grok chat, a coding seat, and X on one bill",
+  "skipIf": "You want a standalone writing assistant and do not want X bundled into the same plan",
   "keyFeatures": [
-    "Real-time X social post context",
-    "Quick reaction on breaking events",
-    "Informal conversational tone"
+    "Free limited Chat and Grok Build",
+    "Paid plans share a usage pool across Grok and Cursor",
+    "Premium adds Grok Bot, images, video, and cloud agents"
   ],
   "limitations": [
-    "Social-grounded answers are leads, not verified citations",
-    "Weak enterprise procurement and compliance story"
+    "New buyers get The X Subscription, not the old SuperGrok plan",
+    "Third-party models in Grok Build are billed separately",
+    "Social-grounded answers are leads, not verified citations"
   ],
-  "lastVerified": "2026-11-25",
+  "lastVerified": "2026-12-10",
   "verifiedBy": "Kiln editorial",
   "status": "active",
-  "summary": "xAI’s assistant, wired into X. Useful for recent social context. A weak reason to rebuild a whole workflow.",
-  "body": "Grok’s distribution is X, which is either a feature or a deal-breaker. It is quicker to talk about current events than a model that was trained last spring. It is not the coding or compliance pick. Paid Plus tiers are bundled through X subscriptions ($8/mo monthly or ~$7/mo annual). If you are not already on X, start with Claude or ChatGPT instead of adding a social network to your tool stack.",
+  "summary": "xAI’s assistant, now sold as The X Subscription with Cursor and X. Plus is $8/mo. Premium at $30/mo is the plan that replaces a separate SuperGrok seat.",
+  "body": "Grok is no longer just an X chat add-on. New buyers choose The X Subscription: Free, Plus at $8/mo ($80/yr), Premium at $30/mo ($300/yr), Super at $100/mo, or Ultra at $200/mo. Paid plans share a Grok usage pool across Grok and Cursor, and they include X benefits when you connect an X account. Premium is the useful step up: 4× the Plus pool, plus Grok Bot, images and video, cloud agents, and code review. Existing SuperGrok and X Premium subscribers can keep those plans. If you only want a writing assistant and do not want X on the invoice, start with Claude or ChatGPT.",
   "notes": [
+    "Confirm the live table at grok.com/pricing before paying; taxes are extra",
     "Treat social-grounded answers as leads, not citations",
-    "Enterprise buyers should wait for a cleaner contract surface",
     "Do not confuse Grok with GitHub Copilot or Microsoft Copilot"
   ],
   "alternatives": [

@@ -131,7 +131,7 @@ export const rankings: Ranking[] = [
       "microsoft-copilot":
         "Makes sense inside organizations already standardized on Word, Excel, Outlook, and Teams.",
       grok:
-        "Useful mainly if you already subscribe to X Premium and want quick context on recent social chatter.",
+        "Plus is $8/mo for more Grok and Cursor usage. Premium at $30/mo is the plan that bundles the old SuperGrok seat with Cursor and X. Skip it if you do not want X on the same bill.",
       deepseek:
         "Compelling free chat and aggressive API pricing, provided your security and data-residency rules permit a China-based provider.",
     },

@@ -23,8 +23,8 @@ Duplicate from Kiln, then change names/domains:
 
 1. `lib/site.ts` — `name`, `domain`, `description`.
 2. `lib/seo.ts` — `pageMeta()` with per-page `canonical`, Open Graph, Twitter.
-3. `app/layout.tsx` — `metadataBase`, title template, **no** layout canonical. Raw AdSense tag in `<head>`:
-   `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5974580626732926`
+3. `app/layout.tsx` — `metadataBase`, title template, **no** layout canonical. Conditional AdSense tag in `<head>` gated on `ADSENSE_CLIENT_ID` (`NEXT_PUBLIC_ADSENSE_CLIENT_ID` from `lib/site.ts`; renders nothing while empty):
+   `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`
 4. Footer on every page: Privacy `https://toolfolio.page/privacy` and Ads `https://toolfolio.page/disclosure`.
 5. `lib/jsonld.ts` + `JsonLd` — `Organization`, `WebSite`, `BreadcrumbList`, `ItemList`, plus niche type (`SoftwareApplication`, `JobPosting`, later `Offer`/`Product`).
 6. `app/robots.ts` — copy the `aiCrawlers` allow-list from `01-ai-tools/app/robots.ts`. Disallow `/api/`.
@@ -37,13 +37,23 @@ Duplicate from Kiln, then change names/domains:
 
 ## AdSense (network-wide)
 
+> **Status (10 Dec 2026): PAUSED / REMOVED.** The previous AdSense account was terminated. All active `<script>` tags and `00-hub/public/ads.txt` have been removed so zero terminated publisher IDs are served. Reusable structure (`/privacy`, `/disclosure`, `00-hub/next.config.ts` `/ads.txt` header, and `ADSENSE_CLIENT_ID` / `NEXT_PUBLIC_ADSENSE_CLIENT_ID` conditional hooks in `00-hub`, `01-ai-tools`, and `02-jobs`) is kept in place for fast re-alignment once a new AdSense account is created.
+
 | Item | Value |
 | --- | --- |
-| Publisher | `ca-pub-5974580626732926` |
-| ads.txt | `google.com, pub-5974580626732926, DIRECT, f08c47fec0942fa0` at apex only |
+| Status | **Pending new account** (previous account terminated & removed on 10 Dec 2026) |
+| Publisher | `TBD` — set `NEXT_PUBLIC_ADSENSE_CLIENT_ID` (or fallback in `lib/site.ts`) once issued |
+| ads.txt | **Removed** — recreate `00-hub/public/ads.txt` (`google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0`) at apex only when new ID is issued |
 | Privacy | `https://toolfolio.page/privacy` |
+| Disclosure | `https://toolfolio.page/disclosure` |
 | CMP site name | **Toolfolio** (not Kiln) |
-| Subdomains | Same snippet is enough; they inherit the apex site |
+| Eligible sites (hooked & ready) | `00-hub`, `01-ai-tools`, `02-jobs` (`lib/site.ts` → `ADSENSE_CLIENT_ID`, currently `""` so no tag renders) |
+| Excluded sites | `04-lottery` (never add AdSense without gambling certification) |
+
+### Re-alignment checklist (when new AdSense account is ready)
+1. Set `NEXT_PUBLIC_ADSENSE_CLIENT_ID=ca-pub-XXXXXXXXXXXXXXXX` in Vercel (or update `ADSENSE_CLIENT_ID` fallback in `00-hub/lib/site.ts`, `01-ai-tools/lib/site.ts`, `02-jobs/lib/site.ts`, and any new eligible sites).
+2. Add `00-hub/public/ads.txt` with `google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0` (`00-hub/next.config.ts` already sets `Content-Type: text/plain; charset=utf-8` for `/ads.txt`).
+3. Verify `04-lottery` still renders zero AdSense tags, update this table, and redeploy.
 
 ## Query targeting (honest)
 
@@ -60,9 +70,9 @@ Duplicate from Kiln, then change names/domains:
 ## 1. Apex — toolfolio.page (`00-hub`)
 
 - **Niche**: Publisher hub + free tools library (`/tools/*`)
-- **Live**: yes (tools section pending merge of branch `tools-hub`)
+- **Live**: yes (tools section merged into `main` from `tools-hub`)
 - **Tools (branch `tools-hub`)**: 11 tools under `/tools/<slug>` from the registry in `00-hub/lib/tools.ts`; `WebApplication` + `FAQPage` + `BreadcrumbList` JSON-LD per tool, `ItemList` on `/` and `/tools`; sitemap with per-tool `lastmod` (daily revalidate); home page re-renders daily (seasonal picks, GA4 "most used"); currency page revalidates every 6 h; Consent Mode v2 defaults (denied in EEA/UK/CH) before GTM; `AdSlot` component off until `NEXT_PUBLIC_ADS_ENABLED=true`; privacy page with contact and opt-out links
-- **Shipped**: metadata/`pageMeta`, Organization + WebSite JSON-LD, robots + AI crawlers, sitemap, `/llms.txt`, AdSense in `<head>`, **ads.txt**, `/privacy`, `/disclosure`, hub metrics match live inventory (37 tools, up to 100 jobs), intent pills hit real slugs (`/categories/coding`, `/frontend-developer-jobs`), Google Tag Manager `GTM-MHVKR5DM` with cookie domain `toolfolio.page` (same container on Kiln, Rolepaper, and Lotbook)
+- **Shipped**: metadata/`pageMeta`, Organization + WebSite JSON-LD, robots + AI crawlers, sitemap, `/llms.txt`, `lib/site.ts` `ADSENSE_CLIENT_ID` conditional hook (inactive; old AdSense tag & `public/ads.txt` removed 10 Dec 2026, `/ads.txt` header kept in `next.config.ts`), `/privacy`, `/disclosure`, hub metrics match live inventory (37 tools, up to 100 jobs), intent pills hit real slugs (`/categories/coding`, `/frontend-developer-jobs`), Google Tag Manager `GTM-MHVKR5DM` with cookie domain `toolfolio.page` (same container on Kiln, Rolepaper, and Lotbook)
 - **Search Console**:
   - [x] URL-prefix property: `https://toolfolio.page`
   - [x] Sitemap submitted: `https://toolfolio.page/sitemap.xml` — **Status: SUCCESS** (20 Sep 2026)
@@ -74,7 +84,7 @@ Duplicate from Kiln, then change names/domains:
 
 - **Niche**: AI tools directory
 - **Live**: yes
-- **Shipped**: `pageMeta` + canonicals, SoftwareApplication / ItemList / FAQPage / Article / Breadcrumb, per-tool `opengraph-image`, robots, sitemap, `/feed.xml`, `/llms.txt`, 37 per-tool JSON profiles (`data/tools/*.json`) with structured `pricingTiers` & `>45d` stale amber warnings, 10 categories, 12 comparisons (including 3-way), 9 best-of rankings, 8 guides, static-only build (`force-static`), AdSense removed per Part A4 until traffic scales, GA4/GSC config placeholders in `lib/site.ts`, Google Tag Manager `GTM-MHVKR5DM` (shared with the hub, cookie domain `toolfolio.page`), `/about`, `/contact`, `/privacy`, `/terms`, `/newsletter`, 301s for `/compare/cursor-vs-claude`, `/compare/cursor-vs-windsurf`, `/compare/chatgpt-vs-gemini`, `/compare/lovable-vs-bolt`, `/categories/code`, `/categories/ai-*`, `/best/best-*`, `/guides/*`, `/affiliate-disclosure`, `/submit-tool`
+- **Shipped**: `pageMeta` + canonicals, SoftwareApplication / ItemList / FAQPage / Article / Breadcrumb, per-tool `opengraph-image`, robots, sitemap, `/feed.xml`, `/llms.txt`, 37 per-tool JSON profiles (`data/tools/*.json`) with structured `pricingTiers` & `>45d` stale amber warnings, 10 categories, 12 comparisons (including 3-way), 9 best-of rankings, 8 guides, static-only build (`force-static`), `ADSENSE_CLIENT_ID` conditional hook in `lib/site.ts` + `app/layout.tsx` (inactive until new AdSense account is issued), GA4/GSC config placeholders in `lib/site.ts`, Google Tag Manager `GTM-MHVKR5DM` (shared with the hub, cookie domain `toolfolio.page`), `/about`, `/contact`, `/privacy`, `/terms`, `/newsletter`, 301s for `/compare/cursor-vs-claude`, `/compare/cursor-vs-windsurf`, `/compare/chatgpt-vs-gemini`, `/compare/lovable-vs-bolt`, `/categories/code`, `/categories/ai-*`, `/best/best-*`, `/guides/*`, `/affiliate-disclosure`, `/submit-tool`
 - **Search Console**:
   - [x] URL-prefix property: `https://kiln.toolfolio.page`
   - [x] Sitemap submitted: `https://kiln.toolfolio.page/sitemap.xml` — **Status: SUCCESS** (20 Sep 2026)
@@ -87,7 +97,7 @@ Duplicate from Kiln, then change names/domains:
 
 - **Niche**: Software jobs aggregator (electrical/embedded is a supporting filter when feeds match)
 - **Live**: yes
-- **Shipped**: `pageMeta` + canonicals, JobPosting / ItemList / Article / Breadcrumb, OG/Twitter + `opengraph-image` (`force-static`), robots (disallow `/api/` and `/*?*`, AI crawlers included), sitemap from the cached job snapshot (`revalidate = 21600`), `/feed.xml`, `/llms.txt`, AdSense, Privacy + Ads footer, software-first titles, 301 `/electrical-jobs` → `/electrical-engineer-jobs`, public pages `revalidate = 7200`, one `unstable_cache` snapshot (`revalidate: 14400`, ≤100 normalized jobs; HTML stripped once), `/api/jobs/live` serves that snapshot with `s-maxage=3600`, Google Tag Manager `GTM-MHVKR5DM` (shared with the hub, cookie domain `toolfolio.page`)
+- **Shipped**: `pageMeta` + canonicals, JobPosting / ItemList / Article / Breadcrumb, OG/Twitter + `opengraph-image` (`force-static`), robots (disallow `/api/` and `/*?*`, AI crawlers included), sitemap from the cached job snapshot (`revalidate = 21600`), `/feed.xml`, `/llms.txt`, `lib/site.ts` `ADSENSE_CLIENT_ID` conditional hook (inactive; old AdSense tag removed 10 Dec 2026), Privacy + Ads footer, software-first titles, 301 `/electrical-jobs` → `/electrical-engineer-jobs`, public pages `revalidate = 7200`, one `unstable_cache` snapshot (`revalidate: 14400`, ≤100 normalized jobs; HTML stripped once), `/api/jobs/live` serves that snapshot with `s-maxage=3600`, Google Tag Manager `GTM-MHVKR5DM` (shared with the hub, cookie domain `toolfolio.page`)
 - **Search Console**:
   - [x] URL-prefix property: `https://rolepaper.toolfolio.page`
   - [x] Sitemap submitted: `https://rolepaper.toolfolio.page/sitemap.xml` — **Status: SUCCESS** (20 Sep 2026)
