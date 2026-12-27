@@ -11,9 +11,9 @@ export default function DisclosurePage() {
     <main className="prose">
       <h1>Ads</h1>
       <p>
-        This hub and the sites under toolfolio.page may show Google AdSense. We are not the vendor of
-        the AI tools on Kiln and not the employer on Rolepaper. Affiliate links, if added later, will
-        be labeled.
+        This hub and the sites under toolfolio.page may show Google AdSense. Ads pay for the free tools and
+        never change a calculator&apos;s result. We are not the vendor of the AI tools on Kiln and not the
+        employer on Rolepaper. Affiliate links, if added later, will be labeled.
       </p>
       <p>
         We will not sell cracked software, fake coupons, or guaranteed jobs. Those verticals stay

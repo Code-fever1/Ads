@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fraunces, Figtree } from "next/font/google";
 import Link from "next/link";
 import { JsonLd, NetworkBar } from "@/components/chrome";
+import { PrivacyChoices } from "@/components/privacy-choices";
 import { orgJsonLd, webSiteJsonLd } from "@/lib/jsonld";
 import "./globals.css";
 
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
     template: "%s · Toolfolio",
   },
   description:
-    "A small house of focused sites: Kiln for an AI tools directory, Rolepaper for live software jobs. Unrelated niches stay apart.",
+    "Free online calculators and browser tools for pay, tax, loans, currency, developers and files. No sign-up, nothing uploaded.",
   robots: { index: true, follow: true },
   icons: {
     icon: [{ url: "/mark.png", type: "image/png" }],
@@ -32,13 +33,28 @@ export const metadata: Metadata = {
   },
 };
 
+/**
+ * Google Consent Mode v2 defaults, set before Tag Manager loads.
+ * Visitors in the EEA, UK and Switzerland start with everything denied until
+ * they choose in Google's consent message (AdSense → Privacy & messaging),
+ * which updates these values. Elsewhere, storage is granted by default.
+ */
+const consentRegions = [
+  "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU",
+  "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH",
+];
+const consentDefaults =
+  `gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:${JSON.stringify(consentRegions)},wait_for_update:500});` +
+  `gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});` +
+  `gtag('set','ads_data_redaction',true);`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${display.variable} ${ui.variable} h-full`}>
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('set','cookie_domain','toolfolio.page');(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MHVKR5DM');`,
+            __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}${consentDefaults}gtag('js',new Date());gtag('set','cookie_domain','toolfolio.page');(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MHVKR5DM');`,
           }}
         />
         <script
@@ -65,14 +81,22 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <img src="/mark.png" alt="" width={28} height={28} />
               Toolfolio
             </Link>
-            <nav>
-              <Link href="/privacy">Privacy</Link>
-              <Link href="/disclosure">Ads</Link>
+            <nav aria-label="Main">
+              <Link href="/tools">All tools</Link>
+              <a href="https://kiln.toolfolio.page">AI tools</a>
             </nav>
           </header>
           {children}
           <footer className="foot">
-            Separate sites. One publisher. We do not mix jobs, tools, and deals on a single URL.
+            <nav aria-label="Footer" className="foot-links">
+              <Link href="/tools">All tools</Link>
+              <Link href="/privacy">Privacy</Link>
+              <Link href="/disclosure">Ads</Link>
+              <PrivacyChoices />
+            </nav>
+            <p>
+              Free tools from Toolfolio. Results are estimates for planning, not financial, tax or legal advice.
+            </p>
           </footer>
         </div>
       </body>
