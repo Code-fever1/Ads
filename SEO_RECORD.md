@@ -51,7 +51,7 @@ Duplicate from Kiln, then change names/domains:
 
 **Rolepaper** — mid-tail role queries: `remote software jobs`, `frontend developer jobs`, `machine learning jobs`. Electrical hub exists but public feeds are thin. Not `jobs`, Indeed, or electrician-near-me. Google for Jobs may pick `/job/[id]` after `JobPosting` is indexed.
 
-**Hub** — brand/house only. It is not a ranking site.
+**Hub (toolfolio.page)** — free calculators and browser tools for the US, UK, Canada, Australia, Singapore and UAE. Mid-tail tool queries: `uk take home pay calculator`, `paycheck calculator 2027`, `uae gratuity calculator`, `vat calculator uk`, `mortgage calculator with pmi`, `json formatter`, `compress image`. Not head terms like `calculator` or `currency`. Each tool is one indexable page with its own guide, FAQ, sources and checked dates. See `00-hub/TOOLS.md`.
 
 **Lotbook** — mid-tail definitions: what a parlay is, how lottery licensing works, decimal versus American odds. The site is a reference and is **not live**. Not “buy lottery tickets,” “best betting site,” or live odds.
 
@@ -59,8 +59,9 @@ Duplicate from Kiln, then change names/domains:
 
 ## 1. Apex — toolfolio.page (`00-hub`)
 
-- **Niche**: Publisher hub
-- **Live**: yes
+- **Niche**: Publisher hub + free tools library (`/tools/*`)
+- **Live**: yes (tools section pending merge of branch `tools-hub`)
+- **Tools (branch `tools-hub`)**: 11 tools under `/tools/<slug>` from the registry in `00-hub/lib/tools.ts`; `WebApplication` + `FAQPage` + `BreadcrumbList` JSON-LD per tool, `ItemList` on `/` and `/tools`; sitemap with per-tool `lastmod` (daily revalidate); home page re-renders daily (seasonal picks, GA4 "most used"); currency page revalidates every 6 h; Consent Mode v2 defaults (denied in EEA/UK/CH) before GTM; `AdSlot` component off until `NEXT_PUBLIC_ADS_ENABLED=true`; privacy page with contact and opt-out links
 - **Shipped**: metadata/`pageMeta`, Organization + WebSite JSON-LD, robots + AI crawlers, sitemap, `/llms.txt`, AdSense in `<head>`, **ads.txt**, `/privacy`, `/disclosure`, hub metrics match live inventory (37 tools, up to 100 jobs), intent pills hit real slugs (`/categories/coding`, `/frontend-developer-jobs`), Google Tag Manager `GTM-MHVKR5DM` with cookie domain `toolfolio.page` (same container on Kiln, Rolepaper, and Lotbook)
 - **Search Console**:
   - [x] URL-prefix property: `https://toolfolio.page`
