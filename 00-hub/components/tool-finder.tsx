@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { ToolCard } from "@/components/tool-card";
 import { guessRegion, type Region } from "@/components/tools/shared";
 import { categories, type Category, type Market, type ToolEntry } from "@/lib/tools";
 
@@ -61,11 +61,7 @@ export function ToolFinder({ tools }: { tools: ToolEntry[] }) {
         <ul className="tool-grid">
           {shown.map((t) => (
             <li key={t.slug}>
-              <Link href={`/tools/${t.slug}`} className="tool-card">
-                <span className="tool-card-cat">{categories[t.category].label}</span>
-                <span className="tool-card-name">{t.name}</span>
-                <span className="tool-card-short">{t.short}</span>
-              </Link>
+              <ToolCard tool={t} showCategory />
             </li>
           ))}
         </ul>

@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { JsonLd } from "@/components/chrome";
 import { AdSlot } from "@/components/ad-slot";
+import { ToolCard, ToolIcon } from "@/components/tool-card";
 import { isPastReview, type FigureSet } from "@/lib/figures";
 import { longDate } from "@/lib/format";
 import { breadcrumbJsonLd, faqJsonLd, toolJsonLd } from "@/lib/jsonld";
@@ -51,7 +52,10 @@ export function ToolPage({
       </nav>
 
       <header className="tool-head">
-        <h1>{entry.name}</h1>
+        <div className="tool-title">
+          <ToolIcon tool={entry} />
+          <h1>{entry.name}</h1>
+        </div>
         <p className="lede">{lede}</p>
         <p className="meta-line">
           Free, no sign-up.{" "}
@@ -118,10 +122,7 @@ export function ToolPage({
         <ul className="tool-grid compact">
           {related.map((t) => (
             <li key={t.slug}>
-              <Link href={`/tools/${t.slug}`} className="tool-card">
-                <span className="tool-card-name">{t.name}</span>
-                <span className="tool-card-short">{t.short}</span>
-              </Link>
+              <ToolCard tool={t} />
             </li>
           ))}
         </ul>

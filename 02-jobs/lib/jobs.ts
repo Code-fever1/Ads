@@ -65,7 +65,11 @@ function stripHtml(html: string) {
   SCRIPT_BLOCK.lastIndex = 0;
   STYLE_BLOCK.lastIndex = 0;
   HTML_TAG.lastIndex = 0;
-  return html
+  // Some feeds send their markup entity-encoded; decode it first so the tags get stripped.
+  const markup = /&lt;\/?[a-z]/i.test(html)
+    ? html.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&")
+    : html;
+  return markup
     .replace(SCRIPT_BLOCK, " ")
     .replace(STYLE_BLOCK, " ")
     .replace(HTML_TAG, " ")
@@ -308,7 +312,7 @@ const loadCachedSnapshot = unstable_cache(
     const jobs = await loadLiveJobs(BOARD_LIMIT);
     return { fetchedAt: new Date().toISOString(), jobs };
   },
-  ["rolepaper-live-jobs-v1"],
+  ["rolepaper-live-jobs-v2"],
   { revalidate: 14400, tags: ["rolepaper-live-jobs"] },
 );
 

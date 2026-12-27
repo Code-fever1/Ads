@@ -1,14 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  --paper: oklch(0.965 0.022 88);
+  --paper: oklch(0.972 0.015 86);
+  --card: oklch(0.995 0.005 86);
   --ink: oklch(0.23 0.035 52);
-  --ochre: oklch(0.72 0.155 72);
-  --ochre-deep: oklch(0.58 0.14 62);
-  --soot: oklch(0.30 0.03 50);
-  --rule: oklch(0.82 0.03 80);
+  --ochre: oklch(0.76 0.15 73);
+  --ochre-deep: oklch(0.55 0.13 62);
+  --soot: oklch(0.38 0.035 52);
+  --night: oklch(0.22 0.028 50);
+  --rule: oklch(0.86 0.028 80);
   --rust: oklch(0.48 0.12 38);
-  --wash: oklch(0.93 0.03 85);
+  --wash: oklch(0.935 0.028 85);
+  --radius: 10px;
+  --shadow: 0 1px 2px oklch(0.23 0.035 52 / 0.06), 0 14px 30px -20px oklch(0.23 0.035 52 / 0.4);
 }
 
 @theme inline {
@@ -29,6 +33,7 @@ html {
 
 body {
   margin: 0;
+  overflow-x: clip;
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
@@ -51,9 +56,11 @@ a:hover {
 
 /* Network Ribbon */
 .network-ribbon {
-  border-bottom: 1px dashed var(--rule);
-  padding: 0.5rem 0 0.6rem;
-  font-size: 0.78rem;
+  margin-inline: calc(50% - 50vw);
+  padding: 0.4rem calc(50vw - 50%);
+  background: var(--night);
+  color: oklch(0.85 0.025 85);
+  font-size: 0.76rem;
 }
 
 .network-ribbon-content {
@@ -65,14 +72,16 @@ a:hover {
 }
 
 .network-brand {
-  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--soot);
+  letter-spacing: 0.1em;
 }
 
 .network-icon {
-  color: var(--ochre-deep);
+  color: var(--ochre);
 }
 
 .network-nav {
@@ -83,38 +92,42 @@ a:hover {
 }
 
 .network-nav-item {
-  color: var(--ink);
+  color: inherit;
   text-decoration: none;
   font-weight: 500;
-  transition: color 0.15s ease;
 }
 
 .network-nav-item:hover {
-  color: var(--ochre-deep);
+  color: #fff;
 }
 
 .network-nav-item.current-site {
   font-weight: 700;
-  color: var(--ochre-deep);
+  color: var(--ochre);
 }
 
 .net-sub {
-  color: var(--soot);
-  font-size: 0.72rem;
+  opacity: 0.6;
 }
 
 .net-divider {
-  color: var(--rule);
+  opacity: 0.4;
 }
 
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
   display: flex;
   justify-content: space-between;
-  gap: 1.5rem;
-  align-items: end;
-  padding: 1.75rem 0 1.25rem;
-  border-bottom: 1px solid var(--rule);
+  align-items: center;
   flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-inline: calc(50% - 50vw);
+  padding: 0.7rem calc(50vw - 50%);
+  background: oklch(0.972 0.015 86 / 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--rule);
 }
 
 .wordmark {
@@ -122,7 +135,8 @@ a:hover {
   align-items: center;
   gap: 0.55rem;
   font-weight: 700;
-  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-size: 1.6rem;
+  line-height: 1.1;
   letter-spacing: -0.04em;
   color: var(--ink);
   text-decoration: none;
@@ -135,8 +149,8 @@ a:hover {
 }
 
 .tag {
-  margin: 0.15rem 0 0;
-  font-size: 0.92rem;
+  margin: 0.1rem 0 0;
+  font-size: 0.76rem;
   color: var(--soot);
 }
 
@@ -151,19 +165,23 @@ a:hover {
   color: var(--ink);
   text-decoration: none;
   font-weight: 600;
+  padding: 0.35rem 0;
+  border-bottom: 2px solid transparent;
 }
 
 .site-header nav a:hover {
-  color: var(--ochre-deep);
+  color: var(--ink);
+  border-bottom-color: var(--ochre);
 }
 
 .site-footer {
-  margin-top: 4.5rem;
-  padding: 1.5rem 0 2.5rem;
-  border-top: 1px solid var(--rule);
+  margin: 5rem calc(50% - 50vw) 0;
+  padding: 2.5rem calc(50vw - 50%);
+  background: var(--night);
+  color: oklch(0.82 0.025 85);
   display: grid;
-  gap: 0.6rem;
-  font-size: 0.92rem;
+  gap: 1rem;
+  font-size: 0.9rem;
 }
 
 .footer-links {
@@ -174,48 +192,54 @@ a:hover {
 
 .hero {
   display: grid;
-  grid-template-columns: 1.4fr 0.8fr;
-  gap: 2.5rem;
-  padding: 3rem 0 2.5rem;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.75fr);
+  gap: 3rem;
+  align-items: center;
+  margin-inline: calc(50% - 50vw);
+  padding: 3.5rem calc(50vw - 50%);
+  background: radial-gradient(50rem 26rem at 90% -10%, oklch(0.93 0.08 90 / 0.8), transparent 65%), linear-gradient(160deg, oklch(0.89 0.085 83), oklch(0.82 0.135 73));
 }
 
 .hero h1 {
   font-family: var(--font-body), serif;
-  font-size: clamp(2.3rem, 5vw, 4.2rem);
-  line-height: 1.05;
+  font-size: clamp(2.2rem, 4.6vw, 3.7rem);
+  line-height: 1.06;
   letter-spacing: -0.03em;
   margin: 0 0 1rem;
   font-weight: 600;
+  text-wrap: balance;
 }
 
 .lede {
   font-family: var(--font-body), serif;
-  font-size: 1.2rem;
+  font-size: 1.12rem;
   line-height: 1.55;
-  max-width: 62ch;
+  max-width: 60ch;
 }
 
 .ochre-panel {
-  background: var(--ochre);
-  color: var(--soot);
-  padding: 1.4rem 1.3rem;
-  align-self: start;
+  background: var(--night);
+  color: oklch(0.9 0.02 85);
+  padding: 1.6rem 1.5rem;
+  border-radius: 16px;
+  box-shadow: 0 30px 50px -30px oklch(0.23 0.05 55 / 0.8);
 }
 
 .ochre-panel strong {
   display: block;
-  font-size: 0.78rem;
-  letter-spacing: 0.12em;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.6rem;
+  color: var(--ochre);
 }
 
 .section-label {
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   font-weight: 700;
-  margin: 2.8rem 0 0.8rem;
+  margin: 3.2rem 0 1rem;
 }
 
 .catalog {
@@ -464,7 +488,7 @@ a:hover {
 
 .search-icon {
   position: absolute;
-  left: 0.85rem;
+  left: 1.05rem;
   font-size: 1.1rem;
   color: var(--soot);
   pointer-events: none;
@@ -472,15 +496,15 @@ a:hover {
 
 .explorer-input {
   width: 100%;
-  padding: 0.75rem 2.2rem 0.75rem 2.4rem;
-  background: var(--paper);
+  padding: 0.95rem 2.4rem 0.95rem 2.7rem;
+  background: var(--card);
   border: 1px solid var(--rule);
   color: var(--ink);
   font-family: inherit;
-  font-size: 0.95rem;
+  font-size: 1rem;
   outline: none;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
-  border-radius: 2px;
+  border-radius: 999px;
+  box-shadow: var(--shadow);
 }
 
 .explorer-input:focus {
@@ -511,7 +535,7 @@ a:hover {
   font-size: 0.88rem;
   cursor: pointer;
   white-space: nowrap;
-  border-radius: 2px;
+  border-radius: var(--radius);
   transition: transform 0.15s ease, filter 0.15s ease;
 }
 
@@ -528,14 +552,14 @@ a:hover {
 }
 
 .cat-pill {
-  padding: 0.35rem 0.7rem;
-  background: var(--wash);
+  padding: 0.4rem 0.85rem;
+  background: var(--card);
   border: 1px solid var(--rule);
   font-size: 0.82rem;
   font-weight: 500;
   color: var(--ink);
   cursor: pointer;
-  border-radius: 2px;
+  border-radius: 999px;
   transition: all 0.15s ease;
 }
 
@@ -545,10 +569,10 @@ a:hover {
 }
 
 .cat-pill.active {
-  background: var(--ochre);
-  border-color: var(--ochre-deep);
+  background: var(--night);
+  border-color: var(--night);
   font-weight: 700;
-  color: var(--ink);
+  color: var(--paper);
 }
 
 .sub-filters {
@@ -585,7 +609,7 @@ a:hover {
   font-size: 0.8rem;
   color: var(--soot);
   cursor: pointer;
-  border-radius: 2px;
+  border-radius: var(--radius);
 }
 
 .price-pill:hover {
@@ -593,7 +617,7 @@ a:hover {
 }
 
 .price-pill.active {
-  background: var(--paper);
+  background: var(--card);
   border-color: var(--rule);
   color: var(--ink);
   font-weight: 700;
@@ -610,7 +634,7 @@ a:hover {
   border: 2px solid var(--ochre);
   padding: 1.25rem 1.4rem;
   margin-bottom: 1.75rem;
-  border-radius: 2px;
+  border-radius: var(--radius);
   animation: fadeIn 0.2s ease-out;
 }
 
@@ -678,7 +702,7 @@ a:hover {
   font-weight: 600;
   cursor: pointer;
   color: var(--ink);
-  border-radius: 2px;
+  border-radius: var(--radius);
 }
 
 .btn-next-random:hover {
@@ -715,7 +739,7 @@ a:hover {
   font-size: 0.72rem;
   color: var(--soot);
   cursor: pointer;
-  border-radius: 2px;
+  border-radius: var(--radius);
 }
 
 .table-cat-tag:hover {
@@ -769,7 +793,7 @@ a:hover {
   font-weight: 600;
   color: var(--ink);
   cursor: pointer;
-  border-radius: 2px;
+  border-radius: var(--radius);
   transition: all 0.15s ease;
 }
 
@@ -800,7 +824,7 @@ a:hover {
 .verdict-card {
   padding: 1.25rem;
   border: 1px solid var(--rule);
-  border-radius: 2px;
+  border-radius: var(--radius);
 }
 
 .use-card {
@@ -853,7 +877,7 @@ a:hover {
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
-  border-radius: 2px;
+  border-radius: var(--radius);
   transition: border-color 0.15s ease, transform 0.15s ease;
 }
 
@@ -885,7 +909,7 @@ a:hover {
   background: var(--paper);
   border: 1px solid var(--rule);
   text-transform: capitalize;
-  border-radius: 2px;
+  border-radius: var(--radius);
 }
 
 .alt-desc {
@@ -949,7 +973,7 @@ a:hover {
   border: 1px solid var(--rule);
   text-decoration: none;
   transition: all 0.15s ease;
-  border-radius: 2px;
+  border-radius: var(--radius);
 }
 
 .carousel-nav-link:hover {
@@ -1037,7 +1061,7 @@ a:hover {
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
-  border-radius: 2px;
+  border-radius: var(--radius);
   position: relative;
   transition: transform 0.15s ease, border-color 0.15s ease;
 }
@@ -1152,7 +1176,7 @@ a:hover {
   background: var(--wash);
   border: 1px solid var(--rule);
   text-decoration: none;
-  border-radius: 2px;
+  border-radius: var(--radius);
   transition: all 0.15s ease;
 }
 
@@ -1202,7 +1226,7 @@ a:hover {
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
-  border-radius: 2px;
+  border-radius: var(--radius);
 }
 
 .comp-card-top {
@@ -1274,7 +1298,7 @@ a:hover {
   background: var(--wash);
   border: 1px solid var(--rule);
   text-decoration: none;
-  border-radius: 2px;
+  border-radius: var(--radius);
   transition: all 0.15s ease;
 }
 
@@ -1356,7 +1380,7 @@ a:hover {
   font-size: 0.86rem;
   font-weight: 600;
   cursor: pointer;
-  border-radius: 2px;
+  border-radius: var(--radius);
 }
 
 .mobile-nav-panel {
@@ -1367,7 +1391,7 @@ a:hover {
   padding: 0.75rem;
   background: var(--wash);
   border: 1px solid var(--rule);
-  border-radius: 2px;
+  border-radius: var(--radius);
 }
 
 .mobile-nav-panel a {
@@ -1383,12 +1407,18 @@ a:hover {
 }
 
 @media (max-width: 720px) {
-  .desktop-nav {
+  .site-header .desktop-nav {
     display: none;
   }
   .mobile-nav-wrap {
-    display: block;
-    width: 100%;
+    display: contents;
+  }
+  .mobile-nav-toggle {
+    margin-left: auto;
+  }
+  .site-header .mobile-nav-panel {
+    display: grid;
+    margin-top: 0;
   }
   .site-header {
     align-items: center;
@@ -1397,32 +1427,33 @@ a:hover {
 
 /* Footer Grid */
 .footer-note {
-  margin: 0 0 0.75rem;
-  line-height: 1.5;
+  margin: 0;
+  max-width: 62ch;
+  line-height: 1.6;
 }
 
 .footer-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1.25rem 2rem;
-  padding: 0.75rem 0;
-  border-top: 1px dashed var(--rule);
-  border-bottom: 1px dashed var(--rule);
+  gap: 1.5rem 2rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid oklch(1 0 0 / 0.12);
+  border-bottom: 1px solid oklch(1 0 0 / 0.12);
 }
 
 .footer-heading {
-  margin: 0 0 0.45rem;
-  font-size: 0.75rem;
+  margin: 0 0 0.7rem;
+  font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--soot);
+  letter-spacing: 0.12em;
+  color: var(--ochre);
 }
 
 .footer-copy {
-  margin: 0.45rem 0 0;
-  font-size: 0.84rem;
-  color: var(--soot);
+  margin: 0;
+  font-size: 0.82rem;
+  opacity: 0.75;
 }
 
 /* ToolLogo Initial Tile */
@@ -1430,7 +1461,7 @@ a:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 6px;
+  border-radius: 10px;
   color: #ffffff;
   font-weight: 700;
   flex-shrink: 0;
@@ -1445,16 +1476,16 @@ a:hover {
 }
 
 .tool-logo-md {
-  width: 38px;
-  height: 38px;
-  font-size: 1.1rem;
+  width: 44px;
+  height: 44px;
+  font-size: 1.2rem;
 }
 
 .tool-logo-lg {
-  width: 52px;
-  height: 52px;
-  font-size: 1.5rem;
-  border-radius: 8px;
+  width: 64px;
+  height: 64px;
+  font-size: 1.8rem;
+  border-radius: 16px;
 }
 
 /* Pricing Badges */
@@ -1465,7 +1496,7 @@ a:hover {
   text-transform: uppercase;
   letter-spacing: 0.05em;
   padding: 0.2rem 0.5rem;
-  border-radius: 2px;
+  border-radius: var(--radius);
   border: 1px solid var(--rule);
   background: var(--paper);
   color: var(--ink);
@@ -1517,7 +1548,7 @@ a:hover {
   background: #fef3c7;
   border: 1px solid #d97706;
   color: #78350f;
-  border-radius: 2px;
+  border-radius: var(--radius);
 }
 
 .verified-banner {
@@ -1543,7 +1574,7 @@ a:hover {
   font-size: 0.88rem;
   font-weight: 600;
   line-height: 1.45;
-  border-radius: 2px;
+  border-radius: var(--radius);
 }
 
 /* Home Search & Category Grid */
@@ -1554,9 +1585,11 @@ a:hover {
 
 .home-search-results {
   margin-top: 0.5rem;
-  background: var(--paper);
+  background: var(--card);
   border: 1px solid var(--rule);
-  border-radius: 2px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
 }
 
 .home-search-results ul {
@@ -1605,54 +1638,58 @@ a:hover {
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
-  margin-top: 0.75rem;
+  margin-top: 1rem;
 }
 
 .quick-cat-pill {
   font-size: 0.8rem;
   font-weight: 600;
-  padding: 0.25rem 0.6rem;
-  background: var(--wash);
-  border: 1px solid var(--rule);
+  padding: 0.4rem 0.8rem;
+  background: oklch(1 0 0 / 0.55);
+  border: 1px solid oklch(0.23 0.035 52 / 0.14);
   color: var(--ink);
   text-decoration: none;
-  border-radius: 2px;
+  border-radius: 999px;
 }
 
 .quick-cat-pill:hover {
-  border-color: var(--ochre-deep);
-  background: var(--ochre);
+  background: var(--card);
+  border-color: var(--ink);
   color: var(--ink);
 }
 
 .quick-cat-all {
-  background: var(--paper);
-  border-color: var(--ochre-deep);
+  background: var(--night);
+  border-color: var(--night);
+  color: var(--paper);
 }
 
 .category-grid-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 0.85rem;
+  counter-reset: cat;
 }
 
 .category-grid-card {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
-  padding: 1rem;
-  background: var(--wash);
+  gap: 0.4rem;
+  padding: 1.2rem;
+  background: var(--card);
   border: 1px solid var(--rule);
   text-decoration: none;
   color: var(--ink);
-  border-radius: 2px;
-  transition: border-color 0.15s ease, transform 0.15s ease;
+  border-radius: 14px;
+  counter-increment: cat;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
 }
 
 .category-grid-card:hover {
   border-color: var(--ochre-deep);
-  background: var(--paper);
-  transform: translateY(-1px);
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
 }
 
 .category-grid-top {
@@ -1680,12 +1717,11 @@ a:hover {
 }
 
 .freshness-promise-box {
-  margin: 2.5rem 0;
-  padding: 1.35rem 1.5rem;
-  background: var(--wash);
-  border: 1px solid var(--rule);
-  border-left: 4px solid var(--ochre-deep);
-  border-radius: 2px;
+  margin: 3rem 0;
+  padding: 1.8rem 2rem;
+  background: var(--night);
+  color: oklch(0.9 0.02 85);
+  border-radius: 16px;
 }
 
 .freshness-promise-box h2 {
@@ -1720,18 +1756,21 @@ a:hover {
 }
 
 .tool-card {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
-  padding: 1.15rem;
-  background: var(--wash);
+  gap: 0.7rem;
+  padding: 1.3rem;
+  background: var(--card);
   border: 1px solid var(--rule);
-  border-radius: 2px;
-  transition: border-color 0.15s ease;
+  border-radius: 16px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
 }
 
 .tool-card:hover {
   border-color: var(--ochre-deep);
+  box-shadow: var(--shadow);
+  transform: translateY(-3px);
 }
 
 .tool-card-top {
@@ -1846,7 +1885,7 @@ a:hover {
   background: var(--paper);
   border: 1px solid var(--rule);
   color: var(--ink);
-  border-radius: 2px;
+  border-radius: var(--radius);
 }
 
 /* Tool Detail Header, Price Box, Features & Limitations */
@@ -1877,7 +1916,7 @@ a:hover {
   padding: 1.35rem;
   background: var(--wash);
   border: 1px solid var(--rule);
-  border-radius: 2px;
+  border-radius: var(--radius);
 }
 
 .price-box-head {
@@ -1899,7 +1938,7 @@ a:hover {
   padding: 0.85rem 1rem;
   background: var(--paper);
   border: 1px solid var(--rule);
-  border-radius: 2px;
+  border-radius: var(--radius);
 }
 
 .tier-name {
@@ -1944,7 +1983,7 @@ a:hover {
   background: oklch(0.95 0.035 80);
   border: 1px solid var(--ochre-deep);
   border-left: 4px solid var(--ochre-deep);
-  border-radius: 2px;
+  border-radius: var(--radius);
 }
 
 .verdict-box h2 {
@@ -1982,7 +2021,7 @@ a:hover {
 .faq-item {
   background: var(--wash);
   border: 1px solid var(--rule);
-  border-radius: 2px;
+  border-radius: var(--radius);
 }
 
 .faq-question-heading {
@@ -2091,11 +2130,11 @@ a:hover {
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
-  padding: 0.85rem 1rem;
-  background: var(--wash);
+  padding: 1rem 1.1rem;
+  background: var(--card);
   border: 1px solid var(--rule);
   text-decoration: none;
-  border-radius: 2px;
+  border-radius: var(--radius);
 }
 
 .related-link-card:hover {
@@ -2113,4 +2152,162 @@ a:hover {
 .related-card-title {
   font-weight: 600;
   color: var(--ink);
+}
+
+/* Cards and tables that sit on the paper background */
+.category-grid-card::before {
+  content: counter(cat, decimal-leading-zero);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--ochre-deep);
+}
+
+/* The whole tool card opens the review; its own links stay on top */
+.tool-card .tool-card-name a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.tool-card .review-btn {
+  position: relative;
+}
+
+.price-box,
+.comp-profile-card,
+.comp-nav-card,
+.guide-nav-card,
+.podium-card,
+.alt-card,
+.carousel-nav-link,
+.verdict-card {
+  border-radius: 14px;
+}
+
+.comp-profile-card,
+.comp-nav-card,
+.guide-nav-card,
+.alt-card,
+.carousel-nav-link {
+  background: var(--card);
+}
+
+.catalog {
+  background: var(--card);
+}
+
+.catalog th {
+  background: var(--wash);
+}
+
+.catalog tbody tr:hover {
+  background: oklch(0.96 0.03 85);
+}
+
+.catalog th,
+.catalog td {
+  padding-inline: 1rem;
+}
+
+.btn,
+.form button,
+.newsletter-input {
+  border-radius: var(--radius);
+}
+
+.ochre-panel .hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin: 0 0 1.3rem;
+  padding-bottom: 1.3rem;
+  border-bottom: 1px solid oklch(1 0 0 / 0.14);
+}
+
+.hero-stats div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.hero-stats dt {
+  font-size: 0.74rem;
+  opacity: 0.75;
+}
+
+.hero-stats dd {
+  margin: 0;
+  font-family: var(--font-body), serif;
+  font-size: 2.1rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: #fff;
+}
+
+.freshness-promise-box h2 {
+  color: var(--ochre);
+}
+
+.site-footer a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: var(--ochre);
+}
+
+.site-footer strong {
+  color: #fff;
+}
+
+.site-footer .footer-links {
+  margin: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+
+.site-footer .footer-grid > div:nth-child(2) .footer-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem 1rem;
+}
+
+@media (max-width: 800px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding-top: 2.25rem;
+    padding-bottom: 2.25rem;
+  }
+
+  .catalog {
+    background: transparent;
+  }
+
+  .catalog tr {
+    border-radius: 14px;
+  }
+
+  .catalog tbody tr {
+    background: var(--card);
+  }
+}
+
+@media (max-width: 480px) {
+  .network-brand,
+  .net-sub {
+    display: none;
+  }
+}
+
+.hero + .section-header-flex {
+  margin-top: 2.8rem;
+}
+
+.site-header .wordmark-sub {
+  align-self: flex-end;
+  padding-bottom: 0.15rem;
 }

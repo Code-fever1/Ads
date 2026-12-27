@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { longDate, whereLabel } from "@/lib/display";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/chrome";
 import { Crumbs, Faq } from "@/components/faq";
@@ -78,17 +79,17 @@ export default async function JobPage({ params }: Props) {
 
       <div className="job-meta-chips">
         <span className="job-chip company-chip">{job.company}</span>
-        <span className="job-chip loc-chip">{job.remote ? "Remote 🌐" : job.location || "On-site"}</span>
+        <span className="job-chip loc-chip">{whereLabel(job)}</span>
         <span className="job-chip type-chip">{job.employmentType}</span>
         {job.salary && <span className="job-chip pay-chip">{job.salary}</span>}
       </div>
 
       <div className="job-timestamp-bar">
-        <span>Posted <time dateTime={job.postedAt}>{new Date(job.postedAt).toUTCString()}</time></span>
+        <span>Posted <time dateTime={job.postedAt}>{longDate(job.postedAt)}</time></span>
         <span>·</span>
         <span>
           {job.expiresAt ? (
-            <>Expiry: <time dateTime={job.expiresAt}>{new Date(job.expiresAt).toUTCString()}</time></>
+            <>Expiry: <time dateTime={job.expiresAt}>{longDate(job.expiresAt)}</time></>
           ) : (
             "Auto-expires in 30 days"
           )}
@@ -185,7 +186,7 @@ export default async function JobPage({ params }: Props) {
           },
           {
             question: "How old is this listing?",
-            answer: `Posted ${new Date(job.postedAt).toUTCString()}. Listings older than 30 days, or past the source expiry, are removed.`,
+            answer: `Posted ${longDate(job.postedAt)}. Listings older than 30 days, or past the source expiry, are removed.`,
           },
         ]}
       />

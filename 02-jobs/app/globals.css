@@ -1,12 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --news: oklch(0.955 0.018 95);
+  --news: oklch(0.962 0.014 92);
+  --card: oklch(0.993 0.006 92);
   --ink: oklch(0.20 0.02 40);
-  --rule: oklch(0.78 0.02 90);
+  --mute: oklch(0.45 0.022 50);
+  --rule: oklch(0.86 0.02 88);
   --stamp: oklch(0.52 0.19 28);
+  --stamp-deep: oklch(0.44 0.17 28);
   --flag: oklch(0.93 0.04 85);
-  --paper-dark: oklch(0.28 0.03 40);
+  --paper-dark: oklch(0.24 0.022 40);
+  --shadow: 0 1px 2px oklch(0.2 0.02 40 / 0.06), 0 14px 30px -20px oklch(0.2 0.02 40 / 0.4);
 }
 
 @theme inline {
@@ -24,6 +28,7 @@ body {
 
 body {
   font-family: var(--font-ui), sans-serif;
+  overflow-x: clip;
 }
 
 .wrap {
@@ -33,9 +38,11 @@ body {
 
 /* Network Ribbon */
 .network-ribbon {
-  border-bottom: 1px dashed var(--rule);
-  padding: 0.45rem 0 0.55rem;
-  font-size: 0.78rem;
+  margin-inline: calc(50% - 50vw);
+  padding: 0.4rem calc(50vw - 50%);
+  background: var(--paper-dark);
+  color: oklch(0.88 0.015 90);
+  font-size: 0.76rem;
 }
 
 .network-ribbon-content {
@@ -49,12 +56,11 @@ body {
 .network-brand {
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  opacity: 0.7;
+  letter-spacing: 0.1em;
 }
 
 .network-icon {
-  color: var(--stamp);
+  color: oklch(0.68 0.18 30);
 }
 
 .network-nav {
@@ -65,19 +71,18 @@ body {
 }
 
 .network-nav-item {
-  color: var(--ink);
+  color: inherit;
   text-decoration: none;
-  font-weight: 500;
-  transition: color 0.15s ease;
+  font-weight: 400;
 }
 
 .network-nav-item:hover {
-  color: var(--stamp);
+  color: #fff;
 }
 
 .network-nav-item.current-site {
   font-weight: 700;
-  color: var(--stamp);
+  color: #fff;
 }
 
 .net-sub {
@@ -90,13 +95,19 @@ body {
 }
 
 .masthead {
+  position: sticky;
+  top: 0;
+  z-index: 20;
   display: flex;
   justify-content: space-between;
-  gap: 1rem;
-  align-items: end;
-  padding: 1.4rem 0 1rem;
-  border-bottom: 3px solid var(--ink);
+  gap: 0.5rem 1.5rem;
+  align-items: center;
   flex-wrap: wrap;
+  margin-inline: calc(50% - 50vw);
+  padding: 0.75rem calc(50vw - 50%);
+  background: oklch(0.962 0.014 92 / 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 3px double var(--ink);
 }
 
 .paper-name {
@@ -104,7 +115,9 @@ body {
   align-items: center;
   gap: 0.6rem;
   font-family: var(--font-essay), serif;
-  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  font-size: 1.75rem;
+  line-height: 1.1;
   color: var(--ink);
   text-decoration: none;
   letter-spacing: -0.03em;
@@ -117,15 +130,17 @@ body {
 }
 
 .deck {
-  margin: 0.2rem 0 0;
-  font-size: 0.95rem;
+  margin: 0.15rem 0 0;
+  font-size: 0.8rem;
+  color: var(--mute);
 }
 
 .masthead nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.7rem 1rem;
+  gap: 0.3rem 1.3rem;
   font-weight: 700;
+  font-size: 0.92rem;
 }
 
 .masthead nav a,
@@ -134,24 +149,31 @@ a {
 }
 
 .paper-foot {
-  border-top: 1px solid var(--rule);
-  margin-top: 3rem;
-  padding: 1.2rem 0 2rem;
-  font-size: 0.92rem;
+  margin: 4rem calc(50% - 50vw) 0;
+  padding: 2rem calc(50vw - 50%) 2.5rem;
+  background: var(--paper-dark);
+  color: oklch(0.86 0.015 90);
+  font-size: 0.9rem;
+  line-height: 1.6;
 }
 
 .flag {
-  background: var(--flag);
-  padding: 0.85rem 1rem;
-  margin: 1.2rem 0;
-  border: 1px solid var(--rule);
+  margin: 0 0 1rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1.6;
+  color: var(--stamp);
 }
 
 h1 {
   font-family: var(--font-essay), serif;
-  font-size: clamp(1.8rem, 4vw, 2.8rem);
-  line-height: 1.15;
-  margin: 1.2rem 0 0.6rem;
+  font-size: clamp(1.9rem, 4.2vw, 3rem);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  margin: 1.6rem 0 0.8rem;
+  text-wrap: balance;
 }
 
 .essay {
@@ -170,26 +192,36 @@ h1 {
 .listings th,
 .listings td {
   text-align: left;
-  padding: 0.55rem 0.45rem;
+  padding: 0.85rem 0.7rem;
   border-bottom: 1px solid var(--rule);
-  vertical-align: top;
+  vertical-align: middle;
 }
 
 .listings th {
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
+  color: var(--mute);
+  background: var(--news);
+  border-bottom: 2px solid var(--ink);
 }
 
 .table-wrap {
   overflow-x: auto;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
 }
 
 .stamp {
+  display: inline-block;
+  white-space: nowrap;
   background: var(--stamp);
-  color: oklch(0.97 0.02 95);
-  border: 0;
-  padding: 0.45rem 0.7rem;
+  color: oklch(0.98 0.015 95);
+  border: 1px solid var(--stamp);
+  border-radius: 5px;
+  padding: 0.7rem 1.1rem;
   font: inherit;
   font-weight: 700;
   text-decoration: none;
@@ -197,7 +229,7 @@ h1 {
 }
 
 .stamp.small {
-  padding: 0.2rem 0.45rem;
+  padding: 0.35rem 0.7rem;
   font-size: 0.82rem;
 }
 
@@ -208,12 +240,6 @@ h1 {
   align-items: center;
   margin: 1rem 0;
   flex-wrap: wrap;
-}
-
-.columns {
-  display: grid;
-  grid-template-columns: 1.3fr 0.7fr;
-  gap: 2rem;
 }
 
 .index a {
@@ -282,8 +308,10 @@ h1 {
 
 .job-card {
   border: 1px solid var(--rule);
-  background: oklch(0.98 0.01 95);
-  padding: 0.95rem 1rem 0.85rem;
+  border-radius: 8px;
+  background: var(--card);
+  padding: 1rem 1.1rem 0.9rem;
+  box-shadow: var(--shadow);
 }
 
 .job-card-meta,
@@ -315,10 +343,6 @@ h1 {
 }
 
 @media (max-width: 800px) {
-  .columns {
-    grid-template-columns: 1fr;
-  }
-
   .job-cards {
     display: grid;
   }
@@ -337,10 +361,12 @@ h1 {
 }
 
 .jobs-filter-panel {
-  background: oklch(0.94 0.02 90);
+  background: var(--card);
   border: 1px solid var(--rule);
-  padding: 1.15rem 1.25rem;
+  border-radius: 8px;
+  padding: 1.1rem;
   margin-bottom: 1.25rem;
+  box-shadow: var(--shadow);
 }
 
 .jobs-search-row {
@@ -369,9 +395,10 @@ h1 {
 
 .jobs-search-input {
   width: 100%;
-  padding: 0.65rem 2rem 0.65rem 2.2rem;
+  padding: 0.75rem 2rem 0.75rem 2.2rem;
   background: var(--news);
   border: 1px solid var(--rule);
+  border-radius: 5px;
   color: var(--ink);
   font-family: inherit;
   font-size: 0.95rem;
@@ -687,10 +714,12 @@ h1 {
 }
 
 .job-content-box {
-  background: oklch(0.98 0.008 95);
+  background: var(--card);
   border: 1px solid var(--rule);
-  padding: 1.5rem 1.75rem;
+  border-radius: 8px;
+  padding: 1.75rem 2rem;
   margin: 1.5rem 0;
+  box-shadow: var(--shadow);
 }
 
 .job-content-box h2 {
@@ -704,8 +733,9 @@ h1 {
   justify-content: space-between;
   align-items: center;
   gap: 1.5rem;
-  background: oklch(0.93 0.02 90);
+  background: var(--flag);
   border: 2px solid var(--ink);
+  border-radius: 8px;
   padding: 1.4rem 1.6rem;
   margin: 2.25rem 0;
   flex-wrap: wrap;
@@ -978,3 +1008,278 @@ h1 {
   border-color: var(--ink);
 }
 
+/* Controls share one corner radius */
+.remote-toggle-label,
+.saved-tab-btn,
+.desk-chip,
+.card-bookmark-btn,
+.view-detail-btn,
+.job-save-btn,
+.job-copy-btn,
+.job-chip,
+.r-desk-pill,
+.desk-foot-pills a {
+  border-radius: 5px;
+}
+
+.similar-job-card,
+.career-mini-card,
+.hub-career-callout,
+.no-matches-box {
+  border-radius: 8px;
+  background: var(--card);
+}
+
+.masthead nav a {
+  text-decoration: none;
+  color: var(--ink);
+  padding: 0.3rem 0;
+  border-bottom: 2px solid transparent;
+}
+
+.masthead nav a:hover {
+  color: var(--stamp);
+  border-bottom-color: var(--stamp);
+}
+
+.paper-foot p {
+  max-width: 75ch;
+}
+
+.paper-foot a {
+  color: #fff;
+}
+
+.stamp:hover {
+  background: var(--stamp-deep);
+  color: #fff;
+}
+
+a.stamp {
+  color: oklch(0.98 0.015 95);
+}
+
+.stamp.ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.stamp.ghost:hover {
+  background: var(--ink);
+  color: var(--news);
+}
+
+/* Front page */
+.front {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 3rem;
+  align-items: center;
+  padding: 2.75rem 0 1rem;
+}
+
+.front h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  line-height: 1.08;
+}
+
+.front .essay {
+  font-size: 0.95rem;
+  color: var(--mute);
+}
+
+.front-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin: 1.5rem 0 0;
+}
+
+.wire {
+  background: var(--card);
+  border: 1px solid var(--ink);
+  border-radius: 8px;
+  box-shadow: 8px 8px 0 oklch(0.2 0.02 40 / 0.1);
+  overflow: hidden;
+}
+
+.wire-head {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0.65rem 1.1rem;
+  background: var(--ink);
+  color: var(--news);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.wire ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.wire li + li {
+  border-top: 1px solid var(--rule);
+}
+
+.wire li a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.8rem 1.1rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.wire li a:hover {
+  background: var(--flag);
+}
+
+.wire-title {
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.wire-meta {
+  font-size: 0.8rem;
+  color: var(--mute);
+}
+
+.rule-heading {
+  margin: 3rem 0 0;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--ink);
+  font-family: var(--font-essay), serif;
+  font-size: 1.5rem;
+}
+
+.listings tbody tr:hover {
+  background: oklch(0.955 0.03 85);
+}
+
+.listings tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.listings time {
+  white-space: nowrap;
+  color: var(--mute);
+}
+
+.listings td a:not(.stamp):not(.table-role-link) {
+  color: var(--mute);
+  font-size: 0.85rem;
+}
+
+.cell-company {
+  font-weight: 700;
+}
+
+.cell-muted {
+  white-space: nowrap;
+  color: var(--mute);
+  font-size: 0.85rem;
+}
+
+.cell-pay {
+  font-weight: 700;
+}
+
+.index {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.4fr;
+  gap: 2rem;
+  margin-top: 3rem;
+  padding-top: 0.5rem;
+  border-top: 3px double var(--ink);
+}
+
+.index h2 {
+  font-family: var(--font-essay), serif;
+  font-size: 1.15rem;
+}
+
+.index a {
+  display: block;
+  margin: 0;
+  padding: 0.45rem 0;
+  border-bottom: 1px dotted var(--rule);
+  text-decoration: none;
+}
+
+.index a:hover {
+  color: var(--stamp);
+}
+
+@media (max-width: 800px) {
+  .front,
+  .index {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .masthead {
+    position: static;
+  }
+
+  .table-wrap {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .network-brand,
+  .net-sub {
+    display: none;
+  }
+}
+
+/* Phones: jobs come before the long introduction, and the desks scroll on one line */
+@media (max-width: 800px) {
+  .front {
+    padding-top: 1.5rem;
+    gap: 1.25rem;
+  }
+
+  .front > div {
+    display: contents;
+  }
+
+  .front .flag,
+  .front h1,
+  .front-actions {
+    margin: 0;
+  }
+
+  .wire {
+    order: 1;
+  }
+
+  .front .essay {
+    order: 2;
+    margin: 0;
+  }
+
+  .masthead nav {
+    flex-wrap: nowrap;
+    width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 800px) {
+  .masthead nav {
+    scrollbar-width: none;
+  }
+}
+
+.job-content-box {
+  overflow-wrap: anywhere;
+}

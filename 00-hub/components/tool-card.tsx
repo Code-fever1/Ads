@@ -1,0 +1,80 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { categories, type ToolEntry } from "@/lib/tools";
+
+const paths: Record<string, ReactNode> = {
+  "mortgage-calculator": <path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-5.5h4V20" />,
+  "loan-calculator": (
+    <>
+      <rect x="3" y="6.5" width="18" height="11" rx="2" />
+      <circle cx="12" cy="12" r="2.6" />
+      <path d="M6.5 12h.01M17.5 12h.01" />
+    </>
+  ),
+  "compound-interest-calculator": <path d="M4 4v16h16M7.5 15l3.5-4 3 2.5L19.5 7M15.5 7h4v4" />,
+  "currency-converter": <path d="M4 8.5h15M15.5 5l3.5 3.5-3.5 3.5M20 15.5H5M8.5 12 5 15.5 8.5 19" />,
+  "uae-gratuity-calculator": (
+    <>
+      <rect x="3" y="8" width="18" height="12" rx="2" />
+      <path d="M8.5 8V5.5h7V8M3 13h18" />
+    </>
+  ),
+  "vat-gst-calculator": (
+    <>
+      <path d="M18.5 5.5l-13 13" />
+      <circle cx="7.5" cy="7.5" r="2.5" />
+      <circle cx="16.5" cy="16.5" r="2.5" />
+    </>
+  ),
+  "json-formatter": (
+    <path d="M8.5 4C6 4 7.5 10 4 12c3.5 2 2 8 4.5 8M15.5 4c2.5 0 1 6 4.5 8-3.5 2-2 8-4.5 8" />
+  ),
+  "image-compressor": (
+    <>
+      <rect x="3.5" y="4.5" width="17" height="15" rx="2" />
+      <circle cx="9" cy="10" r="1.6" />
+      <path d="m4 17 5-4.5 4 3.5 3-2.5 4.5 4" />
+    </>
+  ),
+};
+
+/** Pay calculators are told apart by their currency. */
+const glyphs: Record<string, string> = {
+  "uk-take-home-pay-calculator": "£",
+  "us-paycheck-calculator": "$",
+  "australia-pay-calculator": "A$",
+};
+
+export function ToolIcon({ tool }: { tool: ToolEntry }) {
+  return (
+    <span className="tool-icon" data-cat={tool.category} aria-hidden>
+      {glyphs[tool.slug] ?? (
+        <svg
+          viewBox="0 0 24 24"
+          width="22"
+          height="22"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.7"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          {paths[tool.slug]}
+        </svg>
+      )}
+    </span>
+  );
+}
+
+export function ToolCard({ tool, showCategory = false }: { tool: ToolEntry; showCategory?: boolean }) {
+  return (
+    <Link href={`/tools/${tool.slug}`} className="tool-card">
+      <ToolIcon tool={tool} />
+      <span className="tool-card-body">
+        {showCategory ? <span className="tool-card-cat">{categories[tool.category].label}</span> : null}
+        <span className="tool-card-name">{tool.name}</span>
+        <span className="tool-card-short">{tool.short}</span>
+      </span>
+    </Link>
+  );
+}

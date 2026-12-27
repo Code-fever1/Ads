@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { BoardJob } from "@/lib/types";
 import { matchesHub } from "@/lib/match";
+import { shortDate, whereLabel } from "@/lib/display";
 
 const REFRESH_COOLDOWN_MS = 60_000;
 
@@ -15,16 +16,6 @@ const desks = [
   { label: "Frontend", value: "frontend" },
   { label: "Backend / Infra", value: "backend" },
 ];
-
-function when(iso: string) {
-  return iso.slice(0, 10);
-}
-
-function where(job: BoardJob) {
-  if (job.remote && job.location) return `Remote · ${job.location}`;
-  if (job.remote) return "Remote";
-  return job.location || "On-site";
-}
 
 export function JobsBoard({
   initial,
@@ -198,7 +189,7 @@ export function JobsBoard({
               onChange={(e) => setRemoteOnly(e.target.checked)}
               className="remote-checkbox"
             />
-            <span>Remote Only 🌐</span>
+            <span>Remote only</span>
           </label>
 
           <button
@@ -283,9 +274,9 @@ export function JobsBoard({
                 <li key={job.id} className="job-card">
                   <div className="job-card-top-flex">
                     <p className="job-card-meta">
-                      <time dateTime={job.postedAt}>{when(job.postedAt)}</time>
+                      <time dateTime={job.postedAt}>{shortDate(job.postedAt)}</time>
                       {" · "}
-                      {where(job)}
+                      {whereLabel(job)}
                     </p>
                     <button
                       type="button"
@@ -352,16 +343,16 @@ export function JobsBoard({
                         </button>
                       </td>
                       <td>
-                        <time dateTime={job.postedAt}>{when(job.postedAt)}</time>
+                        <time dateTime={job.postedAt}>{shortDate(job.postedAt)}</time>
                       </td>
                       <td>
                         <Link href={`/job/${job.id}`} className="table-role-link">
                           {job.title}
                         </Link>
                       </td>
-                      <td>{job.company}</td>
-                      <td>{where(job)}</td>
-                      <td>{job.salary}</td>
+                      <td className="cell-company">{job.company}</td>
+                      <td>{whereLabel(job)}</td>
+                      <td className={job.salary === "Not listed" ? "cell-muted" : "cell-pay"}>{job.salary}</td>
                       <td>
                         <a href={job.sourceHome} rel="noopener noreferrer" target="_blank">
                           {job.sourceLabel}

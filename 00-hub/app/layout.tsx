@@ -49,6 +49,14 @@ const consentDefaults =
   `gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});` +
   `gtag('set','ads_data_redaction',true);`;
 
+const footerTools = {
+  "mortgage-calculator": "Mortgage calculator",
+  "us-paycheck-calculator": "US paycheck calculator",
+  "uk-take-home-pay-calculator": "UK take-home pay",
+  "currency-converter": "Currency converter",
+  "json-formatter": "JSON formatter",
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${display.variable} ${ui.variable} h-full`}>
@@ -78,30 +86,45 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <JsonLd data={orgJsonLd()} />
         <JsonLd data={webSiteJsonLd()} />
         <NetworkBar current="hub" />
-        <div className="frame">
-          <header className="mast">
+        <header className="site-header">
+          <div className="wrap mast">
             <Link className="wordmark" href="/">
-              <img src="/mark.png" alt="" width={28} height={28} />
+              <img src="/mark.png" alt="" width={32} height={32} />
               Toolfolio
             </Link>
             <nav aria-label="Main">
-              <Link href="/tools">All tools</Link>
               <a href="https://kiln.toolfolio.page">AI tools</a>
+              <a href="https://rolepaper.toolfolio.page">Jobs</a>
+              <Link href="/tools" className="nav-cta">
+                All tools
+              </Link>
             </nav>
-          </header>
-          {children}
-          <footer className="foot">
-            <nav aria-label="Footer" className="foot-links">
+          </div>
+        </header>
+        <div className="wrap frame">{children}</div>
+        <footer className="foot">
+          <div className="wrap foot-inner">
+            <div>
+              <p className="foot-brand">Toolfolio</p>
+              <p>
+                Free tools from Toolfolio. Results are estimates for planning, not financial, tax or legal advice.
+              </p>
+            </div>
+            <nav aria-label="Calculators" className="foot-col">
+              {Object.entries(footerTools).map(([slug, label]) => (
+                <Link key={slug} href={`/tools/${slug}`}>
+                  {label}
+                </Link>
+              ))}
+            </nav>
+            <nav aria-label="Footer" className="foot-col">
               <Link href="/tools">All tools</Link>
               <Link href="/privacy">Privacy</Link>
               <Link href="/disclosure">Ads</Link>
               <PrivacyChoices />
             </nav>
-            <p>
-              Free tools from Toolfolio. Results are estimates for planning, not financial, tax or legal advice.
-            </p>
-          </footer>
-        </div>
+          </div>
+        </footer>
       </body>
     </html>
   );

@@ -90,6 +90,20 @@ export default function Home() {
           />
         </div>
         <aside className="ochre-panel">
+          <dl className="hero-stats">
+            <div>
+              <dt>tools</dt>
+              <dd>{tools.length}</dd>
+            </div>
+            <div>
+              <dt>categories</dt>
+              <dd>{categories.length}</dd>
+            </div>
+            <div>
+              <dt>comparisons</dt>
+              <dd>{comparisons.length}</dd>
+            </div>
+          </dl>
           <strong>What this is not</strong>
           <p style={{ margin: 0, lineHeight: 1.5 }}>
             Not an automated scrape of 5,000 dead links. Not cracked software. Not pay-to-win
