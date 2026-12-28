@@ -1,0 +1,60 @@
+# Keeps the data files current. It publishes (commits to main) only when the
+# data changed and the affected site still builds.
+name: Update data
+
+on:
+  schedule:
+    - cron: "17 4 * * *" # daily
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: AI API prices
+        working-directory: 01-ai-tools
+        run: node scripts/update-api-prices.mjs
+
+      - name: Public holidays (Mondays)
+        working-directory: 00-hub
+        run: |
+          if [ "$(date -u +%u)" = "1" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            node scripts/update-holidays.mjs
+            # The checked date alone is not worth a deploy.
+            if [ "$(git diff --numstat -- data/holidays.json | cut -f1)" = "1" ]; then git checkout -- data/holidays.json; fi
+          fi
+
+      - name: Build Kiln if its data changed
+        run: |
+          if ! git diff --quiet -- 01-ai-tools/data; then
+            cd 01-ai-tools && npm ci && npm run build
+          fi
+
+      - name: Build the hub if its data changed
+        run: |
+          if ! git diff --quiet -- 00-hub/data; then
+            cd 00-hub && npm ci && npm run build
+          fi
+
+      - name: Publish
+        run: |
+          git add 01-ai-tools/data 00-hub/data
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git config user.name "toolfolio-data"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update prices and holiday data."
+          git push

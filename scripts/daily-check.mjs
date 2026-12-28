@@ -1,0 +1,140 @@
+#!/usr/bin/env node
+/**
+ * Daily health check for toolfolio.page. Run from the repository root:
+ *   node scripts/daily-check.mjs
+ * Prints a markdown report and exits 1 if anything failed. Node 20+, no packages.
+ */
+import { readdirSync, readFileSync } from "node:fs";
+import { Resolver } from "node:dns/promises";
+
+const SITE = "https://toolfolio.page";
+const SITEMAPS = [`${SITE}/sitemap.xml`, `${SITE}/ai/sitemap.xml`, `${SITE}/jobs/sitemap.xml`];
+const JOBS_FEED = `${SITE}/jobs/api/jobs/live`;
+const HOSTS = ["toolfolio.page", "kiln.toolfolio.page", "rolepaper.toolfolio.page", "lottery.toolfolio.page"];
+const MIN_JOBS = 50;
+
+const fails = [];
+const warns = [];
+const passes = [];
+const root = new URL("..", import.meta.url);
+const read = (path) => readFileSync(new URL(path, root), "utf8");
+const ageInDays = (iso) => Math.floor((Date.now() - Date.parse(`${iso}T00:00:00Z`)) / 86_400_000);
+
+const get = (url) => fetch(url, { signal: AbortSignal.timeout(60_000), headers: { "User-Agent": "toolfolio-daily-check" } });
+
+async function checkPages() {
+  for (const sitemap of SITEMAPS) {
+    let urls = [];
+    try {
+      const response = await get(sitemap);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      urls = [...(await response.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replaceAll("&amp;", "&"));
+      if (!urls.length) throw new Error("no addresses in it");
+    } catch (error) {
+      fails.push(`Sitemap ${sitemap}: ${error.message}`);
+      continue;
+    }
+    const broken = [];
+    const queue = [...urls];
+    await Promise.all(
+      Array.from({ length: 8 }, async () => {
+        for (let url = queue.pop(); url; url = queue.pop()) {
+          try {
+            const response = await get(url);
+            if (response.status !== 200) broken.push(`${url} (HTTP ${response.status})`);
+            await response.arrayBuffer();
+          } catch (error) {
+            broken.push(`${url} (${error.message})`);
+          }
+        }
+      }),
+    );
+    if (broken.length) fails.push(`${broken.length} of ${urls.length} pages in ${sitemap} do not load: ${broken.slice(0, 5).join(", ")}`);
+    else passes.push(`${urls.length} pages in ${sitemap} load`);
+  }
+}
+
+async function checkJobs() {
+  try {
+    const feed = await (await get(JOBS_FEED)).json();
+    const sources = ["Remote OK", "Himalayas", "Arbeitnow"].filter((s) => !feed.jobs.some((j) => j.sourceLabel === s));
+    if (feed.count < MIN_JOBS) fails.push(`Job feed has only ${feed.count} jobs (expected at least ${MIN_JOBS})`);
+    else passes.push(`Job feed has ${feed.count} jobs`);
+    if (sources.length) warns.push(`Job feed has nothing from: ${sources.join(", ")}`);
+  } catch (error) {
+    fails.push(`Job feed ${JOBS_FEED}: ${error.message}`);
+  }
+}
+
+function checkToolPrices() {
+  const old = [];
+  const veryOld = [];
+  for (const file of readdirSync(new URL("01-ai-tools/data/tools/", root))) {
+    if (!file.endsWith(".json")) continue;
+    const tool = JSON.parse(read(`01-ai-tools/data/tools/${file}`));
+    const age = ageInDays(tool.lastVerified);
+    if (age > 60) veryOld.push(tool.slug);
+    else if (age > 30) old.push(tool.slug);
+  }
+  if (veryOld.length) fails.push(`${veryOld.length} Kiln tool prices not checked for over 60 days: ${veryOld.join(", ")}`);
+  if (old.length) warns.push(`${old.length} Kiln tool prices not checked for over 30 days: ${old.join(", ")}`);
+  if (!veryOld.length && !old.length) passes.push("Kiln tool prices checked within 30 days");
+}
+
+function checkFigures() {
+  const source = read("00-hub/lib/figures.ts");
+  let due = 0;
+  for (const match of source.matchAll(/label: "([^"]+)",\s+checkedOn: "[\d-]+",\s+reviewBy: "([\d-]+)"/g)) {
+    const [, label, reviewBy] = match;
+    const left = -ageInDays(reviewBy);
+    if (left < 0) fails.push(`Figures overdue for review since ${reviewBy}: ${label}`);
+    else if (left <= 30) warns.push(`Figures due for review on ${reviewBy}: ${label}`);
+    else continue;
+    due += 1;
+  }
+  if (!due) passes.push("No tax figures are due for review within 30 days");
+
+  const holidays = JSON.parse(read("00-hub/data/holidays.json")).checkedOn;
+  if (ageInDays(holidays) > 100) warns.push(`Holiday data last refreshed ${holidays}: run 00-hub/scripts/update-holidays.mjs`);
+  const salaries = JSON.parse(read("00-hub/data/us-occupations.json")).checkedOn;
+  if (ageInDays(salaries) > 400) warns.push(`US salary data last refreshed ${salaries}: run 00-hub/scripts/update-salaries.mjs`);
+}
+
+async function checkDns() {
+  const dns = new Resolver({ timeout: 10_000, tries: 2 });
+  dns.setServers(["8.8.8.8"]);
+  const lookup = async (method, name) => {
+    try {
+      return await dns[method](name);
+    } catch {
+      return [];
+    }
+  };
+
+  const nameservers = await lookup("resolveNs", "toolfolio.page");
+  const providers = new Set(nameservers.map((n) => n.split(".").slice(-2).join(".")));
+  if (providers.size > 1) fails.push(`DNS is split between providers: ${[...providers].join(" and ")}`);
+  else if (providers.size === 1) passes.push(`DNS is run by one provider (${[...providers][0]})`);
+  else fails.push("No nameservers found for toolfolio.page");
+
+  if (!(await lookup("resolveMx", "toolfolio.page")).length) fails.push("No mail record: hello@toolfolio.page cannot receive email");
+  if (!(await lookup("resolveTxt", "toolfolio.page")).some((r) => r.join("").startsWith("google-site-verification"))) {
+    warns.push("The Google verification record did not come back (Search Console may lose verification)");
+  }
+  for (const host of HOSTS) {
+    if (!(await lookup("resolve4", host)).length) fails.push(`${host} does not resolve`);
+  }
+}
+
+checkToolPrices();
+checkFigures();
+await Promise.all([checkPages(), checkJobs(), checkDns()]);
+
+const section = (title, list) => (list.length ? `\n## ${title}\n\n${list.map((line) => `- ${line}`).join("\n")}\n` : "");
+console.log(
+  `# Daily check ${new Date().toISOString().slice(0, 10)}\n\n${fails.length} failed, ${warns.length} warnings, ${passes.length} passed.` +
+    section("Failed", fails) +
+    section("Warnings", warns) +
+    section("Passed", passes),
+);
+process.exitCode = fails.length ? 1 : 0;
