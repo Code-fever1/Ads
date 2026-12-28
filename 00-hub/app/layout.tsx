@@ -32,6 +32,9 @@ export const metadata: Metadata = {
     icon: [{ url: "/mark.png", type: "image/png" }],
     apple: "/mark.png",
   },
+  other: {
+    "google-adsense-account": "ca-pub-5974580626732926",
+  },
 };
 
 /**
