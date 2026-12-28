@@ -37,22 +37,22 @@ Duplicate from Kiln, then change names/domains:
 
 ## AdSense (network-wide)
 
-> **Status (10 Dec 2026): PAUSED / REMOVED.** The previous AdSense account was terminated. All active `<script>` tags and `00-hub/public/ads.txt` have been removed so zero terminated publisher IDs are served. Reusable structure (`/privacy`, `/disclosure`, `00-hub/next.config.ts` `/ads.txt` header, and `ADSENSE_CLIENT_ID` / `NEXT_PUBLIC_ADSENSE_CLIENT_ID` conditional hooks in `00-hub`, `01-ai-tools`, and `02-jobs`) is kept in place for fast re-alignment once a new AdSense account is created.
+> **Status (28 Dec 2026): SUBMITTED, getting ready.** `toolfolio.page` is added in AdSense with publisher `ca-pub-5974580626732926`, the same ID that was removed on 10 Dec 2026 as terminated. The hub serves the `google-adsense-account` meta tag and `ads.txt`. No ad script is loaded: `ADSENSE_CLIENT_ID` stays empty until the site is **Ready**.
 
 | Item | Value |
 | --- | --- |
-| Status | **Pending new account** (previous account terminated & removed on 10 Dec 2026) |
-| Publisher | `TBD` — set `NEXT_PUBLIC_ADSENSE_CLIENT_ID` (or fallback in `lib/site.ts`) once issued |
-| ads.txt | **Removed** — recreate `00-hub/public/ads.txt` (`google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0`) at apex only when new ID is issued |
+| Status | **Getting ready** (submitted 28 Dec 2026) |
+| Publisher | `ca-pub-5974580626732926` (meta tag in `00-hub/app/layout.tsx`) |
+| ads.txt | `00-hub/public/ads.txt`, apex only |
 | Privacy | `https://toolfolio.page/privacy` |
 | Disclosure | `https://toolfolio.page/disclosure` |
 | CMP site name | **Toolfolio** (not Kiln) |
 | Eligible sites (hooked & ready) | `00-hub`, `01-ai-tools`, `02-jobs` (`lib/site.ts` → `ADSENSE_CLIENT_ID`, currently `""` so no tag renders) |
 | Excluded sites | `04-lottery` (never add AdSense without gambling certification) |
 
-### Re-alignment checklist (when new AdSense account is ready)
-1. Set `NEXT_PUBLIC_ADSENSE_CLIENT_ID=ca-pub-XXXXXXXXXXXXXXXX` in Vercel (or update `ADSENSE_CLIENT_ID` fallback in `00-hub/lib/site.ts`, `01-ai-tools/lib/site.ts`, `02-jobs/lib/site.ts`, and any new eligible sites).
-2. Add `00-hub/public/ads.txt` with `google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0` (`00-hub/next.config.ts` already sets `Content-Type: text/plain; charset=utf-8` for `/ads.txt`).
+### Turning ads on (when the site is Ready)
+1. Set `NEXT_PUBLIC_ADSENSE_CLIENT_ID=ca-pub-5974580626732926` in Vercel (or update `ADSENSE_CLIENT_ID` fallback in `00-hub/lib/site.ts`, `01-ai-tools/lib/site.ts`, `02-jobs/lib/site.ts`, and any new eligible sites).
+2. Keep `00-hub/public/ads.txt` matching the publisher ID.
 3. Verify `04-lottery` still renders zero AdSense tags, update this table, and redeploy.
 
 ## Query targeting (honest)
