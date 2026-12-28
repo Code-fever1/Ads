@@ -100,29 +100,59 @@ function checkFigures() {
   if (ageInDays(salaries) > 400) warns.push(`US salary data last refreshed ${salaries}: run 00-hub/scripts/update-salaries.mjs`);
 }
 
+// Ordinary lookups answer from whichever server replies, so a half-broken setup
+// passes at random. This asks the registry for the nameservers and then each one.
 async function checkDns() {
-  const dns = new Resolver({ timeout: 10_000, tries: 2 });
-  dns.setServers(["8.8.8.8"]);
-  const lookup = async (method, name) => {
-    try {
-      return await dns[method](name);
-    } catch {
-      return [];
-    }
-  };
-
-  const nameservers = await lookup("resolveNs", "toolfolio.page");
-  const providers = new Set(nameservers.map((n) => n.split(".").slice(-2).join(".")));
-  if (providers.size > 1) fails.push(`DNS is split between providers: ${[...providers].join(" and ")}`);
-  else if (providers.size === 1) passes.push(`DNS is run by one provider (${[...providers][0]})`);
-  else fails.push("No nameservers found for toolfolio.page");
-
-  if (!(await lookup("resolveMx", "toolfolio.page")).length) fails.push("No mail record: hello@toolfolio.page cannot receive email");
-  if (!(await lookup("resolveTxt", "toolfolio.page")).some((r) => r.join("").startsWith("google-site-verification"))) {
-    warns.push("The Google verification record did not come back (Search Console may lose verification)");
+  let nameservers;
+  try {
+    const record = await (await get("https://rdap.org/domain/toolfolio.page")).json();
+    nameservers = record.nameservers.map((n) => n.ldhName.toLowerCase());
+    if (!nameservers.length) throw new Error("none listed");
+  } catch (error) {
+    warns.push(`Could not read the domain's nameservers from the registry (${error.message})`);
+    return;
   }
-  for (const host of HOSTS) {
-    if (!(await lookup("resolve4", host)).length) fails.push(`${host} does not resolve`);
+
+  const providers = new Set(nameservers.map((n) => n.split(".").slice(-2).join(".")));
+  if (providers.size > 1) fails.push(`DNS is split between providers: ${[...providers].sort().join(" and ")}`);
+  else passes.push(`DNS is run by one provider (${[...providers][0]})`);
+
+  const options = { timeout: 10_000, tries: 2 };
+  const publicDns = new Resolver(options);
+  publicDns.setServers(["8.8.8.8"]);
+  const missing = Object.fromEntries(HOSTS.map((host) => [host, []]));
+  const noMail = [];
+  const noVerification = [];
+
+  for (const nameserver of nameservers) {
+    const dns = new Resolver(options);
+    try {
+      dns.setServers(await publicDns.resolve4(nameserver));
+    } catch {
+      warns.push(`Could not reach the nameserver ${nameserver}`);
+      continue;
+    }
+    const has = async (method, name) => {
+      try {
+        return (await dns[method](name)).length > 0;
+      } catch {
+        return false;
+      }
+    };
+    for (const host of HOSTS) {
+      if (!(await has("resolve4", host)) && !(await has("resolveCname", host))) missing[host].push(nameserver);
+    }
+    if (!(await has("resolveMx", "toolfolio.page"))) noMail.push(nameserver);
+    if (!(await has("resolveTxt", "toolfolio.page"))) noVerification.push(nameserver);
+  }
+
+  for (const [host, failed] of Object.entries(missing)) {
+    if (failed.length) fails.push(`${host} is missing on ${failed.length} of ${nameservers.length} nameservers`);
+  }
+  if (noMail.length === nameservers.length) fails.push("No mail record: hello@toolfolio.page cannot receive email");
+  else if (noMail.length) fails.push(`The mail record is missing on ${noMail.length} of ${nameservers.length} nameservers`);
+  if (noVerification.length) {
+    warns.push(`The Google verification record is missing on ${noVerification.length} of ${nameservers.length} nameservers`);
   }
 }
 
