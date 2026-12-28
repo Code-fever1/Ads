@@ -5,19 +5,24 @@ export function pageMeta({
   description,
   path,
   type = "website",
+  image = "/opengraph-image",
 }: {
   title: string;
   description: string;
   path: string;
   type?: "website" | "article";
+  image?: string;
 }): Metadata {
   const url = `https://toolfolio.page${path === "/" ? "" : path}`;
   // Named here because a page's own openGraph block replaces the inherited one, image included.
-  const images = [{ url: "/opengraph-image", width: 1200, height: 630 }];
+  const images = [{ url: image, width: 1200, height: image === "/opengraph-image" ? 630 : 675 }];
   return {
     title,
     description,
-    alternates: { canonical: path },
+    alternates: {
+      canonical: path,
+      ...(path.startsWith("/news") ? { types: { "application/rss+xml": "/news/feed.xml" } } : {}),
+    },
     openGraph: {
       title,
       description,

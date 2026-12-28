@@ -18,6 +18,9 @@ ${toolLines}
 
 Tax and pay calculators use official figures (IRS, GOV.UK/HMRC, ATO, UAE government) and each page lists its sources and the date they were last checked. Results are estimates, not tax, legal or financial advice.
 
+## News
+- https://toolfolio.page/news: sourced news on money, work, technology and holidays for the US and UK.
+
 ## Pay, dates and holidays
 - https://toolfolio.page/salary: take-home pay for common salaries in the UK, US and Australia.
 - https://toolfolio.page/holidays: public holidays in the UK, US, Canada and Australia.

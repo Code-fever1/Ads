@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { ToolIcon } from "@/components/tool-card";
 import { JsonLd } from "@/components/chrome";
+import { StoryList } from "@/components/story-list";
 import { ToolFinder } from "@/components/tool-finder";
 import { itemListJsonLd } from "@/lib/jsonld";
+import { stories } from "@/lib/news";
 import { getPopularTools } from "@/lib/popularity";
 import { activeSeasons } from "@/lib/seasons";
 import { pageMeta } from "@/lib/seo";
@@ -81,6 +83,16 @@ export default async function Home() {
           </ul>
         </div>
       </section>
+
+      {stories.length ? (
+        <section aria-labelledby="news-heading">
+          <h2 id="news-heading">Latest news</h2>
+          <StoryList stories={stories.slice(0, 3)} />
+          <p>
+            <Link href="/news">All news →</Link>
+          </p>
+        </section>
+      ) : null}
 
       <section id="find" aria-labelledby="all-heading">
         <h2 id="all-heading">Find a tool</h2>

@@ -2,7 +2,7 @@
  * Take-home pay for the UK, US and Australia. Pure functions, used both by the
  * interactive calculators and by the pre-built pages under /salary.
  */
-import { au2026, bandTax, sdlt, uk2026, usFica, usYears, type Band, type FilingStatus } from "@/lib/figures";
+import { au2026, bandTax, ca2027, sdlt, uk2026, usFica, usYears, type Band, type CaProvinceCode, type FilingStatus } from "@/lib/figures";
 
 export function usTakeHome(input: {
   year: number;
@@ -103,4 +103,80 @@ export function stampDuty(input: { price: number; firstTime: boolean; additional
   const base = slices.reduce((sum, s) => sum + s.tax, 0);
   const surcharge = input.price * surchargeRate;
   return { relief, slices, base, surcharge, total: base + surcharge };
+}
+
+/**
+ * Canadian take-home pay for a full year of salary, following the annual
+ * formulas in CRA guide T4127 (factors are named as in the guide). Assumes one
+ * employer, only the basic personal and Canada employment amounts, and no
+ * dependants or labour-sponsored fund credits.
+ */
+export function canadaTakeHome(input: { gross: number; province: CaProvinceCode; rrsp?: number }) {
+  const f = ca2027;
+  const gross = Math.max(input.gross, 0);
+  const rrsp = Math.min(Math.max(input.rrsp ?? 0, 0), gross);
+  const province = f.provinces[input.province];
+
+  const cpp = Math.min(Math.max(gross - f.cpp.exemption, 0) * f.cpp.rate, f.cpp.max);
+  const cpp2 = Math.min(Math.max(Math.min(gross, f.cpp2.to) - f.cpp2.from, 0) * f.cpp2.rate, f.cpp2.max);
+  const ei = Math.min(Math.min(gross, f.ei.maxEarnings) * f.ei.rate, f.ei.max);
+  // The extra CPP portions are a deduction; the base portion earns a tax credit.
+  const deduction = cpp * (f.cpp.extraRate / f.cpp.rate) + cpp2;
+  const baseCpp = Math.min(cpp * (f.cpp.baseRate / f.cpp.rate), f.cpp.baseMax);
+  const taxable = Math.max(gross - rrsp - deduction, 0);
+
+  const bandFor = (bands: [number, number, number][]) => [...bands].reverse().find(([from]) => taxable >= from)!;
+
+  // Federal
+  const [, rate, constant] = bandFor(f.federal.bands);
+  const bpa = f.federal.basicAmount;
+  const federalBasic =
+    bpa.max - (bpa.max - bpa.min) * Math.min(Math.max((taxable - bpa.taperFrom) / (bpa.taperTo - bpa.taperFrom), 0), 1);
+  const lowest = f.federal.bands[0][1];
+  const federal = Math.max(
+    rate * taxable -
+      constant -
+      lowest * federalBasic -
+      lowest * (baseCpp + ei) -
+      lowest * Math.min(gross, f.federal.employmentAmount),
+    0,
+  );
+
+  // Provincial or territorial
+  const [, pRate, pConstant] = bandFor(province.bands as [number, number, number][]);
+  const pLowest = province.bands[0][1] as number;
+  let claim = province.basicAmount;
+  if (input.province === "MB") claim = province.basicAmount * (1 - Math.min(Math.max((taxable - 200000) / 200000, 0), 1));
+  if (input.province === "YT") claim = federalBasic;
+  const k1p = pLowest * claim;
+  const k2p = pLowest * (baseCpp + ei);
+  const k4p = input.province === "YT" ? pLowest * Math.min(gross, f.federal.employmentAmount) : 0;
+  // Alberta's supplemental credit when the basic credits are large.
+  const k5p = input.province === "AB" ? Math.max((k1p + k2p - 4993.92) * 0.25, 0) : 0;
+  const t4 = Math.max(pRate * taxable - pConstant - k1p - k2p - k4p - k5p, 0);
+
+  let surtax = 0;
+  let healthPremium = 0;
+  let reduction = 0;
+  if (input.province === "ON") {
+    surtax = 0.2 * Math.max(t4 - 5940, 0) + 0.36 * Math.max(t4 - 7603, 0);
+    const steps: [number, number, number, number][] = [
+      // above this taxable income: base premium, rate on the excess, cap
+      [200000, 750, 0.25, 900],
+      [72000, 600, 0.25, 750],
+      [48000, 450, 0.25, 600],
+      [36000, 300, 0.06, 450],
+      [20000, 0, 0.06, 300],
+    ];
+    const step = steps.find(([from]) => taxable > from);
+    if (step) healthPremium = Math.min(step[1] + step[2] * (taxable - step[0]), step[3]);
+    reduction = Math.max(Math.min(t4 + surtax, 2 * 306 - (t4 + surtax)), 0);
+  }
+  if (input.province === "BC" && taxable <= 44952) {
+    reduction = Math.max(Math.min(t4, 690 - Math.max(taxable - 25570, 0) * 0.0356), 0);
+  }
+  const provincial = Math.max(t4 + surtax + healthPremium - reduction, 0);
+
+  const takeHome = gross - rrsp - federal - provincial - cpp - cpp2 - ei;
+  return { gross, rrsp, taxable, federal, provincial, healthPremium, cpp, cpp2, ei, takeHome };
 }

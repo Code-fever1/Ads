@@ -126,9 +126,23 @@ async function checkDns() {
   }
 }
 
+async function checkNews() {
+  const stories = JSON.parse(read("00-hub/data/news-index.json"));
+  const newest = stories[0]?.published;
+  const hours = newest ? Math.floor((Date.now() - Date.parse(newest)) / 3_600_000) : Infinity;
+  if (hours > 48) warns.push(`No news story for ${Number.isFinite(hours) ? `${Math.floor(hours / 24)} days` : "any day yet"}`);
+  else passes.push(`Newest news story is ${hours} hours old`);
+  try {
+    const response = await get(`${SITE}/news-sitemap.xml`);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  } catch (error) {
+    fails.push(`News sitemap: ${error.message}`);
+  }
+}
+
 checkToolPrices();
 checkFigures();
-await Promise.all([checkPages(), checkJobs(), checkDns()]);
+await Promise.all([checkPages(), checkJobs(), checkNews(), checkDns()]);
 
 const section = (title, list) => (list.length ? `\n## ${title}\n\n${list.map((line) => `- ${line}`).join("\n")}\n` : "");
 console.log(

@@ -323,3 +323,59 @@ export const sdlt = {
   /** The surcharges do not apply below this price. */
   surchargeFrom: 40000,
 };
+
+// ---------------------------------------------------------------- Canada 2027
+
+type CaProvince = {
+  name: string;
+  /** Taxable income where each band starts, its rate, and the CRA constant for that band. */
+  bands: [from: number, rate: number, constant: number][];
+  basicAmount: number;
+};
+
+export const ca2027 = {
+  year: 2027,
+  meta: {
+    label: "Canada payroll deductions 2027 (CRA T4127, 124th edition)",
+    checkedOn: "2026-12-28",
+    reviewBy: "2027-12-31",
+    sources: [
+      {
+        label: "CRA: T4127 Payroll Deductions Formulas, effective 1 January 2027",
+        url: "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+      },
+    ],
+  } satisfies FigureSet,
+  federal: {
+    bands: [
+      [0, 0.14, 0],
+      [60044, 0.205, 3903],
+      [120088, 0.26, 10508],
+      [186157, 0.29, 16092],
+      [265203, 0.33, 26701],
+    ] as [number, number, number][],
+    /** Basic personal amount: full up to `taperFrom`, falling to `min` at `taperTo`. */
+    basicAmount: { max: 16879, min: 15214, taperFrom: 186157, taperTo: 265203 },
+    employmentAmount: 1540,
+  },
+  cpp: { exemption: 3500, rate: 0.0575, baseRate: 0.0475, extraRate: 0.01, max: 4209, baseMax: 3477 },
+  cpp2: { from: 76700, to: 87400, rate: 0.04, max: 428 },
+  ei: { maxEarnings: 70800, rate: 0.0164, max: 1161.12 },
+  /** Quebec runs its own tax, pension and parental insurance system and is not covered. */
+  provinces: {
+    AB: { name: "Alberta", basicAmount: 23225, bands: [[0, 0.08, 0], [62424, 0.1, 1248], [157344, 0.12, 4395], [188813, 0.13, 6283], [251750, 0.14, 8801], [377625, 0.15, 12577]] },
+    BC: { name: "British Columbia", basicAmount: 13216, bands: [[0, 0.056, 0], [50363, 0.077, 1058], [100728, 0.105, 3878], [115648, 0.1229, 5948], [140430, 0.147, 9332], [190405, 0.168, 13331], [265545, 0.205, 23156]] },
+    MB: { name: "Manitoba", basicAmount: 15780, bands: [[0, 0.108, 0], [47000, 0.1275, 917], [100000, 0.174, 5567]] },
+    NB: { name: "New Brunswick", basicAmount: 14019, bands: [[0, 0.094, 0], [53693, 0.14, 2470], [107388, 0.16, 4618], [198902, 0.195, 11579]] },
+    NL: { name: "Newfoundland and Labrador", basicAmount: 15495, bands: [[0, 0.087, 0], [46152, 0.145, 2677], [92303, 0.158, 3877], [164792, 0.178, 7173], [230710, 0.198, 11787], [294734, 0.208, 14734], [589469, 0.213, 17681], [1178938, 0.218, 23576]] },
+    NS: { name: "Nova Scotia", basicAmount: 12350, bands: [[0, 0.0879, 0], [32080, 0.1495, 1976], [64160, 0.1667, 3080], [100827, 0.175, 3917], [162624, 0.21, 9608]] },
+    NT: { name: "Northwest Territories", basicAmount: 18672, bands: [[0, 0.059, 0], [54381, 0.086, 1468], [108765, 0.122, 5384], [176827, 0.1405, 8655]] },
+    NU: { name: "Nunavut", basicAmount: 20170, bands: [[0, 0.04, 0], [57252, 0.07, 1718], [114503, 0.09, 4008], [186156, 0.115, 8662]] },
+    ON: { name: "Ontario", basicAmount: 13261, bands: [[0, 0.0505, 0], [55023, 0.0915, 2256], [110049, 0.1116, 4468], [150000, 0.1216, 5968], [220000, 0.1316, 8168]] },
+    PE: { name: "Prince Edward Island", basicAmount: 15000, bands: [[0, 0.095, 0], [33928, 0.1347, 1347], [65820, 0.166, 3407], [106890, 0.1762, 4497], [142520, 0.19, 6464], [200000, 0.2, 8464]] },
+    SK: { name: "Saskatchewan", basicAmount: 21411, bands: [[0, 0.105, 0], [55950, 0.125, 1119], [159856, 0.145, 4316]] },
+    YT: { name: "Yukon", basicAmount: 16879, bands: [[0, 0.064, 0], [60044, 0.09, 1561], [120088, 0.109, 3843], [186157, 0.128, 7380], [500000, 0.15, 18380]] },
+  } satisfies Record<string, CaProvince>,
+};
+
+export type CaProvinceCode = keyof typeof ca2027.provinces;

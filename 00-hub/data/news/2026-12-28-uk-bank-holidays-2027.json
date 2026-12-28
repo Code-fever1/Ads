@@ -1,0 +1,35 @@
+{
+  "title": "UK bank holidays 2027: the dates, with two substitute days at Christmas",
+  "description": "England and Wales get eight bank holidays in 2027, Scotland nine and Northern Ireland ten. Christmas falls on a weekend, so the days off move.",
+  "published": "2026-12-28T10:24:00Z",
+  "category": "holidays",
+  "region": "uk",
+  "keyPoints": [
+    "England and Wales have eight bank holidays in 2027, Scotland nine and Northern Ireland ten.",
+    "Christmas Day and Boxing Day fall on a weekend, so Monday 27 and Tuesday 28 December are holidays instead.",
+    "Scotland's 2nd January holiday moves to Monday 4 January."
+  ],
+  "body": [
+    { "p": "The first bank holiday of 2027 is New Year's Day, Friday 1 January, across the whole of the UK. It gives everyone a three-day weekend at the start of the year. Scotland gets a longer one: 2 January falls on a Saturday, so its second new year holiday moves to Monday 4 January." },
+    { "h2": "England and Wales" },
+    { "list": [
+      "Friday 1 January: New Year's Day",
+      "Friday 26 March: Good Friday",
+      "Monday 29 March: Easter Monday",
+      "Monday 3 May: Early May bank holiday",
+      "Monday 31 May: Spring bank holiday",
+      "Monday 30 August: Summer bank holiday",
+      "Monday 27 December: Christmas Day substitute",
+      "Tuesday 28 December: Boxing Day substitute"
+    ] },
+    { "h2": "Where Scotland and Northern Ireland differ" },
+    { "p": "Scotland takes Monday 4 January and St Andrew's Day on Tuesday 30 November, has its summer holiday earlier on Monday 2 August, and does not have Easter Monday. Northern Ireland has the England and Wales dates plus St Patrick's Day on Wednesday 17 March and the Battle of the Boyne holiday on Monday 12 July." },
+    { "h2": "Planning leave" },
+    { "p": "Easter is the longest natural break: Good Friday to Easter Monday is four days off in England, Wales and Northern Ireland without using any annual leave. In late December, booking the three working days of 29 to 31 December joins the Christmas substitute days to the new year weekend. Anyone with a Scottish contract should note that 4 January is a holiday there, so the first working week of the year is a day shorter than in England." },
+    { "p": "Bank holidays are not automatically paid time off. Whether you get the day, or a day in its place, depends on your employment contract, so check it before you book." }
+  ],
+  "sources": [
+    { "name": "GOV.UK: UK bank holidays", "url": "https://www.gov.uk/bank-holidays" }
+  ],
+  "related": ["/holidays/uk/2027", "/days-until/easter"]
+}

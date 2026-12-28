@@ -53,6 +53,7 @@ const glyphs: Record<string, string> = {
   "uk-take-home-pay-calculator": "£",
   "us-paycheck-calculator": "$",
   "australia-pay-calculator": "A$",
+  "canada-pay-calculator": "C$",
 };
 
 export function ToolIcon({ tool }: { tool: ToolEntry }) {

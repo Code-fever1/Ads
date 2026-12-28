@@ -66,7 +66,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}${consentDefaults}gtag('js',new Date());gtag('set','cookie_domain','toolfolio.page');(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MHVKR5DM');`,
+            __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}${consentDefaults}gtag('js',new Date());gtag('set','cookie_domain','toolfolio.page');if(location.pathname.indexOf('/embed/')!==0)(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MHVKR5DM');`,
           }}
         />
         {ADSENSE_CLIENT_ID ? (
@@ -96,6 +96,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               Toolfolio
             </Link>
             <nav aria-label="Main">
+              <Link href="/news">News</Link>
               <a href="/ai">AI tools</a>
               <a href="/jobs">Jobs</a>
               <Link href="/holidays">Holidays</Link>
@@ -123,10 +124,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </nav>
             <nav aria-label="Footer" className="foot-col">
               <Link href="/tools">All tools</Link>
+              <Link href="/news">News</Link>
               <Link href="/salary">Salary after tax</Link>
               <Link href="/holidays">Holidays</Link>
               <Link href="/days-until">Countdowns</Link>
               <Link href="/week-number">Week number</Link>
+              <Link href="/widgets">Widgets for your site</Link>
               <Link href="/about">About</Link>
               <Link href="/contact">Contact</Link>
               <Link href="/privacy">Privacy</Link>

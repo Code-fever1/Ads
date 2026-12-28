@@ -27,6 +27,7 @@ export default function robots(): MetadataRoute.Robots {
     ],
     sitemap: [
       "https://toolfolio.page/sitemap.xml",
+      "https://toolfolio.page/news-sitemap.xml",
       "https://toolfolio.page/ai/sitemap.xml",
       "https://toolfolio.page/jobs/sitemap.xml",
     ],

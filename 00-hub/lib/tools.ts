@@ -127,6 +127,16 @@ export const tools: ToolEntry[] = [
     appCategory: "FinanceApplication",
   },
   {
+    slug: "canada-pay-calculator",
+    name: "Canada Take-Home Pay Calculator 2027",
+    short: "Federal and provincial tax, CPP and EI on a 2027 salary, outside Quebec.",
+    category: "pay",
+    markets: ["CA"],
+    keywords: ["canada salary", "take home pay", "cra", "cpp", "ei", "ontario tax", "after tax", "paycheque"],
+    updated: "2026-12-28",
+    appCategory: "FinanceApplication",
+  },
+  {
     slug: "uae-gratuity-calculator",
     name: "UAE Gratuity Calculator",
     short: "End-of-service benefit for private-sector employees under the UAE Labour Law.",

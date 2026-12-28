@@ -1,0 +1,126 @@
+[
+ {
+  "slug": "us-tax-brackets-2027",
+  "title": "New US tax brackets start on 1 January: what changes in 2027",
+  "description": "The standard deduction rises to $16,600 for single filers and every bracket moves up. Here is what that means on a $60,000 or $100,000 salary.",
+  "published": "2026-12-28T10:54:00Z",
+  "category": "money",
+  "region": "us",
+  "keyPoints": [
+   "The standard deduction becomes $16,600 for single filers and $33,200 for married couples filing jointly.",
+   "Bracket thresholds rise, so slightly less of the same salary is taxed at the higher rates.",
+   "The new figures apply to income earned in 2027, not to the return you file in early 2027."
+  ],
+  "body": [
+   {
+    "p": "The Internal Revenue Service's inflation adjustments for tax year 2027, announced on 5 November 2026 (IR-2026-133), take effect on 1 January. The rates themselves do not change: the top rate stays at 37%. What moves is the income at which each rate begins, and the amount you can earn before federal income tax starts."
+   },
+   {
+    "h2": "The standard deduction"
+   },
+   {
+    "p": "For single filers and married people filing separately the deduction rises from $16,100 to $16,600. For married couples filing jointly it rises by $1,000 to $33,200, and for heads of household it goes from $24,150 to $24,925."
+   },
+   {
+    "h2": "Single filer brackets for 2027"
+   },
+   {
+    "list": [
+     "10% on taxable income up to $12,800",
+     "12% over $12,800",
+     "22% over $52,025",
+     "24% over $109,125",
+     "32% over $208,325",
+     "35% over $264,550",
+     "37% over $661,375"
+    ]
+   },
+   {
+    "p": "For married couples filing jointly the thresholds are $25,600, $104,050, $218,250, $416,650, $529,100 and $793,650."
+   },
+   {
+    "h2": "What it means for a paycheck"
+   },
+   {
+    "p": "Take a single filer with a $60,000 salary, the standard deduction and no other adjustments. Federal income tax works out at $5,020 under the 2026 figures and $4,952 under the 2027 ones, a saving of $68 a year. At $100,000 the same comparison is about $13,170 against $12,890, or roughly $280 a year. These are our calculations from the published thresholds, and they leave out state tax, credits and payroll taxes."
+   },
+   {
+    "h2": "Also changing"
+   },
+   {
+    "p": "The maximum child tax credit rises by $100 to $2,300, and the refundable part rises by the same amount to $1,800."
+   },
+   {
+    "p": "If you are filing early next year, use the 2026 figures: that return covers money you earned in 2026. The new brackets show up in the tax withheld from pay received from January."
+   }
+  ],
+  "sources": [
+   {
+    "name": "IRS: Tax inflation adjustments for tax year 2027",
+    "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts"
+   }
+  ],
+  "related": [
+   "/tools/us-paycheck-calculator",
+   "/salary/us/60000-after-tax"
+  ]
+ },
+ {
+  "slug": "uk-bank-holidays-2027",
+  "title": "UK bank holidays 2027: the dates, with two substitute days at Christmas",
+  "description": "England and Wales get eight bank holidays in 2027, Scotland nine and Northern Ireland ten. Christmas falls on a weekend, so the days off move.",
+  "published": "2026-12-28T10:24:00Z",
+  "category": "holidays",
+  "region": "uk",
+  "keyPoints": [
+   "England and Wales have eight bank holidays in 2027, Scotland nine and Northern Ireland ten.",
+   "Christmas Day and Boxing Day fall on a weekend, so Monday 27 and Tuesday 28 December are holidays instead.",
+   "Scotland's 2nd January holiday moves to Monday 4 January."
+  ],
+  "body": [
+   {
+    "p": "The first bank holiday of 2027 is New Year's Day, Friday 1 January, across the whole of the UK. It gives everyone a three-day weekend at the start of the year. Scotland gets a longer one: 2 January falls on a Saturday, so its second new year holiday moves to Monday 4 January."
+   },
+   {
+    "h2": "England and Wales"
+   },
+   {
+    "list": [
+     "Friday 1 January: New Year's Day",
+     "Friday 26 March: Good Friday",
+     "Monday 29 March: Easter Monday",
+     "Monday 3 May: Early May bank holiday",
+     "Monday 31 May: Spring bank holiday",
+     "Monday 30 August: Summer bank holiday",
+     "Monday 27 December: Christmas Day substitute",
+     "Tuesday 28 December: Boxing Day substitute"
+    ]
+   },
+   {
+    "h2": "Where Scotland and Northern Ireland differ"
+   },
+   {
+    "p": "Scotland takes Monday 4 January and St Andrew's Day on Tuesday 30 November, has its summer holiday earlier on Monday 2 August, and does not have Easter Monday. Northern Ireland has the England and Wales dates plus St Patrick's Day on Wednesday 17 March and the Battle of the Boyne holiday on Monday 12 July."
+   },
+   {
+    "h2": "Planning leave"
+   },
+   {
+    "p": "Easter is the longest natural break: Good Friday to Easter Monday is four days off in England, Wales and Northern Ireland without using any annual leave. In late December, booking the three working days of 29 to 31 December joins the Christmas substitute days to the new year weekend. Anyone with a Scottish contract should note that 4 January is a holiday there, so the first working week of the year is a day shorter than in England."
+   },
+   {
+    "p": "Bank holidays are not automatically paid time off. Whether you get the day, or a day in its place, depends on your employment contract, so check it before you book."
+   }
+  ],
+  "sources": [
+   {
+    "name": "GOV.UK: UK bank holidays",
+    "url": "https://www.gov.uk/bank-holidays"
+   }
+  ],
+  "related": [
+   "/holidays/uk/2027",
+   "/days-until/easter"
+  ]
+ }
+]

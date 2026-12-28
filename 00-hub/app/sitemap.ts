@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { events } from "@/lib/events";
 import { au2026, currentUsYear, uk2026 } from "@/lib/figures";
 import { countries, holidaysCheckedOn, holidayYears } from "@/lib/holidays";
+import { stories, usedCategories } from "@/lib/news";
 import { occupations, occupationsCheckedOn } from "@/lib/occupations";
 import { auSalaries, hourlySlug, salarySlug, ukHourly, ukSalaries, usHourly, usSalaries } from "@/lib/salaries";
 import { tools } from "@/lib/tools";
@@ -42,6 +43,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: BASE, lastModified: newestTool, changeFrequency: "daily", priority: 1 },
     { url: `${BASE}/tools`, lastModified: newestTool, changeFrequency: "weekly", priority: 0.9 },
     ...toolPages,
+    { url: `${BASE}/news`, lastModified: stories[0]?.published ?? today, changeFrequency: "hourly", priority: 0.9 },
+    { url: `${BASE}/news/policy`, lastModified: "2026-12-28", changeFrequency: "yearly", priority: 0.3 },
+    ...usedCategories.map((category) => ({
+      url: `${BASE}/news/category/${category}`,
+      lastModified: stories.find((s) => s.category === category)?.published ?? today,
+      changeFrequency: "daily" as const,
+      priority: 0.6,
+    })),
+    ...stories.map((story) => ({
+      url: `${BASE}/news/${story.slug}`,
+      lastModified: story.updated ?? story.published,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
     { url: `${BASE}/salary`, lastModified: newestTool, changeFrequency: "monthly", priority: 0.8 },
     ...salaryPages,
     { url: `${BASE}/salary/us/jobs`, lastModified: occupationsCheckedOn, changeFrequency: "yearly", priority: 0.7 },
@@ -68,6 +83,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         priority: 0.6,
       })),
     ),
+    { url: `${BASE}/widgets`, lastModified: "2026-12-28", changeFrequency: "monthly", priority: 0.5 },
     { url: `${BASE}/about`, lastModified: "2026-12-28", changeFrequency: "yearly", priority: 0.4 },
     { url: `${BASE}/contact`, lastModified: "2026-12-28", changeFrequency: "yearly", priority: 0.3 },
     { url: `${BASE}/privacy`, lastModified: "2026-12-27", changeFrequency: "yearly", priority: 0.3 },

@@ -1,4 +1,5 @@
 import { absUrl } from "@/lib/site";
+import type { Story } from "@/lib/news";
 import type { ToolEntry } from "@/lib/tools";
 
 const ORG_ID = absUrl("/#organization");
@@ -81,5 +82,22 @@ export function itemListJsonLd(entries: ToolEntry[]) {
       name: t.name,
       url: absUrl(`/tools/${t.slug}`),
     })),
+  };
+}
+
+export function newsArticleJsonLd(story: Story) {
+  const url = absUrl(`/news/${story.slug}`);
+  return {
+    "@context": "https://schema.org",
+    "@type": "NewsArticle",
+    headline: story.title,
+    description: story.description,
+    datePublished: story.published,
+    dateModified: story.updated ?? story.published,
+    image: [`${url}/opengraph-image`],
+    mainEntityOfPage: url,
+    author: { "@type": "Organization", name: "Toolfolio News Desk", url: absUrl("/news/policy") },
+    publisher: { "@id": ORG_ID },
+    citation: story.sources.map((source) => source.url),
   };
 }
