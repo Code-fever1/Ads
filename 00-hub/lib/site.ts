@@ -4,7 +4,7 @@ export const SITE_URL = "https://toolfolio.page";
  * Public contact for the privacy page and AdSense review.
  * Set NEXT_PUBLIC_CONTACT_EMAIL in Vercel. The fallback matches Kiln's contact page.
  */
-export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "hello@toolfolio.page";
+export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "toolfolio.manlike236@aleeas.com";
 
 /**
  * Leave empty until a new AdSense publisher account is ready: the previous one

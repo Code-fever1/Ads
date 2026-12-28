@@ -123,7 +123,6 @@ async function checkDns() {
   const publicDns = new Resolver(options);
   publicDns.setServers(["8.8.8.8"]);
   const missing = Object.fromEntries(HOSTS.map((host) => [host, []]));
-  const noMail = [];
   const noVerification = [];
 
   for (const nameserver of nameservers) {
@@ -144,15 +143,12 @@ async function checkDns() {
     for (const host of HOSTS) {
       if (!(await has("resolve4", host)) && !(await has("resolveCname", host))) missing[host].push(nameserver);
     }
-    if (!(await has("resolveMx", "toolfolio.page"))) noMail.push(nameserver);
     if (!(await has("resolveTxt", "toolfolio.page"))) noVerification.push(nameserver);
   }
 
   for (const [host, failed] of Object.entries(missing)) {
     if (failed.length) fails.push(`${host} is missing on ${failed.length} of ${nameservers.length} nameservers`);
   }
-  if (noMail.length === nameservers.length) fails.push("No mail record: hello@toolfolio.page cannot receive email");
-  else if (noMail.length) fails.push(`The mail record is missing on ${noMail.length} of ${nameservers.length} nameservers`);
   if (noVerification.length) {
     warns.push(`The Google verification record is missing on ${noVerification.length} of ${nameservers.length} nameservers`);
   }
