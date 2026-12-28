@@ -43,7 +43,7 @@ node scripts/daily-check.mjs
 ```
 
 GitHub also runs it daily and keeps an issue titled "Daily check is failing" while something fails. The owner has
-lost access to Name.com, so the DNS and mail failures appear every day until that is recovered. Look for new ones.
+lost access to Name.com, so the DNS failures appear every day until that is recovered. Look for new ones.
 
 | Result | What to do |
 | --- | --- |
