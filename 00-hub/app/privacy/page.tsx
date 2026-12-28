@@ -15,7 +15,7 @@ export default function PrivacyPage() {
       <h1>Privacy</h1>
       <p className="small">
         Last updated <time dateTime={UPDATED}>27 December 2026</time>. Applies to toolfolio.page and its
-        subdomains, including Kiln (kiln.toolfolio.page) and Rolepaper (rolepaper.toolfolio.page).
+        sections, including Kiln (toolfolio.page/ai) and Rolepaper (toolfolio.page/jobs).
       </p>
 
       <h2>Who we are and how to contact us</h2>

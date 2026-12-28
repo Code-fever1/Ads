@@ -106,3 +106,14 @@ export function getRecentlyVerifiedTools(limit = 6) {
     .sort((a, b) => b.lastVerified.localeCompare(a.lastVerified) || a.name.localeCompare(b.name))
     .slice(0, limit);
 }
+
+export function alternativesFor(tool: Tool): Tool[] {
+  return tool.alternatives.map((slug) => getTool(slug)).filter((t): t is Tool => Boolean(t && t.status === "active"));
+}
+
+/** Tools with their own alternatives page: a checked price and at least two options. */
+export function toolsWithAlternatives(): Tool[] {
+  return tools.filter(
+    (tool) => tool.pricingTiers.some((tier) => tier.priceUsdPerMonth !== null) && alternativesFor(tool).length >= 2,
+  );
+}

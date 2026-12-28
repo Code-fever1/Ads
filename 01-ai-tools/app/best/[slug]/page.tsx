@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const ranking = getRanking(slug);
   if (!ranking) return { title: "Not found" };
   return pageMeta({
-    title: `${ranking.title} in ${currentYear()} — Tested & Ranked`,
+    title: `${ranking.title} in ${currentYear()}`,
     description: ranking.intro,
     path: `/best/${ranking.slug}`,
     modifiedTime: ranking.updatedDate,

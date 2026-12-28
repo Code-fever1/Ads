@@ -10,7 +10,7 @@ export const revalidate = 86400;
 
 export function generateMetadata() {
   return pageMeta({
-    title: `Best AI Tools by Job (${currentYear()}) — Tested & Ranked`,
+    title: `Best AI Tools by Job (${currentYear()})`,
     description:
       "Ranked shortlists for AI coding tools, developers, ChatGPT alternatives, image generators, writing, video, agents, and free AI tools.",
     path: "/best",

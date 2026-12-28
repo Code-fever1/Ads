@@ -55,6 +55,13 @@ Duplicate from Kiln, then change names/domains:
 2. Keep `00-hub/public/ads.txt` matching the publisher ID.
 3. Verify `04-lottery` still renders zero AdSense tags, update this table, and redeploy.
 
+## One domain (from December 2026)
+
+Kiln is `toolfolio.page/ai` and Rolepaper is `toolfolio.page/jobs`. Lotbook is retired (410). New pages go
+under `toolfolio.page`, never a new subdomain. Root `robots.txt` lists all three sitemaps. Individual job ads are
+`noindex` and carry no JobPosting markup. Grow page families (salary amounts, occupations) only after most of
+the existing ones are indexed. Sections below that mention subdomains describe the old layout.
+
 ## Query targeting (honest)
 
 **Kiln** — mid-tail tool queries: `best AI coding tools`, `ChatGPT vs Claude`, `ChatGPT alternatives`, named tool reviews. Not navigational `ChatGPT`.

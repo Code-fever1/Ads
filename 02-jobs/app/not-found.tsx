@@ -5,7 +5,7 @@ export default function NotFound() {
     <main>
       <h1>That clipping is gone</h1>
       <p>
-        Listings expire or rotate out of the live 100. See the <Link href="/jobs">current table</Link>.
+        Listings expire or rotate out of the live 100. See the <Link href="/latest">current table</Link>.
       </p>
     </main>
   );

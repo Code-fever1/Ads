@@ -25,7 +25,7 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: "*", allow: "/", disallow: ["/api/"] },
       ...aiCrawlers.map((userAgent) => ({ userAgent, allow: "/" })),
     ],
-    sitemap: "https://kiln.toolfolio.page/sitemap.xml",
-    host: "https://kiln.toolfolio.page",
+    sitemap: "https://toolfolio.page/ai/sitemap.xml",
+    host: "https://toolfolio.page",
   };
 }

@@ -8,7 +8,7 @@ import { ShareButton } from "@/components/ShareButton";
 import { ToolLogo } from "@/components/ToolLogo";
 import { VerifiedDate } from "@/components/VerifiedDate";
 import { getCategory } from "@/data/categories";
-import { getTool, tools } from "@/data/tools";
+import { getTool, tools, toolsWithAlternatives } from "@/data/tools";
 import { BUILD_NOW_MS, formatEntryPrice, formatTierPrice } from "@/lib/format";
 import {
   breadcrumbJsonLd,
@@ -340,6 +340,11 @@ export default async function ToolPage({ params }: Props) {
             </div>
           ))}
         </div>
+        {toolsWithAlternatives().some((t) => t.slug === tool.slug) ? (
+          <p>
+            <Link href={`/alternatives/${tool.slug}`}>Compare {tool.name} alternatives side by side →</Link>
+          </p>
+        ) : null}
       </section>
 
       <nav className="review-carousel-nav" aria-label="Review Navigation">

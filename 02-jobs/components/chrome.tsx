@@ -1,7 +1,8 @@
+import { BASE_PATH } from "@/lib/site";
 import Link from "next/link";
 
 const nav = [
-  ["Live 100", "/jobs"],
+  ["Live 100", "/latest"],
   ["Software", "/software-jobs"],
   ["Electrical", "/electrical-engineer-jobs"],
   ["Remote", "/remote-jobs"],
@@ -14,7 +15,7 @@ export function SiteHeader() {
     <header className="masthead">
       <div>
         <Link href="/" className="paper-name">
-          <img src="/mark.png" alt="Rolepaper logo" width={36} height={36} />
+          <img src={`${BASE_PATH}/mark.png`} alt="Rolepaper logo" width={36} height={36} />
           Rolepaper
         </Link>
         <p className="deck">Live software jobs from public APIs. We are not the employer.</p>
@@ -34,7 +35,7 @@ export function SiteFooter() {
   return (
     <footer className="paper-foot">
       <p>
-        Rolepaper is a third-party job aggregator on rolepaper.toolfolio.page. We are not the employer.
+        Rolepaper is a third-party job aggregator on toolfolio.page/jobs. We are not the employer.
         Listings come from Remote OK, Himalayas, and Arbeitnow, then drop after 30 days. Apply on the
         original posting. Part of <a href="https://toolfolio.page">Toolfolio</a>.
       </p>
@@ -43,6 +44,7 @@ export function SiteFooter() {
         <a href="https://toolfolio.page/disclosure">Ads disclosure</a>
         <Link href="/sources">Attribution</Link>
         <Link href="/career">Career desk</Link>
+        <a href="https://toolfolio.page/salary/us/jobs">US pay by job</a>
       </p>
     </footer>
   );
@@ -66,7 +68,7 @@ export function NetworkBar({ current = "rolepaper" }: { current?: "hub" | "kiln"
         </span>
         <nav className="network-nav" aria-label="Network Sites">
           <a
-            href="https://kiln.toolfolio.page"
+            href="https://toolfolio.page/ai"
             className={`network-nav-item ${current === "kiln" ? "current-site" : ""}`}
             title="Verified AI Tools Directory"
           >
@@ -74,7 +76,7 @@ export function NetworkBar({ current = "rolepaper" }: { current?: "hub" | "kiln"
           </a>
           <span className="net-divider">/</span>
           <a
-            href="https://rolepaper.toolfolio.page"
+            href="https://toolfolio.page/jobs"
             className={`network-nav-item ${current === "rolepaper" ? "current-site" : ""}`}
             title="Live Tech & Electrical Jobs"
           >

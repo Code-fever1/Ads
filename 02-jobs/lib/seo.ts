@@ -30,7 +30,7 @@ export function pageMeta({
   return {
     title: absoluteTitle ? { absolute: absoluteTitle } : title,
     description,
-    alternates: { canonical: path },
+    alternates: { canonical: url },
     openGraph: {
       title: absoluteTitle ?? title,
       description,

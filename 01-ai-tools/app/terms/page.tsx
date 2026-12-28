@@ -18,7 +18,7 @@ export default function TermsPage() {
       </h1>
       <article className="prose">
         <p>
-          Kiln (<code>kiln.toolfolio.page</code>) is an independent editorial directory provided for
+          Kiln (<code>toolfolio.page/ai</code>) is an independent editorial directory provided for
           informational purposes only. We do not sell, operate, or warrant any third-party AI
           software listed on this site.
         </p>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
-import { NEWSLETTER_URL } from "@/lib/site";
+import { NEWSLETTER_URL, BASE_PATH } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
 
 export const dynamic = "force-static";
@@ -39,7 +39,7 @@ export default function NewsletterPage() {
               static RSS feed:
             </p>
             <p>
-              <a href="/feed.xml" className="btn btn-ochre">
+              <a href={`${BASE_PATH}/feed.xml`} className="btn btn-ochre">
                 Open /feed.xml →
               </a>
             </p>

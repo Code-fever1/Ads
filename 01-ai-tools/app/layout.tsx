@@ -3,7 +3,7 @@ import Script from "next/script";
 import { Commissioner, Source_Serif_4 } from "next/font/google";
 import { JsonLd, NetworkBar, SiteFooter, SiteHeader } from "@/components/chrome";
 import { orgJsonLd, webSiteJsonLd } from "@/lib/jsonld";
-import { ADSENSE_CLIENT_ID, GA4_MEASUREMENT_ID, GOOGLE_SITE_VERIFICATION, site } from "@/lib/site";
+import { ADSENSE_CLIENT_ID, GA4_MEASUREMENT_ID, GOOGLE_SITE_VERIFICATION, BASE_PATH, site } from "@/lib/site";
 import "./globals.css";
 
 const ui = Commissioner({
@@ -19,14 +19,14 @@ const body = Source_Serif_4({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://kiln.toolfolio.page"),
+  metadataBase: new URL(site.url),
   title: {
     default: "Kiln — Find the Right AI Tool (Verified Prices, Honest Verdicts)",
     template: `%s | ${site.name}`,
   },
   description: site.description,
   applicationName: site.name,
-  authors: [{ name: site.name, url: "https://kiln.toolfolio.page" }],
+  authors: [{ name: site.name, url: site.url }],
   creator: site.name,
   publisher: "Toolfolio",
   category: "technology",
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Kiln — Find the Right AI Tool (Verified Prices, Honest Verdicts)",
     description: site.description,
-    url: "https://kiln.toolfolio.page",
+    url: site.url,
     siteName: site.name,
     locale: "en_US",
     type: "website",
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
     description: site.description,
   },
   alternates: {
-    types: { "application/rss+xml": "/feed.xml" },
+    types: { "application/rss+xml": `${site.url}/feed.xml` },
   },
   robots: {
     index: true,
@@ -69,10 +69,10 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon.svg", type: "image/svg+xml" },
-      { url: "/mark.png", type: "image/png" },
+      { url: `${BASE_PATH}/favicon.svg`, type: "image/svg+xml" },
+      { url: `${BASE_PATH}/mark.png`, type: "image/png" },
     ],
-    apple: "/mark.png",
+    apple: `${BASE_PATH}/mark.png`,
   },
 };
 

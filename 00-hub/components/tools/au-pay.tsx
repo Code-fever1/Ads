@@ -1,31 +1,13 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { au2026, bandTax } from "@/lib/figures";
+import { au2026 } from "@/lib/figures";
 import { money } from "@/lib/format";
+import { auTakeHome } from "@/lib/pay";
 import { Field, n, NumberInput, ResultCard, useTrackUse } from "./shared";
 
-export function auTakeHome(taxable: number) {
-  const f = au2026;
-  const tax = bandTax(taxable, f.brackets);
-  const l = f.lito;
-  let lito = 0;
-  if (taxable <= l.firstStep) lito = l.max;
-  else if (taxable <= l.secondStep) lito = l.max - (taxable - l.firstStep) * l.firstRate;
-  else if (taxable < l.cutOut) lito = l.secondBase - (taxable - l.secondStep) * l.secondRate;
-  lito = Math.max(lito, 0);
-  const incomeTax = Math.max(tax - lito, 0);
-
-  const ml = f.medicare;
-  let medicare = 0;
-  if (taxable > ml.upperThreshold) medicare = taxable * ml.rate;
-  else if (taxable > ml.lowerThreshold) medicare = (taxable - ml.lowerThreshold) * ml.shadeRate;
-
-  return { grossTax: tax, lito, incomeTax, medicare, net: taxable - incomeTax - medicare };
-}
-
-export function AuPayCalculator() {
-  const [salary, setSalary] = useState("90000");
+export function AuPayCalculator({ defaultSalary = 90000 }: { defaultSalary?: number }) {
+  const [salary, setSalary] = useState(String(defaultSalary));
   const [includesSuper, setIncludesSuper] = useState(false);
   const [period, setPeriod] = useState("1");
 

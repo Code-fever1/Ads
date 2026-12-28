@@ -1,6 +1,11 @@
 import type { NextConfig } from "next";
 
+// The old subdomain forwards to toolfolio.page/ai. Paths that already start with
+// /ai stay served, because toolfolio.page reaches this app through them.
+const oldHost = [{ type: "host" as const, value: "kiln.toolfolio.page" }];
+
 const nextConfig: NextConfig = {
+  basePath: "/ai",
   async headers() {
     return [
       {
@@ -11,6 +16,14 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      { source: "/", has: oldHost, destination: "https://toolfolio.page/ai", basePath: false, permanent: true },
+      {
+        source: "/:path((?!ai(?:/|$)|_next/).+)",
+        has: oldHost,
+        destination: "https://toolfolio.page/ai/:path",
+        basePath: false,
+        permanent: true,
+      },
       {
         source: "/compare/cursor-vs-claude",
         destination: "/compare/cursor-vs-claude-code",

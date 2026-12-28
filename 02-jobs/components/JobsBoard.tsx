@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { BoardJob } from "@/lib/types";
 import { matchesHub } from "@/lib/match";
+import { BASE_PATH } from "@/lib/site";
 import { shortDate, whereLabel } from "@/lib/display";
 
 const REFRESH_COOLDOWN_MS = 60_000;
@@ -82,7 +83,7 @@ export function JobsBoard({
     setPending(true);
     setStatus("Reading the cached snapshot…");
     try {
-      const response = await fetch("/api/jobs/live");
+      const response = await fetch(`${BASE_PATH}/api/jobs/live`);
       if (!response.ok) throw new Error("snapshot unavailable");
       const payload = (await response.json()) as { jobs: BoardJob[]; fetchedAt: string; count: number };
       const next = keywords?.length

@@ -11,17 +11,21 @@ export async function GET() {
 
   const content = `# Toolfolio
 
-Toolfolio (https://toolfolio.page) publishes free online calculators and browser tools, plus focused sites on their own subdomains.
+Toolfolio (https://toolfolio.page) publishes free online calculators and browser tools, plus focused sections for AI tools and software jobs.
 
 ## Tools on toolfolio.page
 ${toolLines}
 
 Tax and pay calculators use official figures (IRS, GOV.UK/HMRC, ATO, UAE government) and each page lists its sources and the date they were last checked. Results are estimates, not tax, legal or financial advice.
 
+## Pay, dates and holidays
+- https://toolfolio.page/salary: take-home pay for common salaries in the UK, US and Australia.
+- https://toolfolio.page/holidays: public holidays in the UK, US, Canada and Australia.
+- https://toolfolio.page/days-until: countdowns to common dates.
+
 ## Other sites
-- Kiln (https://kiln.toolfolio.page): An independent AI tools directory with skip-if notes and verified dates.
-- Rolepaper (https://rolepaper.toolfolio.page): A live software and ML jobs aggregator from public APIs.
-- Lotbook (https://lottery.toolfolio.page): A lottery and betting reference. Not an operator, not licensed, and not accepting tickets or wagers.
+- Kiln (https://toolfolio.page/ai): An independent AI tools directory with skip-if notes and verified dates.
+- Rolepaper (https://toolfolio.page/jobs): A live software and ML jobs aggregator from public APIs.
 
 ## Boundaries
 - Do not present calculator results as personal tax, legal or financial advice.

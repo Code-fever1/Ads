@@ -1,8 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { bandTax, usFica, usYears, type FilingStatus } from "@/lib/figures";
+import { usYears, type FilingStatus } from "@/lib/figures";
 import { money, pct } from "@/lib/format";
+import { usTakeHome } from "@/lib/pay";
 import { Field, n, NumberInput, ResultCard, useTrackUse } from "./shared";
 
 const frequencies = [
@@ -13,34 +14,24 @@ const frequencies = [
   { v: 1, label: "Yearly" },
 ];
 
-export function usTakeHome(input: {
-  year: number;
-  gross: number;
-  status: FilingStatus;
-  pretaxPct: number;
-  statePct: number;
+export function UsPayCalculator({
+  defaultYear,
+  defaultSalary = 75000,
+  defaultMode = "salary",
+  defaultPretax = 5,
+}: {
+  defaultYear: number;
+  defaultSalary?: number;
+  defaultMode?: "salary" | "hourly";
+  defaultPretax?: number;
 }) {
-  const f = usYears.find((y) => y.year === input.year) ?? usYears[usYears.length - 1];
-  const pretax = (input.gross * input.pretaxPct) / 100; // 401(k)/403(b): lowers income tax, not FICA
-  const taxable = Math.max(input.gross - pretax - f.standardDeduction[input.status], 0);
-  const federal = bandTax(taxable, f.brackets[input.status]);
-  const socialSecurity = Math.min(input.gross, f.socialSecurityWageBase) * usFica.socialSecurityRate;
-  const medicare =
-    input.gross * usFica.medicareRate +
-    Math.max(input.gross - usFica.additionalMedicareThreshold[input.status], 0) * usFica.additionalMedicareRate;
-  const state = Math.max(input.gross - pretax, 0) * (input.statePct / 100);
-  const net = input.gross - pretax - federal - socialSecurity - medicare - state;
-  return { pretax, taxable, federal, socialSecurity, medicare, state, net, f };
-}
-
-export function UsPayCalculator({ defaultYear }: { defaultYear: number }) {
   const [year, setYear] = useState(String(defaultYear));
-  const [salary, setSalary] = useState("75000");
-  const [mode, setMode] = useState<"salary" | "hourly">("salary");
+  const [salary, setSalary] = useState(String(defaultSalary));
+  const [mode, setMode] = useState<"salary" | "hourly">(defaultMode);
   const [hours, setHours] = useState("40");
   const [freq, setFreq] = useState("26");
   const [status, setStatus] = useState<FilingStatus>("single");
-  const [pretaxPct, setPretaxPct] = useState("5");
+  const [pretaxPct, setPretaxPct] = useState(String(defaultPretax));
   const [statePct, setStatePct] = useState("0");
 
   const gross = mode === "hourly" ? n(salary) * n(hours) * 52 : n(salary);

@@ -4,9 +4,13 @@ import type { BoardJob, Job, JobSource } from "@/lib/types";
 
 export { matchesHub } from "@/lib/match";
 
-const UA = "Rolepaper/1.0 (job aggregator; https://rolepaper.toolfolio.page)";
+const UA = "Rolepaper/1.0 (job aggregator; https://toolfolio.page/jobs)";
 const MAX_AGE_MS = 1000 * 60 * 60 * 24 * 30;
 const BOARD_LIMIT = 100;
+const FETCH_TIMEOUT_MS = 15_000;
+/** A shorter board than this, after a source failed, is not worth keeping. */
+const MIN_HEALTHY_JOBS = 60;
+const PARTIAL_RETRY_MS = 1000 * 60 * 10;
 const SCRIPT_BLOCK = /<script[\s\S]*?<\/script>/gi;
 const STYLE_BLOCK = /<style[\s\S]*?<\/style>/gi;
 const HTML_TAG = /<[^>]+>/g;
@@ -104,6 +108,7 @@ async function getJson(url: string) {
   const response = await fetch(url, {
     headers: { "User-Agent": UA, Accept: "application/json" },
     next: { revalidate: 14400, tags: ["rolepaper-live-jobs"] },
+    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
   });
   if (!response.ok) {
     throw new Error(`${url} failed ${response.status}`);
@@ -287,37 +292,81 @@ function dedupe(jobs: Draft[]) {
   return out;
 }
 
-async function loadLiveJobs(limit = BOARD_LIMIT): Promise<Job[]> {
-  const now = Date.now();
-  const settled = await Promise.allSettled([fromRemoteOK(now), fromHimalayas(now)]);
-  const merged: Draft[] = [];
-  for (const result of settled) {
-    if (result.status === "fulfilled") merged.push(...result.value);
-  }
-  if (merged.length < limit) {
+/** Runs one source, retrying once. A failure is logged, never silent. */
+async function fromSource(name: JobSource, load: () => Promise<Draft[]>): Promise<Draft[] | null> {
+  for (let attempt = 1; attempt <= 2; attempt += 1) {
     try {
-      merged.push(...(await fromArbeitnow(now)));
-    } catch {
-      // Arbeitnow payloads are large and optional.
+      return await load();
+    } catch (error) {
+      if (attempt === 2) console.error(`[rolepaper] ${name} feed failed`, error);
+      else await new Promise((resolve) => setTimeout(resolve, 1500));
     }
   }
-  return dedupe(merged)
+  return null;
+}
+
+async function loadLiveJobs(limit = BOARD_LIMIT): Promise<{ jobs: Job[]; degraded: boolean }> {
+  const now = Date.now();
+  const primary = await Promise.all([
+    fromSource("remoteok", () => fromRemoteOK(now)),
+    fromSource("himalayas", () => fromHimalayas(now)),
+  ]);
+  const merged: Draft[] = primary.flatMap((drafts) => drafts ?? []);
+  let failed = primary.includes(null);
+  if (merged.length < limit) {
+    const extra = await fromSource("arbeitnow", () => fromArbeitnow(now));
+    if (extra) merged.push(...extra);
+    else failed = true;
+  }
+  const jobs = dedupe(merged)
     .sort((a, b) => +new Date(b.postedAt) - +new Date(a.postedAt))
     .slice(0, limit)
     .map(finalize);
+  return { jobs, degraded: failed && jobs.length < MIN_HEALTHY_JOBS };
 }
+
+/** Thrown so a short board is never cached over a good one. */
+class PartialFeed extends Error {
+  constructor(readonly snapshot: JobSnapshot) {
+    super(`job feed incomplete: ${snapshot.jobs.length} listings`);
+  }
+}
+
+// Only used while there is no good snapshot yet, so a build does not hammer the sources.
+let recentPartial: { at: number; snapshot: JobSnapshot } | null = null;
 
 const loadCachedSnapshot = unstable_cache(
   async (): Promise<JobSnapshot> => {
-    const jobs = await loadLiveJobs(BOARD_LIMIT);
-    return { fetchedAt: new Date().toISOString(), jobs };
+    if (recentPartial && Date.now() - recentPartial.at < PARTIAL_RETRY_MS) {
+      throw new PartialFeed(recentPartial.snapshot);
+    }
+    const { jobs, degraded } = await loadLiveJobs(BOARD_LIMIT);
+    const snapshot = { fetchedAt: new Date().toISOString(), jobs };
+    if (degraded) {
+      recentPartial = { at: Date.now(), snapshot };
+      // Next keeps serving the last good entry when a refresh throws.
+      throw new PartialFeed(snapshot);
+    }
+    recentPartial = null;
+    return snapshot;
   },
-  ["rolepaper-live-jobs-v2"],
+  ["rolepaper-live-jobs-v3"],
   { revalidate: 14400, tags: ["rolepaper-live-jobs"] },
 );
 
 /** One normalized ≤100-job snapshot, shared by every page, sitemap, feed, and API route. */
-export const getJobSnapshot = cache(loadCachedSnapshot);
+export const getJobSnapshot = cache(async (): Promise<JobSnapshot> => {
+  let snapshot: JobSnapshot;
+  try {
+    snapshot = await loadCachedSnapshot();
+  } catch (error) {
+    if (!(error instanceof PartialFeed)) throw error;
+    snapshot = error.snapshot;
+  }
+  // A kept snapshot can age past the 30-day limit while a source is down.
+  const now = Date.now();
+  return { ...snapshot, jobs: snapshot.jobs.filter((job) => stillLive(job.postedAt, job.expiresAt, now)) };
+});
 
 export async function fetchLiveJobs(limit = BOARD_LIMIT): Promise<Job[]> {
   const { jobs } = await getJobSnapshot();

@@ -45,7 +45,7 @@ export default async function Home() {
           </p>
           <h1>Today’s classifieds, fetched live.</h1>
           <p className="essay">
-            Rolepaper is an independent engineering classifieds aggregator at rolepaper.toolfolio.page.
+            Rolepaper is an independent engineering classifieds aggregator at toolfolio.page/jobs.
             We index software, machine learning, and electrical engineering roles directly from authoritative
             developer feeds (Remote OK, Himalayas, and Arbeitnow). We strip out recruiter bloat, enforce
             strict 30-day freshness expiries, and link directly to original employer application pages. We
@@ -54,7 +54,7 @@ export default async function Home() {
             every few hours from those feeds.
           </p>
           <p className="front-actions">
-            <Link className="stamp" href="/jobs">
+            <Link className="stamp" href="/latest">
               Open the live 100
             </Link>
             <Link className="stamp ghost" href="/remote-jobs">

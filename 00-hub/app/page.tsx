@@ -19,9 +19,24 @@ export const metadata = pageMeta({
 });
 
 const network = [
-  { name: "Kiln", href: "https://kiln.toolfolio.page", blurb: "Independent AI tools directory with dated reviews and comparisons." },
-  { name: "Rolepaper", href: "https://rolepaper.toolfolio.page", blurb: "Live software and ML job listings from public APIs." },
-  { name: "Lotbook", href: "https://lottery.toolfolio.page", blurb: "Lottery and betting reference. Not an operator." },
+  { name: "Kiln", href: "/ai", blurb: "Independent AI tools directory with dated reviews and comparisons." },
+  { name: "Rolepaper", href: "/jobs", blurb: "Live software and ML job listings from public APIs." },
+];
+
+const payLinks = [
+  ["/salary/uk/30000-after-tax", "£30,000 after tax"],
+  ["/salary/uk/50000-after-tax", "£50,000 after tax"],
+  ["/salary/us/60000-after-tax", "$60,000 after tax"],
+  ["/salary/us/100000-after-tax", "$100,000 after tax"],
+  ["/salary/us/20-an-hour", "$20 an hour a year"],
+  ["/salary/au/90000-after-tax", "A$90,000 after tax"],
+];
+
+const dateLinks = [
+  ["/days-until/easter", "Days until Easter"],
+  ["/days-until/christmas", "Days until Christmas"],
+  ["/holidays", "Public holidays"],
+  ["/week-number", "What week is it?"],
 ];
 
 export default async function Home() {
@@ -70,6 +85,37 @@ export default async function Home() {
       <section id="find" aria-labelledby="all-heading">
         <h2 id="all-heading">Find a tool</h2>
         <ToolFinder tools={tools} />
+      </section>
+
+      <section className="pay-links" aria-labelledby="pay-heading">
+        <h2 id="pay-heading">Salary after tax</h2>
+        <ul className="link-grid">
+          {payLinks.map(([href, label]) => (
+            <li key={href}>
+              <Link href={href} className="link-card">
+                <strong>{label}</strong>
+              </Link>
+            </li>
+          ))}
+          <li>
+            <Link href="/salary" className="link-card">
+              <strong>All amounts →</strong>
+            </Link>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="dates-heading">
+        <h2 id="dates-heading">Dates and holidays</h2>
+        <ul className="link-grid">
+          {dateLinks.map(([href, label]) => (
+            <li key={href}>
+              <Link href={href} className="link-card">
+                <strong>{label}</strong>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {seasons.length ? (

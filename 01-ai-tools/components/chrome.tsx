@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { categories } from "@/data/categories";
-import { site } from "@/lib/site";
+import { BASE_PATH, site } from "@/lib/site";
 import { MobileNav } from "@/components/MobileNav";
 
 const nav = [
   ["Tools", "/tools"],
   ["Categories", "/categories"],
   ["Compare", "/compare"],
+  ["API prices", "/api-pricing"],
   ["Best of", "/best"],
   ["Guides", "/blog"],
   ["About", "/about"],
@@ -60,7 +61,7 @@ export function SiteFooter() {
     <footer className="site-footer">
       <p className="footer-note">
         <strong>Prices are checked by hand — verify before you buy.</strong> {site.name} is an
-        independent AI tools directory on kiln.toolfolio.page. We do not sell the software. Part of{" "}
+        independent AI tools directory on toolfolio.page/ai. We do not sell the software. Part of{" "}
         <a href="https://toolfolio.page">Toolfolio</a>.
       </p>
       <div className="footer-grid">
@@ -70,6 +71,8 @@ export function SiteFooter() {
             <Link href="/tools">All tools</Link>
             <Link href="/categories">Categories</Link>
             <Link href="/compare">Compare</Link>
+            <Link href="/api-pricing">API pricing</Link>
+            <Link href="/llm-cost-calculator">LLM cost calculator</Link>
             <Link href="/best">Best of</Link>
             <Link href="/blog">Guides</Link>
             <Link href="/newsletter">Newsletter &amp; RSS</Link>
@@ -100,7 +103,7 @@ export function SiteFooter() {
       </div>
       <p className="footer-copy">
         © {year} {site.name} · Part of <a href="https://toolfolio.page">Toolfolio</a> ·{" "}
-        <a href="/feed.xml">RSS Feed</a>
+        <a href={`${BASE_PATH}/feed.xml`}>RSS Feed</a>
       </p>
     </footer>
   );
@@ -134,7 +137,7 @@ export function NetworkBar({ current = "kiln" }: { current?: "hub" | "kiln" | "r
         </span>
         <nav className="network-nav" aria-label="Network Sites">
           <a
-            href="https://kiln.toolfolio.page"
+            href="https://toolfolio.page/ai"
             className={`network-nav-item ${current === "kiln" ? "current-site" : ""}`}
             title="Verified AI Tools Directory"
           >
@@ -142,7 +145,7 @@ export function NetworkBar({ current = "kiln" }: { current?: "hub" | "kiln" | "r
           </a>
           <span className="net-divider">/</span>
           <a
-            href="https://rolepaper.toolfolio.page"
+            href="https://toolfolio.page/jobs"
             className={`network-nav-item ${current === "rolepaper" ? "current-site" : ""}`}
             title="Live Tech & Electrical Jobs"
           >

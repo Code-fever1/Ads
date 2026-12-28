@@ -1,0 +1,225 @@
+{
+ "checkedOn": "2026-12-28",
+ "occupations": [
+  {
+   "slug": "software-developer",
+   "soc": "15-1252",
+   "name": "Software developer",
+   "year": 2025,
+   "p10": 82460,
+   "p25": 105210,
+   "median": 135980,
+   "p75": 171980,
+   "p90": 214670
+  },
+  {
+   "slug": "web-developer",
+   "soc": "15-1254",
+   "name": "Web developer",
+   "year": 2025,
+   "p10": 48100,
+   "p25": 64230,
+   "median": 92650,
+   "p75": 126230,
+   "p90": 162290
+  },
+  {
+   "slug": "data-scientist",
+   "soc": "15-2051",
+   "name": "Data scientist",
+   "year": 2025,
+   "p10": 67240,
+   "p25": 85660,
+   "median": 120230,
+   "p75": 158880,
+   "p90": 199130
+  },
+  {
+   "slug": "information-security-analyst",
+   "soc": "15-1212",
+   "name": "Information security analyst",
+   "year": 2025,
+   "p10": 75090,
+   "p25": 97810,
+   "median": 129180,
+   "p75": 163500,
+   "p90": 199850
+  },
+  {
+   "slug": "qa-tester",
+   "soc": "15-1253",
+   "name": "QA analyst and tester",
+   "year": 2025,
+   "p10": 61440,
+   "p25": 80310,
+   "median": 104300,
+   "p75": 133180,
+   "p90": 167010
+  },
+  {
+   "slug": "computer-systems-analyst",
+   "soc": "15-1211",
+   "name": "Computer systems analyst",
+   "year": 2025,
+   "p10": 67340,
+   "p25": 82860,
+   "median": 105850,
+   "p75": 134110,
+   "p90": 167710
+  },
+  {
+   "slug": "database-administrator",
+   "soc": "15-1242",
+   "name": "Database administrator",
+   "year": 2025,
+   "p10": 60230,
+   "p25": 79610,
+   "median": 104620,
+   "p75": 135460,
+   "p90": 163320
+  },
+  {
+   "slug": "network-administrator",
+   "soc": "15-1244",
+   "name": "Network and systems administrator",
+   "year": 2025,
+   "p10": 62640,
+   "p25": 78010,
+   "median": 99130,
+   "p75": 126640,
+   "p90": 155050
+  },
+  {
+   "slug": "network-architect",
+   "soc": "15-1241",
+   "name": "Computer network architect",
+   "year": 2025,
+   "p10": 79900,
+   "p25": 104620,
+   "median": 134050,
+   "p75": 168200,
+   "p90": 202680
+  },
+  {
+   "slug": "it-support-specialist",
+   "soc": "15-1232",
+   "name": "IT support specialist",
+   "year": 2025,
+   "p10": 40980,
+   "p25": 49000,
+   "median": 61860,
+   "p75": 79040,
+   "p90": 100540
+  },
+  {
+   "slug": "it-manager",
+   "soc": "11-3021",
+   "name": "IT manager",
+   "year": 2025,
+   "p10": 107550,
+   "p25": 138060,
+   "median": 175140,
+   "p75": 220730,
+   "p90": 297510
+  },
+  {
+   "slug": "electrical-engineer",
+   "soc": "17-2071",
+   "name": "Electrical engineer",
+   "year": 2025,
+   "p10": 76550,
+   "p25": 92830,
+   "median": 120630,
+   "p75": 152950,
+   "p90": 184300
+  },
+  {
+   "slug": "electronics-engineer",
+   "soc": "17-2072",
+   "name": "Electronics engineer",
+   "year": 2025,
+   "p10": 81840,
+   "p25": 101680,
+   "median": 130220,
+   "p75": 167670,
+   "p90": 206960
+  },
+  {
+   "slug": "computer-hardware-engineer",
+   "soc": "17-2061",
+   "name": "Computer hardware engineer",
+   "year": 2025,
+   "p10": 92940,
+   "p25": 126090,
+   "median": 161740,
+   "p75": 202990,
+   "p90": 225330
+  },
+  {
+   "slug": "registered-nurse",
+   "soc": "29-1141",
+   "name": "Registered nurse",
+   "year": 2025,
+   "p10": 68940,
+   "p25": 80330,
+   "median": 97550,
+   "p75": 112350,
+   "p90": 137470
+  },
+  {
+   "slug": "elementary-school-teacher",
+   "soc": "25-2021",
+   "name": "Elementary school teacher",
+   "year": 2025,
+   "p10": 47960,
+   "p25": 57710,
+   "median": 63970,
+   "p75": 81450,
+   "p90": 104340
+  },
+  {
+   "slug": "accountant",
+   "soc": "13-2011",
+   "name": "Accountant and auditor",
+   "year": 2025,
+   "p10": 56020,
+   "p25": 67020,
+   "median": 83680,
+   "p75": 109810,
+   "p90": 144090
+  },
+  {
+   "slug": "lawyer",
+   "soc": "23-1011",
+   "name": "Lawyer",
+   "year": 2025,
+   "p10": 78360,
+   "p25": 102990,
+   "median": 159670,
+   "p75": 221370,
+   "p90": 351600
+  },
+  {
+   "slug": "physical-therapist",
+   "soc": "29-1123",
+   "name": "Physical therapist",
+   "year": 2025,
+   "p10": 77140,
+   "p25": 86160,
+   "median": 102760,
+   "p75": 121160,
+   "p90": 135140
+  },
+  {
+   "slug": "project-manager",
+   "soc": "13-1082",
+   "name": "Project management specialist",
+   "year": 2025,
+   "p10": 61580,
+   "p25": 78440,
+   "median": 102320,
+   "p75": 133100,
+   "p90": 167970
+  }
+ ]
+}

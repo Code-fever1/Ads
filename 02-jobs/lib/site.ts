@@ -5,13 +5,16 @@
  */
 export const ADSENSE_CLIENT_ID = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID ?? "";
 
+/** Rolepaper is served under toolfolio.page/jobs. next.config.ts sets the same basePath. */
+export const BASE_PATH = "/jobs";
+
 export const site = {
   name: "Rolepaper",
-  domain: "rolepaper.toolfolio.page",
+  url: `https://toolfolio.page${BASE_PATH}`,
   description:
     "Live software and machine-learning jobs from public APIs. Electrical and embedded titles appear when the feeds list them. Rolepaper is not the employer — apply on the original posting.",
 };
 
 export function absUrl(path: string) {
-  return `https://${site.domain}${path}`;
+  return `${site.url}${path === "/" ? "" : path}`;
 }

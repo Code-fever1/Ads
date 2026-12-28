@@ -6,7 +6,7 @@ import { JsonLd } from "@/components/chrome";
 import { Crumbs, Faq } from "@/components/faq";
 import { JobActions } from "@/components/JobActions";
 import { fetchJobById, fetchLiveJobs } from "@/lib/jobs";
-import { breadcrumbJsonLd, jobPostingJsonLd } from "@/lib/jsonld";
+import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { pageMeta } from "@/lib/seo";
 
 type Props = { params: Promise<{ id: string }> };
@@ -23,12 +23,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const job = await fetchJobById(id);
   if (!job) return { title: "Listing gone", robots: { index: false, follow: false } };
   const where = job.remote ? "remote" : job.location;
-  return pageMeta({
+  const meta = pageMeta({
     title: `${job.title} at ${job.company}`,
     description: `${job.title} at ${job.company} (${where}). Third-party listing on Rolepaper — apply on the original posting. ${job.excerpt}`.slice(0, 160),
     path: `/job/${job.id}`,
     publishedTime: job.postedAt,
   });
+  // A copy of an ad published elsewhere, gone within weeks: for visitors, not for search results.
+  return { ...meta, robots: { index: false, follow: true } };
 }
 
 export default async function JobPage({ params }: Props) {
@@ -49,18 +51,17 @@ export default async function JobPage({ params }: Props) {
 
   return (
     <main>
-      <JsonLd data={jobPostingJsonLd(job)} />
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
-          { name: "Live 100", path: "/jobs" },
+          { name: "Live 100", path: "/latest" },
           { name: job.title, path: `/job/${job.id}` },
         ])}
       />
       <Crumbs
         items={[
           { name: "Home", href: "/" },
-          { name: "Live 100", href: "/jobs" },
+          { name: "Live 100", href: "/latest" },
           { name: job.title, href: `/job/${job.id}` },
         ]}
       />
@@ -131,7 +132,7 @@ export default async function JobPage({ params }: Props) {
         <section className="similar-jobs-section">
           <div className="similar-header">
             <h2>Similar Openings on the Wires</h2>
-            <Link href="/jobs" className="view-more-jobs">
+            <Link href="/latest" className="view-more-jobs">
               View all live classifieds ({livePool.length}) →
             </Link>
           </div>
@@ -167,7 +168,7 @@ export default async function JobPage({ params }: Props) {
       )}
 
       <div className="desk-nav-footer">
-        <Link href="/jobs" className="desk-foot-link">
+        <Link href="/latest" className="desk-foot-link">
           ← Back to Live 100
         </Link>
         <div className="desk-foot-pills">

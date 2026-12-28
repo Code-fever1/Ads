@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ToolPage } from "@/components/tool-page";
 import { UkPayCalculator } from "@/components/tools/uk-pay";
 import { uk2026 } from "@/lib/figures";
@@ -81,6 +82,33 @@ export default function Page() {
             pull more income into higher bands. That&apos;s why it&apos;s worth checking your take-home again after
             every pay rise.
           </p>
+          <h2>Common salaries after tax</h2>
+          <ul>
+            <li>
+              <Link href="/salary/uk/25000-after-tax">£25,000 after tax</Link>
+            </li>
+            <li>
+              <Link href="/salary/uk/30000-after-tax">£30,000 after tax</Link>
+            </li>
+            <li>
+              <Link href="/salary/uk/35000-after-tax">£35,000 after tax</Link>
+            </li>
+            <li>
+              <Link href="/salary/uk/40000-after-tax">£40,000 after tax</Link>
+            </li>
+            <li>
+              <Link href="/salary/uk/50000-after-tax">£50,000 after tax</Link>
+            </li>
+            <li>
+              <Link href="/salary/uk/60000-after-tax">£60,000 after tax</Link>
+            </li>
+            <li>
+              <Link href="/salary/uk/70000-after-tax">£70,000 after tax</Link>
+            </li>
+            <li>
+              <Link href="/salary/uk/100000-after-tax">£100,000 after tax</Link>
+            </li>
+          </ul>
         </>
       }
     />

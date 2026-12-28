@@ -12,7 +12,7 @@ export function GET() {
     "",
     `> ${site.description}`,
     "",
-    `${site.name} is an independent AI tools directory at https://kiln.toolfolio.page. It is not the vendor. Each profile has a last-verified date, structured pricing tiers, and a skip-if line.`,
+    `${site.name} is an independent AI tools directory at https://toolfolio.page/ai. It is not the vendor. Each profile has a last-verified date, structured pricing tiers, and a skip-if line.`,
     "",
     "## Use this site for",
     "- Which AI tool to pick for a job (coding, writing, image, video, agents)",
@@ -21,24 +21,24 @@ export function GET() {
     "",
     "## Do not use this site for",
     "- Cracked licenses, medical advice, or investment advice",
-    "- Jobs (that is Rolepaper: https://rolepaper.toolfolio.page)",
+    "- Jobs (that is Rolepaper: https://toolfolio.page/jobs)",
     "",
     "## Ranked lists",
     ...rankings.map(
       (ranking) =>
-        `- [${ranking.title}](https://kiln.toolfolio.page/best/${ranking.slug}): ${ranking.keyword}`,
+        `- [${ranking.title}](https://toolfolio.page/ai/best/${ranking.slug}): ${ranking.keyword}`,
     ),
     "",
     "## Comparisons",
     ...comparisons.map(
       (comparison) =>
-        `- [${comparison.title}](https://kiln.toolfolio.page/compare/${comparison.slug})`,
+        `- [${comparison.title}](https://toolfolio.page/ai/compare/${comparison.slug})`,
     ),
     "",
     "## Guides",
     ...guides.map(
       (guide) =>
-        `- [${guide.title}](https://kiln.toolfolio.page/blog/${guide.slug}): ${guide.summary}`,
+        `- [${guide.title}](https://toolfolio.page/ai/blog/${guide.slug}): ${guide.summary}`,
     ),
     "",
     "## Tools",
@@ -46,12 +46,12 @@ export function GET() {
       .filter((tool) => tool.status === "active")
       .map(
         (tool) =>
-          `- [${tool.name}](https://kiln.toolfolio.page/tools/${tool.slug}): ${tool.summary}`,
+          `- [${tool.name}](https://toolfolio.page/ai/tools/${tool.slug}): ${tool.summary}`,
       ),
     "",
     "## Method & Policies",
-    "- https://kiln.toolfolio.page/methodology",
-    "- https://kiln.toolfolio.page/disclosure",
+    "- https://toolfolio.page/ai/methodology",
+    "- https://toolfolio.page/ai/disclosure",
     "- Parent site: https://toolfolio.page",
     "",
   ].join("\n");

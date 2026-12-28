@@ -1,4 +1,9 @@
 import type { MetadataRoute } from "next";
+import { events } from "@/lib/events";
+import { au2026, currentUsYear, uk2026 } from "@/lib/figures";
+import { countries, holidaysCheckedOn, holidayYears } from "@/lib/holidays";
+import { occupations, occupationsCheckedOn } from "@/lib/occupations";
+import { auSalaries, hourlySlug, salarySlug, ukHourly, ukSalaries, usHourly, usSalaries } from "@/lib/salaries";
 import { tools } from "@/lib/tools";
 
 // Rebuilt daily so lastmod stays honest for pages whose data changes (currency rates).
@@ -18,10 +23,53 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }));
 
+  // Pay pages change when their tax figures do.
+  const pay: [string, string, string[]][] = [
+    ["uk", uk2026.meta.checkedOn, [...ukSalaries.map(salarySlug), ...ukHourly.map(hourlySlug)]],
+    ["us", currentUsYear().meta.checkedOn, [...usSalaries.map(salarySlug), ...usHourly.map(hourlySlug)]],
+    ["au", au2026.meta.checkedOn, auSalaries.map(salarySlug)],
+  ];
+  const salaryPages: MetadataRoute.Sitemap = pay.flatMap(([country, lastModified, slugs]) =>
+    slugs.map((slug) => ({
+      url: `${BASE}/salary/${country}/${slug}`,
+      lastModified,
+      changeFrequency: "yearly" as const,
+      priority: 0.6,
+    })),
+  );
+
   return [
     { url: BASE, lastModified: newestTool, changeFrequency: "daily", priority: 1 },
     { url: `${BASE}/tools`, lastModified: newestTool, changeFrequency: "weekly", priority: 0.9 },
     ...toolPages,
+    { url: `${BASE}/salary`, lastModified: newestTool, changeFrequency: "monthly", priority: 0.8 },
+    ...salaryPages,
+    { url: `${BASE}/salary/us/jobs`, lastModified: occupationsCheckedOn, changeFrequency: "yearly", priority: 0.7 },
+    ...occupations.map((o) => ({
+      url: `${BASE}/salary/us/jobs/${o.slug}`,
+      lastModified: occupationsCheckedOn,
+      changeFrequency: "yearly" as const,
+      priority: 0.6,
+    })),
+    { url: `${BASE}/days-until`, lastModified: today, changeFrequency: "daily", priority: 0.7 },
+    ...events.map((e) => ({
+      url: `${BASE}/days-until/${e.slug}`,
+      lastModified: today,
+      changeFrequency: "daily" as const,
+      priority: 0.6,
+    })),
+    { url: `${BASE}/week-number`, lastModified: today, changeFrequency: "daily", priority: 0.5 },
+    { url: `${BASE}/holidays`, lastModified: holidaysCheckedOn, changeFrequency: "monthly", priority: 0.7 },
+    ...Object.keys(countries).flatMap((country) =>
+      holidayYears.map((year) => ({
+        url: `${BASE}/holidays/${country}/${year}`,
+        lastModified: holidaysCheckedOn,
+        changeFrequency: "monthly" as const,
+        priority: 0.6,
+      })),
+    ),
+    { url: `${BASE}/about`, lastModified: "2026-12-28", changeFrequency: "yearly", priority: 0.4 },
+    { url: `${BASE}/contact`, lastModified: "2026-12-28", changeFrequency: "yearly", priority: 0.3 },
     { url: `${BASE}/privacy`, lastModified: "2026-12-27", changeFrequency: "yearly", priority: 0.3 },
     { url: `${BASE}/disclosure`, lastModified: "2026-12-27", changeFrequency: "yearly", priority: 0.3 },
   ];

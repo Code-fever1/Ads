@@ -18,12 +18,18 @@ const aiCrawlers = [
 ];
 
 export default function robots(): MetadataRoute.Robots {
+  // Job API responses and filtered views are not pages.
+  const disallow = ["/jobs/api/", "/jobs/*?"];
   return {
     rules: [
-      { userAgent: "*", allow: "/" },
-      ...aiCrawlers.map((userAgent) => ({ userAgent, allow: "/" })),
+      { userAgent: "*", allow: "/", disallow },
+      ...aiCrawlers.map((userAgent) => ({ userAgent, allow: "/", disallow })),
     ],
-    sitemap: "https://toolfolio.page/sitemap.xml",
+    sitemap: [
+      "https://toolfolio.page/sitemap.xml",
+      "https://toolfolio.page/ai/sitemap.xml",
+      "https://toolfolio.page/jobs/sitemap.xml",
+    ],
     host: "https://toolfolio.page",
   };
 }

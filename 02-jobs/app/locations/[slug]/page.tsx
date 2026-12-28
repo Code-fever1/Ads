@@ -41,14 +41,14 @@ export default async function GeoPage({ params }: Props) {
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
-          { name: "Live 100", path: "/jobs" },
+          { name: "Live 100", path: "/latest" },
           { name: hub.title, path: hub.path },
         ])}
       />
       <Crumbs
         items={[
           { name: "Home", href: "/" },
-          { name: "Live 100", href: "/jobs" },
+          { name: "Live 100", href: "/latest" },
           { name: hub.title, href: hub.path },
         ]}
       />

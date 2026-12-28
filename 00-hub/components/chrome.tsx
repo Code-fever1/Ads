@@ -16,7 +16,7 @@ export function NetworkBar({ current = "hub" }: { current?: "hub" | "kiln" | "ro
         </span>
         <nav className="network-nav" aria-label="Network Sites">
           <a
-            href="https://kiln.toolfolio.page"
+            href="https://toolfolio.page/ai"
             className={`network-nav-item ${current === "kiln" ? "current-site" : ""}`}
             title="Verified AI Tools Directory"
           >
@@ -24,7 +24,7 @@ export function NetworkBar({ current = "hub" }: { current?: "hub" | "kiln" | "ro
           </a>
           <span className="net-divider">/</span>
           <a
-            href="https://rolepaper.toolfolio.page"
+            href="https://toolfolio.page/jobs"
             className={`network-nav-item ${current === "rolepaper" ? "current-site" : ""}`}
             title="Live Tech & Electrical Jobs"
           >

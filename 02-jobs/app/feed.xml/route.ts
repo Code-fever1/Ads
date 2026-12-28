@@ -21,7 +21,7 @@ export async function GET() {
 <rss version="2.0">
   <channel>
     <title>${escapeXml(site.name)} live jobs</title>
-    <link>${absUrl("/jobs")}</link>
+    <link>${absUrl("/latest")}</link>
     <description>${escapeXml(site.description)}</description>
     <language>en</language>
 ${items}

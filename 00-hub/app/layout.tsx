@@ -96,8 +96,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               Toolfolio
             </Link>
             <nav aria-label="Main">
-              <a href="https://kiln.toolfolio.page">AI tools</a>
-              <a href="https://rolepaper.toolfolio.page">Jobs</a>
+              <a href="/ai">AI tools</a>
+              <a href="/jobs">Jobs</a>
+              <Link href="/holidays">Holidays</Link>
               <Link href="/tools" className="nav-cta">
                 All tools
               </Link>
@@ -122,6 +123,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </nav>
             <nav aria-label="Footer" className="foot-col">
               <Link href="/tools">All tools</Link>
+              <Link href="/salary">Salary after tax</Link>
+              <Link href="/holidays">Holidays</Link>
+              <Link href="/days-until">Countdowns</Link>
+              <Link href="/week-number">Week number</Link>
+              <Link href="/about">About</Link>
+              <Link href="/contact">Contact</Link>
               <Link href="/privacy">Privacy</Link>
               <Link href="/disclosure">Ads</Link>
               <PrivacyChoices />

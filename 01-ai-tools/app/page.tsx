@@ -80,7 +80,7 @@ export default function Home() {
           </p>
           <h1>Find the right AI tool. Verified prices, honest verdicts.</h1>
           <p className="lede">
-            Kiln is an independent directory at kiln.toolfolio.page. Every tool has checked pricing,
+            Kiln is an independent directory at toolfolio.page/ai. Every tool has checked pricing,
             free-tier notes, a &ldquo;who should skip this&rdquo; warning, and a visible verification
             date.
           </p>

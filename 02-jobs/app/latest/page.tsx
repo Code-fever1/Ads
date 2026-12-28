@@ -11,7 +11,7 @@ export const metadata = pageMeta({
   title: "Live 100 software and engineering jobs",
   description:
     "Up to 100 current software and engineering listings from Remote OK, Himalayas, and Arbeitnow. Rolepaper is not the employer.",
-  path: "/jobs",
+  path: "/latest",
 });
 
 export default async function JobsPage() {
@@ -21,7 +21,7 @@ export default async function JobsPage() {
       <JsonLd
         data={itemListJsonLd(
           "Live 100 jobs",
-          "/jobs",
+          "/latest",
           jobs.map((job) => ({
             name: `${job.title} at ${job.company}`,
             path: `/job/${job.id}`,

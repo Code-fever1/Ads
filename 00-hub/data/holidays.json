@@ -1,0 +1,1772 @@
+{
+ "checkedOn": "2026-12-28",
+ "countries": {
+  "uk": {
+   "2026": [
+    {
+     "date": "2026-01-01",
+     "name": "New Year’s Day",
+     "regions": [
+      "England and Wales",
+      "Scotland",
+      "Northern Ireland"
+     ]
+    },
+    {
+     "date": "2026-01-02",
+     "name": "2nd January",
+     "regions": [
+      "Scotland"
+     ]
+    },
+    {
+     "date": "2026-03-17",
+     "name": "St Patrick’s Day",
+     "regions": [
+      "Northern Ireland"
+     ]
+    },
+    {
+     "date": "2026-04-03",
+     "name": "Good Friday",
+     "regions": [
+      "England and Wales",
+      "Scotland",
+      "Northern Ireland"
+     ]
+    },
+    {
+     "date": "2026-04-06",
+     "name": "Easter Monday",
+     "regions": [
+      "England and Wales",
+      "Northern Ireland"
+     ]
+    },
+    {
+     "date": "2026-05-04",
+     "name": "Early May bank holiday",
+     "regions": [
+      "England and Wales",
+      "Scotland",
+      "Northern Ireland"
+     ]
+    },
+    {
+     "date": "2026-05-25",
+     "name": "Spring bank holiday",
+     "regions": [
+      "England and Wales",
+      "Scotland",
+      "Northern Ireland"
+     ]
+    },
+    {
+     "date": "2026-06-15",
+     "name": "World Cup bank holiday",
+     "regions": [
+      "Scotland"
+     ]
+    },
+    {
+     "date": "2026-07-13",
+     "name": "Battle of the Boyne (Orangemen’s Day) (substitute day)",
+     "regions": [
+      "Northern Ireland"
+     ]
+    },
+    {
+     "date": "2026-08-03",
+     "name": "Summer bank holiday",
+     "regions": [
+      "Scotland"
+     ]
+    },
+    {
+     "date": "2026-08-31",
+     "name": "Summer bank holiday",
+     "regions": [
+      "England and Wales",
+      "Northern Ireland"
+     ]
+    },
+    {
+     "date": "2026-11-30",
+     "name": "St Andrew’s Day",
+     "regions": [
+      "Scotland"
+     ]
+    },
+    {
+     "date": "2026-12-25",
+     "name": "Christmas Day",
+     "regions": [
+      "England and Wales",
+      "Scotland",
+      "Northern Ireland"
+     ]
+    },
+    {
+     "date": "2026-12-28",
+     "name": "Boxing Day (substitute day)",
+     "regions": [
+      "England and Wales",
+      "Scotland",
+      "Northern Ireland"
+     ]
+    }
+   ],
+   "2027": [
+    {
+     "date": "2027-01-01",
+     "name": "New Year’s Day",
+     "regions": [
+      "England and Wales",
+      "Scotland",
+      "Northern Ireland"
+     ]
+    },
+    {
+     "date": "2027-01-04",
+     "name": "2nd January (substitute day)",
+     "regions": [
+      "Scotland"
+     ]
+    },
+    {
+     "date": "2027-03-17",
+     "name": "St Patrick’s Day",
+     "regions": [
+      "Northern Ireland"
+     ]
+    },
+    {
+     "date": "2027-03-26",
+     "name": "Good Friday",
+     "regions": [
+      "England and Wales",
+      "Scotland",
+      "Northern Ireland"
+     ]
+    },
+    {
+     "date": "2027-03-29",
+     "name": "Easter Monday",
+     "regions": [
+      "England and Wales",
+      "Northern Ireland"
+     ]
+    },
+    {
+     "date": "2027-05-03",
+     "name": "Early May bank holiday",
+     "regions": [
+      "England and Wales",
+      "Scotland",
+      "Northern Ireland"
+     ]
+    },
+    {
+     "date": "2027-05-31",
+     "name": "Spring bank holiday",
+     "regions": [
+      "England and Wales",
+      "Scotland",
+      "Northern Ireland"
+     ]
+    },
+    {
+     "date": "2027-07-12",
+     "name": "Battle of the Boyne (Orangemen’s Day)",
+     "regions": [
+      "Northern Ireland"
+     ]
+    },
+    {
+     "date": "2027-08-02",
+     "name": "Summer bank holiday",
+     "regions": [
+      "Scotland"
+     ]
+    },
+    {
+     "date": "2027-08-30",
+     "name": "Summer bank holiday",
+     "regions": [
+      "England and Wales",
+      "Northern Ireland"
+     ]
+    },
+    {
+     "date": "2027-11-30",
+     "name": "St Andrew’s Day",
+     "regions": [
+      "Scotland"
+     ]
+    },
+    {
+     "date": "2027-12-27",
+     "name": "Christmas Day (substitute day)",
+     "regions": [
+      "England and Wales",
+      "Scotland",
+      "Northern Ireland"
+     ]
+    },
+    {
+     "date": "2027-12-28",
+     "name": "Boxing Day (substitute day)",
+     "regions": [
+      "England and Wales",
+      "Scotland",
+      "Northern Ireland"
+     ]
+    }
+   ],
+   "2028": [
+    {
+     "date": "2028-01-03",
+     "name": "New Year’s Day (substitute day)",
+     "regions": [
+      "England and Wales",
+      "Scotland",
+      "Northern Ireland"
+     ]
+    },
+    {
+     "date": "2028-01-04",
+     "name": "2nd January (substitute day)",
+     "regions": [
+      "Scotland"
+     ]
+    },
+    {
+     "date": "2028-03-17",
+     "name": "St Patrick’s Day",
+     "regions": [
+      "Northern Ireland"
+     ]
+    },
+    {
+     "date": "2028-04-14",
+     "name": "Good Friday",
+     "regions": [
+      "England and Wales",
+      "Scotland",
+      "Northern Ireland"
+     ]
+    },
+    {
+     "date": "2028-04-17",
+     "name": "Easter Monday",
+     "regions": [
+      "England and Wales",
+      "Northern Ireland"
+     ]
+    },
+    {
+     "date": "2028-05-01",
+     "name": "Early May bank holiday",
+     "regions": [
+      "England and Wales",
+      "Scotland",
+      "Northern Ireland"
+     ]
+    },
+    {
+     "date": "2028-05-29",
+     "name": "Spring bank holiday",
+     "regions": [
+      "England and Wales",
+      "Scotland",
+      "Northern Ireland"
+     ]
+    },
+    {
+     "date": "2028-07-12",
+     "name": "Battle of the Boyne (Orangemen’s Day)",
+     "regions": [
+      "Northern Ireland"
+     ]
+    },
+    {
+     "date": "2028-08-07",
+     "name": "Summer bank holiday",
+     "regions": [
+      "Scotland"
+     ]
+    },
+    {
+     "date": "2028-08-28",
+     "name": "Summer bank holiday",
+     "regions": [
+      "England and Wales",
+      "Northern Ireland"
+     ]
+    },
+    {
+     "date": "2028-11-30",
+     "name": "St Andrew’s Day",
+     "regions": [
+      "Scotland"
+     ]
+    },
+    {
+     "date": "2028-12-25",
+     "name": "Christmas Day",
+     "regions": [
+      "England and Wales",
+      "Scotland",
+      "Northern Ireland"
+     ]
+    },
+    {
+     "date": "2028-12-26",
+     "name": "Boxing Day",
+     "regions": [
+      "England and Wales",
+      "Scotland",
+      "Northern Ireland"
+     ]
+    }
+   ]
+  },
+  "us": {
+   "2026": [
+    {
+     "date": "2026-01-01",
+     "name": "New Year's Day",
+     "regions": null
+    },
+    {
+     "date": "2026-01-19",
+     "name": "Martin Luther King, Jr. Day",
+     "regions": null
+    },
+    {
+     "date": "2026-02-16",
+     "name": "Presidents Day",
+     "regions": null
+    },
+    {
+     "date": "2026-05-25",
+     "name": "Memorial Day",
+     "regions": null
+    },
+    {
+     "date": "2026-06-19",
+     "name": "Juneteenth National Independence Day",
+     "regions": null
+    },
+    {
+     "date": "2026-07-03",
+     "name": "Independence Day",
+     "regions": null
+    },
+    {
+     "date": "2026-09-07",
+     "name": "Labour Day",
+     "regions": null
+    },
+    {
+     "date": "2026-10-12",
+     "name": "Columbus Day",
+     "regions": null
+    },
+    {
+     "date": "2026-11-11",
+     "name": "Veterans Day",
+     "regions": null
+    },
+    {
+     "date": "2026-11-26",
+     "name": "Thanksgiving Day",
+     "regions": null
+    },
+    {
+     "date": "2026-12-25",
+     "name": "Christmas Day",
+     "regions": null
+    }
+   ],
+   "2027": [
+    {
+     "date": "2027-01-01",
+     "name": "New Year's Day",
+     "regions": null
+    },
+    {
+     "date": "2027-01-18",
+     "name": "Martin Luther King, Jr. Day",
+     "regions": null
+    },
+    {
+     "date": "2027-02-15",
+     "name": "Presidents Day",
+     "regions": null
+    },
+    {
+     "date": "2027-05-31",
+     "name": "Memorial Day",
+     "regions": null
+    },
+    {
+     "date": "2027-06-18",
+     "name": "Juneteenth National Independence Day",
+     "regions": null
+    },
+    {
+     "date": "2027-07-05",
+     "name": "Independence Day",
+     "regions": null
+    },
+    {
+     "date": "2027-09-06",
+     "name": "Labour Day",
+     "regions": null
+    },
+    {
+     "date": "2027-10-11",
+     "name": "Columbus Day",
+     "regions": null
+    },
+    {
+     "date": "2027-11-11",
+     "name": "Veterans Day",
+     "regions": null
+    },
+    {
+     "date": "2027-11-25",
+     "name": "Thanksgiving Day",
+     "regions": null
+    },
+    {
+     "date": "2027-12-24",
+     "name": "Christmas Day",
+     "regions": null
+    }
+   ],
+   "2028": [
+    {
+     "date": "2027-12-31",
+     "name": "New Year's Day",
+     "regions": null
+    },
+    {
+     "date": "2028-01-17",
+     "name": "Martin Luther King, Jr. Day",
+     "regions": null
+    },
+    {
+     "date": "2028-02-21",
+     "name": "Presidents Day",
+     "regions": null
+    },
+    {
+     "date": "2028-05-29",
+     "name": "Memorial Day",
+     "regions": null
+    },
+    {
+     "date": "2028-06-19",
+     "name": "Juneteenth National Independence Day",
+     "regions": null
+    },
+    {
+     "date": "2028-07-04",
+     "name": "Independence Day",
+     "regions": null
+    },
+    {
+     "date": "2028-09-04",
+     "name": "Labour Day",
+     "regions": null
+    },
+    {
+     "date": "2028-10-09",
+     "name": "Columbus Day",
+     "regions": null
+    },
+    {
+     "date": "2028-11-10",
+     "name": "Veterans Day",
+     "regions": null
+    },
+    {
+     "date": "2028-11-23",
+     "name": "Thanksgiving Day",
+     "regions": null
+    },
+    {
+     "date": "2028-12-25",
+     "name": "Christmas Day",
+     "regions": null
+    }
+   ]
+  },
+  "canada": {
+   "2026": [
+    {
+     "date": "2026-01-01",
+     "name": "New Year's Day",
+     "regions": null
+    },
+    {
+     "date": "2026-02-16",
+     "name": "Louis Riel Day",
+     "regions": [
+      "MB"
+     ]
+    },
+    {
+     "date": "2026-02-16",
+     "name": "Islander Day",
+     "regions": [
+      "PE"
+     ]
+    },
+    {
+     "date": "2026-02-16",
+     "name": "Heritage Day",
+     "regions": [
+      "NS"
+     ]
+    },
+    {
+     "date": "2026-02-16",
+     "name": "Family Day",
+     "regions": [
+      "AB",
+      "BC",
+      "NB",
+      "ON",
+      "SK"
+     ]
+    },
+    {
+     "date": "2026-03-17",
+     "name": "Saint Patrick's Day",
+     "regions": [
+      "NL"
+     ]
+    },
+    {
+     "date": "2026-04-03",
+     "name": "Good Friday",
+     "regions": null
+    },
+    {
+     "date": "2026-04-06",
+     "name": "Easter Monday",
+     "regions": [
+      "AB",
+      "PE"
+     ]
+    },
+    {
+     "date": "2026-04-23",
+     "name": "Saint George's Day",
+     "regions": [
+      "NL"
+     ]
+    },
+    {
+     "date": "2026-05-18",
+     "name": "National Patriots' Day",
+     "regions": [
+      "QC"
+     ]
+    },
+    {
+     "date": "2026-05-18",
+     "name": "Victoria Day",
+     "regions": null
+    },
+    {
+     "date": "2026-06-21",
+     "name": "National Aboriginal Day",
+     "regions": [
+      "NT"
+     ]
+    },
+    {
+     "date": "2026-06-24",
+     "name": "Discovery Day",
+     "regions": [
+      "NL"
+     ]
+    },
+    {
+     "date": "2026-06-24",
+     "name": "National Holiday",
+     "regions": [
+      "QC"
+     ]
+    },
+    {
+     "date": "2026-07-01",
+     "name": "Canada Day",
+     "regions": null
+    },
+    {
+     "date": "2026-07-12",
+     "name": "Orangemen's Day",
+     "regions": [
+      "NL"
+     ]
+    },
+    {
+     "date": "2026-08-03",
+     "name": "Civic Holiday",
+     "regions": [
+      "MB",
+      "NL",
+      "NT",
+      "NU",
+      "ON"
+     ]
+    },
+    {
+     "date": "2026-08-03",
+     "name": "British Columbia Day",
+     "regions": [
+      "BC"
+     ]
+    },
+    {
+     "date": "2026-08-03",
+     "name": "Heritage Day",
+     "regions": [
+      "AB",
+      "YT"
+     ]
+    },
+    {
+     "date": "2026-08-03",
+     "name": "New Brunswick Day",
+     "regions": [
+      "NB"
+     ]
+    },
+    {
+     "date": "2026-08-03",
+     "name": "Natal Day",
+     "regions": [
+      "NS"
+     ]
+    },
+    {
+     "date": "2026-08-03",
+     "name": "Saskatchewan Day",
+     "regions": [
+      "SK"
+     ]
+    },
+    {
+     "date": "2026-08-17",
+     "name": "Gold Cup Parade Day",
+     "regions": [
+      "PE"
+     ]
+    },
+    {
+     "date": "2026-08-17",
+     "name": "Discovery Day",
+     "regions": [
+      "YT"
+     ]
+    },
+    {
+     "date": "2026-09-07",
+     "name": "Labour Day",
+     "regions": null
+    },
+    {
+     "date": "2026-09-30",
+     "name": "National Day for Truth and Reconciliation",
+     "regions": null
+    },
+    {
+     "date": "2026-10-12",
+     "name": "Thanksgiving",
+     "regions": null
+    },
+    {
+     "date": "2026-11-11",
+     "name": "Armistice Day",
+     "regions": [
+      "NL"
+     ]
+    },
+    {
+     "date": "2026-11-11",
+     "name": "Remembrance Day",
+     "regions": [
+      "AB",
+      "BC",
+      "NB",
+      "NT",
+      "NS",
+      "NU",
+      "PE",
+      "SK",
+      "YT"
+     ]
+    },
+    {
+     "date": "2026-12-25",
+     "name": "Christmas Day",
+     "regions": null
+    },
+    {
+     "date": "2026-12-26",
+     "name": "Boxing Day",
+     "regions": [
+      "AB",
+      "NB",
+      "NS",
+      "ON",
+      "PE"
+     ]
+    }
+   ],
+   "2027": [
+    {
+     "date": "2027-01-01",
+     "name": "New Year's Day",
+     "regions": null
+    },
+    {
+     "date": "2027-02-15",
+     "name": "Louis Riel Day",
+     "regions": [
+      "MB"
+     ]
+    },
+    {
+     "date": "2027-02-15",
+     "name": "Islander Day",
+     "regions": [
+      "PE"
+     ]
+    },
+    {
+     "date": "2027-02-15",
+     "name": "Heritage Day",
+     "regions": [
+      "NS"
+     ]
+    },
+    {
+     "date": "2027-02-15",
+     "name": "Family Day",
+     "regions": [
+      "AB",
+      "BC",
+      "NB",
+      "ON",
+      "SK"
+     ]
+    },
+    {
+     "date": "2027-03-17",
+     "name": "Saint Patrick's Day",
+     "regions": [
+      "NL"
+     ]
+    },
+    {
+     "date": "2027-03-26",
+     "name": "Good Friday",
+     "regions": null
+    },
+    {
+     "date": "2027-03-29",
+     "name": "Easter Monday",
+     "regions": [
+      "AB",
+      "PE"
+     ]
+    },
+    {
+     "date": "2027-04-23",
+     "name": "Saint George's Day",
+     "regions": [
+      "NL"
+     ]
+    },
+    {
+     "date": "2027-05-24",
+     "name": "National Patriots' Day",
+     "regions": [
+      "QC"
+     ]
+    },
+    {
+     "date": "2027-05-24",
+     "name": "Victoria Day",
+     "regions": null
+    },
+    {
+     "date": "2027-06-21",
+     "name": "National Aboriginal Day",
+     "regions": [
+      "NT"
+     ]
+    },
+    {
+     "date": "2027-06-24",
+     "name": "Discovery Day",
+     "regions": [
+      "NL"
+     ]
+    },
+    {
+     "date": "2027-06-24",
+     "name": "National Holiday",
+     "regions": [
+      "QC"
+     ]
+    },
+    {
+     "date": "2027-07-01",
+     "name": "Canada Day",
+     "regions": null
+    },
+    {
+     "date": "2027-07-12",
+     "name": "Orangemen's Day",
+     "regions": [
+      "NL"
+     ]
+    },
+    {
+     "date": "2027-08-02",
+     "name": "Civic Holiday",
+     "regions": [
+      "MB",
+      "NL",
+      "NT",
+      "NU",
+      "ON"
+     ]
+    },
+    {
+     "date": "2027-08-02",
+     "name": "British Columbia Day",
+     "regions": [
+      "BC"
+     ]
+    },
+    {
+     "date": "2027-08-02",
+     "name": "Heritage Day",
+     "regions": [
+      "AB",
+      "YT"
+     ]
+    },
+    {
+     "date": "2027-08-02",
+     "name": "New Brunswick Day",
+     "regions": [
+      "NB"
+     ]
+    },
+    {
+     "date": "2027-08-02",
+     "name": "Natal Day",
+     "regions": [
+      "NS"
+     ]
+    },
+    {
+     "date": "2027-08-02",
+     "name": "Saskatchewan Day",
+     "regions": [
+      "SK"
+     ]
+    },
+    {
+     "date": "2027-08-16",
+     "name": "Gold Cup Parade Day",
+     "regions": [
+      "PE"
+     ]
+    },
+    {
+     "date": "2027-08-16",
+     "name": "Discovery Day",
+     "regions": [
+      "YT"
+     ]
+    },
+    {
+     "date": "2027-09-06",
+     "name": "Labour Day",
+     "regions": null
+    },
+    {
+     "date": "2027-09-30",
+     "name": "National Day for Truth and Reconciliation",
+     "regions": null
+    },
+    {
+     "date": "2027-10-11",
+     "name": "Thanksgiving",
+     "regions": null
+    },
+    {
+     "date": "2027-11-11",
+     "name": "Armistice Day",
+     "regions": [
+      "NL"
+     ]
+    },
+    {
+     "date": "2027-11-11",
+     "name": "Remembrance Day",
+     "regions": [
+      "AB",
+      "BC",
+      "NB",
+      "NT",
+      "NS",
+      "NU",
+      "PE",
+      "SK",
+      "YT"
+     ]
+    },
+    {
+     "date": "2027-12-25",
+     "name": "Christmas Day",
+     "regions": null
+    },
+    {
+     "date": "2027-12-26",
+     "name": "Boxing Day",
+     "regions": [
+      "AB",
+      "NB",
+      "NS",
+      "ON",
+      "PE"
+     ]
+    }
+   ],
+   "2028": [
+    {
+     "date": "2028-01-01",
+     "name": "New Year's Day",
+     "regions": null
+    },
+    {
+     "date": "2028-02-21",
+     "name": "Louis Riel Day",
+     "regions": [
+      "MB"
+     ]
+    },
+    {
+     "date": "2028-02-21",
+     "name": "Islander Day",
+     "regions": [
+      "PE"
+     ]
+    },
+    {
+     "date": "2028-02-21",
+     "name": "Heritage Day",
+     "regions": [
+      "NS"
+     ]
+    },
+    {
+     "date": "2028-02-21",
+     "name": "Family Day",
+     "regions": [
+      "AB",
+      "BC",
+      "NB",
+      "ON",
+      "SK"
+     ]
+    },
+    {
+     "date": "2028-03-17",
+     "name": "Saint Patrick's Day",
+     "regions": [
+      "NL"
+     ]
+    },
+    {
+     "date": "2028-04-14",
+     "name": "Good Friday",
+     "regions": null
+    },
+    {
+     "date": "2028-04-17",
+     "name": "Easter Monday",
+     "regions": [
+      "AB",
+      "PE"
+     ]
+    },
+    {
+     "date": "2028-04-23",
+     "name": "Saint George's Day",
+     "regions": [
+      "NL"
+     ]
+    },
+    {
+     "date": "2028-05-22",
+     "name": "National Patriots' Day",
+     "regions": [
+      "QC"
+     ]
+    },
+    {
+     "date": "2028-05-22",
+     "name": "Victoria Day",
+     "regions": null
+    },
+    {
+     "date": "2028-06-21",
+     "name": "National Aboriginal Day",
+     "regions": [
+      "NT"
+     ]
+    },
+    {
+     "date": "2028-06-24",
+     "name": "Discovery Day",
+     "regions": [
+      "NL"
+     ]
+    },
+    {
+     "date": "2028-06-24",
+     "name": "National Holiday",
+     "regions": [
+      "QC"
+     ]
+    },
+    {
+     "date": "2028-07-01",
+     "name": "Canada Day",
+     "regions": null
+    },
+    {
+     "date": "2028-07-12",
+     "name": "Orangemen's Day",
+     "regions": [
+      "NL"
+     ]
+    },
+    {
+     "date": "2028-08-07",
+     "name": "Civic Holiday",
+     "regions": [
+      "MB",
+      "NL",
+      "NT",
+      "NU",
+      "ON"
+     ]
+    },
+    {
+     "date": "2028-08-07",
+     "name": "British Columbia Day",
+     "regions": [
+      "BC"
+     ]
+    },
+    {
+     "date": "2028-08-07",
+     "name": "Heritage Day",
+     "regions": [
+      "AB",
+      "YT"
+     ]
+    },
+    {
+     "date": "2028-08-07",
+     "name": "New Brunswick Day",
+     "regions": [
+      "NB"
+     ]
+    },
+    {
+     "date": "2028-08-07",
+     "name": "Natal Day",
+     "regions": [
+      "NS"
+     ]
+    },
+    {
+     "date": "2028-08-07",
+     "name": "Saskatchewan Day",
+     "regions": [
+      "SK"
+     ]
+    },
+    {
+     "date": "2028-08-21",
+     "name": "Gold Cup Parade Day",
+     "regions": [
+      "PE"
+     ]
+    },
+    {
+     "date": "2028-08-21",
+     "name": "Discovery Day",
+     "regions": [
+      "YT"
+     ]
+    },
+    {
+     "date": "2028-09-04",
+     "name": "Labour Day",
+     "regions": null
+    },
+    {
+     "date": "2028-09-30",
+     "name": "National Day for Truth and Reconciliation",
+     "regions": null
+    },
+    {
+     "date": "2028-10-09",
+     "name": "Thanksgiving",
+     "regions": null
+    },
+    {
+     "date": "2028-11-11",
+     "name": "Armistice Day",
+     "regions": [
+      "NL"
+     ]
+    },
+    {
+     "date": "2028-11-11",
+     "name": "Remembrance Day",
+     "regions": [
+      "AB",
+      "BC",
+      "NB",
+      "NT",
+      "NS",
+      "NU",
+      "PE",
+      "SK",
+      "YT"
+     ]
+    },
+    {
+     "date": "2028-12-25",
+     "name": "Christmas Day",
+     "regions": null
+    },
+    {
+     "date": "2028-12-26",
+     "name": "Boxing Day",
+     "regions": [
+      "AB",
+      "NB",
+      "NS",
+      "ON",
+      "PE"
+     ]
+    }
+   ]
+  },
+  "australia": {
+   "2026": [
+    {
+     "date": "2026-01-01",
+     "name": "New Year's Day",
+     "regions": null
+    },
+    {
+     "date": "2026-01-26",
+     "name": "Australia Day",
+     "regions": null
+    },
+    {
+     "date": "2026-03-02",
+     "name": "Labour Day",
+     "regions": [
+      "WA"
+     ]
+    },
+    {
+     "date": "2026-03-09",
+     "name": "Canberra Day",
+     "regions": [
+      "ACT"
+     ]
+    },
+    {
+     "date": "2026-03-09",
+     "name": "Adelaide Cup Day",
+     "regions": [
+      "SA"
+     ]
+    },
+    {
+     "date": "2026-03-09",
+     "name": "Eight Hours Day",
+     "regions": [
+      "TAS"
+     ]
+    },
+    {
+     "date": "2026-03-09",
+     "name": "Labour Day",
+     "regions": [
+      "VIC"
+     ]
+    },
+    {
+     "date": "2026-04-03",
+     "name": "Good Friday",
+     "regions": null
+    },
+    {
+     "date": "2026-04-04",
+     "name": "Holy Saturday",
+     "regions": [
+      "ACT",
+      "NSW",
+      "NT",
+      "QLD",
+      "SA",
+      "VIC"
+     ]
+    },
+    {
+     "date": "2026-04-05",
+     "name": "Easter Sunday",
+     "regions": [
+      "ACT",
+      "NSW",
+      "NT",
+      "QLD",
+      "SA",
+      "VIC",
+      "WA"
+     ]
+    },
+    {
+     "date": "2026-04-06",
+     "name": "Easter Monday",
+     "regions": null
+    },
+    {
+     "date": "2026-04-25",
+     "name": "Anzac Day",
+     "regions": [
+      "SA",
+      "TAS",
+      "VIC"
+     ]
+    },
+    {
+     "date": "2026-04-25",
+     "name": "Anzac Day",
+     "regions": [
+      "NT",
+      "QLD"
+     ]
+    },
+    {
+     "date": "2026-04-27",
+     "name": "Anzac Day",
+     "regions": [
+      "NSW",
+      "ACT",
+      "WA"
+     ]
+    },
+    {
+     "date": "2026-05-04",
+     "name": "May Day",
+     "regions": [
+      "NT"
+     ]
+    },
+    {
+     "date": "2026-05-04",
+     "name": "Labour Day",
+     "regions": [
+      "QLD"
+     ]
+    },
+    {
+     "date": "2026-06-01",
+     "name": "Reconciliation Day",
+     "regions": [
+      "ACT"
+     ]
+    },
+    {
+     "date": "2026-06-01",
+     "name": "Western Australia Day",
+     "regions": [
+      "WA"
+     ]
+    },
+    {
+     "date": "2026-06-08",
+     "name": "King's Birthday",
+     "regions": [
+      "ACT",
+      "NSW",
+      "NT",
+      "SA",
+      "TAS",
+      "VIC"
+     ]
+    },
+    {
+     "date": "2026-08-03",
+     "name": "Picnic Day",
+     "regions": [
+      "NT"
+     ]
+    },
+    {
+     "date": "2026-09-25",
+     "name": "Friday before AFL Grand Final",
+     "regions": [
+      "VIC"
+     ]
+    },
+    {
+     "date": "2026-09-28",
+     "name": "King's Birthday",
+     "regions": [
+      "WA"
+     ]
+    },
+    {
+     "date": "2026-10-05",
+     "name": "Labour Day",
+     "regions": [
+      "ACT",
+      "NSW",
+      "SA"
+     ]
+    },
+    {
+     "date": "2026-10-05",
+     "name": "King's Birthday",
+     "regions": [
+      "QLD"
+     ]
+    },
+    {
+     "date": "2026-11-03",
+     "name": "Melbourne Cup",
+     "regions": [
+      "VIC"
+     ]
+    },
+    {
+     "date": "2026-12-25",
+     "name": "Christmas Day",
+     "regions": null
+    },
+    {
+     "date": "2026-12-28",
+     "name": "Boxing Day",
+     "regions": null
+    }
+   ],
+   "2027": [
+    {
+     "date": "2027-01-01",
+     "name": "New Year's Day",
+     "regions": null
+    },
+    {
+     "date": "2027-01-26",
+     "name": "Australia Day",
+     "regions": null
+    },
+    {
+     "date": "2027-03-01",
+     "name": "Labour Day",
+     "regions": [
+      "WA"
+     ]
+    },
+    {
+     "date": "2027-03-08",
+     "name": "Canberra Day",
+     "regions": [
+      "ACT"
+     ]
+    },
+    {
+     "date": "2027-03-08",
+     "name": "Adelaide Cup Day",
+     "regions": [
+      "SA"
+     ]
+    },
+    {
+     "date": "2027-03-08",
+     "name": "Eight Hours Day",
+     "regions": [
+      "TAS"
+     ]
+    },
+    {
+     "date": "2027-03-08",
+     "name": "Labour Day",
+     "regions": [
+      "VIC"
+     ]
+    },
+    {
+     "date": "2027-03-26",
+     "name": "Good Friday",
+     "regions": null
+    },
+    {
+     "date": "2027-03-27",
+     "name": "Holy Saturday",
+     "regions": [
+      "ACT",
+      "NSW",
+      "NT",
+      "QLD",
+      "SA",
+      "VIC"
+     ]
+    },
+    {
+     "date": "2027-03-28",
+     "name": "Easter Sunday",
+     "regions": [
+      "ACT",
+      "NSW",
+      "NT",
+      "QLD",
+      "SA",
+      "VIC",
+      "WA"
+     ]
+    },
+    {
+     "date": "2027-03-29",
+     "name": "Easter Monday",
+     "regions": null
+    },
+    {
+     "date": "2027-04-25",
+     "name": "Anzac Day",
+     "regions": [
+      "SA",
+      "TAS",
+      "VIC"
+     ]
+    },
+    {
+     "date": "2027-04-26",
+     "name": "Anzac Day",
+     "regions": [
+      "NSW",
+      "ACT",
+      "WA"
+     ]
+    },
+    {
+     "date": "2027-04-26",
+     "name": "Anzac Day",
+     "regions": [
+      "NT",
+      "QLD"
+     ]
+    },
+    {
+     "date": "2027-05-03",
+     "name": "May Day",
+     "regions": [
+      "NT"
+     ]
+    },
+    {
+     "date": "2027-05-03",
+     "name": "Labour Day",
+     "regions": [
+      "QLD"
+     ]
+    },
+    {
+     "date": "2027-05-31",
+     "name": "Reconciliation Day",
+     "regions": [
+      "ACT"
+     ]
+    },
+    {
+     "date": "2027-06-07",
+     "name": "Western Australia Day",
+     "regions": [
+      "WA"
+     ]
+    },
+    {
+     "date": "2027-06-14",
+     "name": "King's Birthday",
+     "regions": [
+      "ACT",
+      "NSW",
+      "NT",
+      "SA",
+      "TAS",
+      "VIC"
+     ]
+    },
+    {
+     "date": "2027-08-02",
+     "name": "Picnic Day",
+     "regions": [
+      "NT"
+     ]
+    },
+    {
+     "date": "2027-09-24",
+     "name": "Friday before AFL Grand Final (Tentative Date)",
+     "regions": [
+      "VIC"
+     ]
+    },
+    {
+     "date": "2027-09-27",
+     "name": "King's Birthday",
+     "regions": [
+      "WA"
+     ]
+    },
+    {
+     "date": "2027-10-04",
+     "name": "Labour Day",
+     "regions": [
+      "ACT",
+      "NSW",
+      "SA"
+     ]
+    },
+    {
+     "date": "2027-10-04",
+     "name": "King's Birthday",
+     "regions": [
+      "QLD"
+     ]
+    },
+    {
+     "date": "2027-11-02",
+     "name": "Melbourne Cup",
+     "regions": [
+      "VIC"
+     ]
+    },
+    {
+     "date": "2027-12-27",
+     "name": "Christmas Day",
+     "regions": null
+    },
+    {
+     "date": "2027-12-28",
+     "name": "Boxing Day",
+     "regions": null
+    }
+   ],
+   "2028": [
+    {
+     "date": "2028-01-03",
+     "name": "New Year's Day",
+     "regions": null
+    },
+    {
+     "date": "2028-01-26",
+     "name": "Australia Day",
+     "regions": null
+    },
+    {
+     "date": "2028-03-06",
+     "name": "Labour Day",
+     "regions": [
+      "WA"
+     ]
+    },
+    {
+     "date": "2028-03-13",
+     "name": "Canberra Day",
+     "regions": [
+      "ACT"
+     ]
+    },
+    {
+     "date": "2028-03-13",
+     "name": "Adelaide Cup Day",
+     "regions": [
+      "SA"
+     ]
+    },
+    {
+     "date": "2028-03-13",
+     "name": "Eight Hours Day",
+     "regions": [
+      "TAS"
+     ]
+    },
+    {
+     "date": "2028-03-13",
+     "name": "Labour Day",
+     "regions": [
+      "VIC"
+     ]
+    },
+    {
+     "date": "2028-04-14",
+     "name": "Good Friday",
+     "regions": null
+    },
+    {
+     "date": "2028-04-15",
+     "name": "Holy Saturday",
+     "regions": [
+      "ACT",
+      "NSW",
+      "NT",
+      "QLD",
+      "SA",
+      "VIC"
+     ]
+    },
+    {
+     "date": "2028-04-16",
+     "name": "Easter Sunday",
+     "regions": [
+      "ACT",
+      "NSW",
+      "NT",
+      "QLD",
+      "SA",
+      "VIC",
+      "WA"
+     ]
+    },
+    {
+     "date": "2028-04-17",
+     "name": "Easter Monday",
+     "regions": null
+    },
+    {
+     "date": "2028-04-25",
+     "name": "Anzac Day",
+     "regions": null
+    },
+    {
+     "date": "2028-05-01",
+     "name": "May Day",
+     "regions": [
+      "NT"
+     ]
+    },
+    {
+     "date": "2028-05-01",
+     "name": "Labour Day",
+     "regions": [
+      "QLD"
+     ]
+    },
+    {
+     "date": "2028-05-29",
+     "name": "Reconciliation Day",
+     "regions": [
+      "ACT"
+     ]
+    },
+    {
+     "date": "2028-06-05",
+     "name": "Western Australia Day",
+     "regions": [
+      "WA"
+     ]
+    },
+    {
+     "date": "2028-06-12",
+     "name": "King's Birthday",
+     "regions": [
+      "ACT",
+      "NSW",
+      "NT",
+      "SA",
+      "TAS",
+      "VIC"
+     ]
+    },
+    {
+     "date": "2028-08-07",
+     "name": "Picnic Day",
+     "regions": [
+      "NT"
+     ]
+    },
+    {
+     "date": "2028-09-25",
+     "name": "King's Birthday",
+     "regions": [
+      "WA"
+     ]
+    },
+    {
+     "date": "2028-09-29",
+     "name": "Friday before AFL Grand Final (Tentative Date)",
+     "regions": [
+      "VIC"
+     ]
+    },
+    {
+     "date": "2028-10-02",
+     "name": "Labour Day",
+     "regions": [
+      "ACT",
+      "NSW",
+      "SA"
+     ]
+    },
+    {
+     "date": "2028-10-02",
+     "name": "King's Birthday",
+     "regions": [
+      "QLD"
+     ]
+    },
+    {
+     "date": "2028-11-07",
+     "name": "Melbourne Cup",
+     "regions": [
+      "VIC"
+     ]
+    },
+    {
+     "date": "2028-12-25",
+     "name": "Christmas Day",
+     "regions": null
+    },
+    {
+     "date": "2028-12-26",
+     "name": "Boxing Day",
+     "regions": null
+    }
+   ]
+  }
+ }
+}

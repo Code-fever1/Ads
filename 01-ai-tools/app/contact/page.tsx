@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { CONTACT_EMAIL } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
 
@@ -31,7 +32,7 @@ export default function ContactPage() {
         </p>
         <p>
           If you are requesting a new tool listing, please include the official URL, public pricing
-          link, and free-tier rules (see <a href="/submit">/submit</a>).
+          link, and free-tier rules (see <Link href="/submit">submit a tool</Link>).
         </p>
       </div>
     </main>

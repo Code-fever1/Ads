@@ -445,6 +445,14 @@ main h2 {
   --tint: 15;
 }
 
+.tool-icon[data-cat="dates"] {
+  --tint: 245;
+}
+
+.tool-icon[data-cat="everyday"] {
+  --tint: 110;
+}
+
 .tool-card-body {
   display: flex;
   flex-direction: column;
@@ -1190,4 +1198,132 @@ main h2 {
   .tool-title .tool-icon {
     display: none;
   }
+}
+
+/* ------------------------------------------------------------ Salary pages */
+
+.stat-row {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 0.6rem;
+}
+
+.link-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 0.5rem;
+}
+
+.link-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  height: 100%;
+  padding: 0.7rem 0.85rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  text-decoration: none;
+}
+
+a.link-card:hover {
+  border-color: var(--teal);
+}
+
+.link-card.current {
+  border-color: var(--teal);
+  background: var(--teal-light);
+}
+
+.link-card span {
+  font-size: 0.82rem;
+  color: var(--mute);
+}
+
+.facts {
+  padding-left: 1.2rem;
+  line-height: 1.65;
+}
+
+@media (max-width: 560px) {
+  .stat-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stat-row .primary {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ------------------------------------------------------- Dates and holidays */
+
+.countdown {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 2rem 1rem;
+  border-radius: 16px;
+  background: var(--teal-deep);
+  color: #fff;
+  text-align: center;
+}
+
+.countdown-number {
+  font-family: var(--font-display), serif;
+  font-size: clamp(4rem, 16vw, 7rem);
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-label {
+  font-size: 1.15rem;
+}
+
+.countdown-date {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.table-wrap td.wrap-cell {
+  white-space: normal;
+  min-width: 10rem;
+}
+
+/* ------------------------------------------------------ Percentage calculator */
+
+.percent-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.percent-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.percent-row .num-input {
+  flex: 0 1 8rem;
+}
+
+.percent-result {
+  font-family: var(--font-display), serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--teal);
+  min-width: 5rem;
 }

@@ -1,50 +1,26 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { bandTax, uk2026 } from "@/lib/figures";
 import { money } from "@/lib/format";
+import { ukTakeHome, type UkPlan } from "@/lib/pay";
 import { Field, n, NumberInput, ResultCard, useTrackUse } from "./shared";
 
-type Plan = keyof typeof uk2026.studentLoans;
+type Plan = UkPlan;
 
-export function ukTakeHome(input: {
-  gross: number;
-  scotland: boolean;
-  pensionPct: number;
-  salarySacrifice: boolean;
-  plan: Plan;
-  postgrad: boolean;
+export function UkPayCalculator({
+  defaultSalary = 35000,
+  defaultPeriod = "year",
+  defaultPension = 5,
+}: {
+  defaultSalary?: number;
+  defaultPeriod?: "year" | "hour";
+  defaultPension?: number;
 }) {
-  const f = uk2026;
-  const pension = (input.gross * input.pensionPct) / 100;
-  // Net pay and salary sacrifice both reduce income for tax; only salary sacrifice reduces NI-able pay.
-  const taxableIncome = Math.max(input.gross - pension, 0);
-  const niPay = input.salarySacrifice ? taxableIncome : input.gross;
-
-  const allowance = Math.max(f.personalAllowance - Math.max(taxableIncome - f.taperStart, 0) / 2, 0);
-  const taxable = Math.max(taxableIncome - allowance, 0);
-  const incomeTax = bandTax(taxable, input.scotland ? f.scotland : f.rUK);
-
-  const ni =
-    Math.max(Math.min(niPay, f.ni.upperEarningsLimit) - f.ni.primaryThreshold, 0) * f.ni.mainRate +
-    Math.max(niPay - f.ni.upperEarningsLimit, 0) * f.ni.upperRate;
-
-  const plan = f.studentLoans[input.plan];
-  // Student loan repayments use the same pay as National Insurance.
-  const slPay = niPay;
-  const studentLoan = plan ? Math.max(slPay - plan.threshold, 0) * plan.rate : 0;
-  const postgrad = input.postgrad ? Math.max(slPay - f.postgrad.threshold, 0) * f.postgrad.rate : 0;
-
-  const takeHome = input.gross - pension - incomeTax - ni - studentLoan - postgrad;
-  return { allowance, incomeTax, ni, studentLoan, postgrad, pension, takeHome };
-}
-
-export function UkPayCalculator() {
-  const [salary, setSalary] = useState("35000");
-  const [period, setPeriod] = useState<"year" | "month" | "week" | "hour">("year");
+  const [salary, setSalary] = useState(String(defaultSalary));
+  const [period, setPeriod] = useState<"year" | "month" | "week" | "hour">(defaultPeriod);
   const [hours, setHours] = useState("37.5");
   const [region, setRegion] = useState<"rUK" | "scotland">("rUK");
-  const [pensionPct, setPensionPct] = useState("5");
+  const [pensionPct, setPensionPct] = useState(String(defaultPension));
   const [sacrifice, setSacrifice] = useState(false);
   const [plan, setPlan] = useState<Plan>("none");
   const [postgrad, setPostgrad] = useState(false);

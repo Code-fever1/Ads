@@ -6,6 +6,7 @@ import { Crumbs, Faq } from "@/components/faq";
 import { JobsBoard } from "@/components/JobsBoard";
 import { careerPages } from "@/data/career";
 import { hubs } from "@/data/hubs";
+import { usPayLinks } from "@/data/us-pay-links";
 import { fetchLiveJobs, matchesHub, toBoardJob } from "@/lib/jobs";
 import { breadcrumbJsonLd, hubListJsonLd } from "@/lib/jsonld";
 import { pageMeta } from "@/lib/seo";
@@ -47,14 +48,14 @@ export default async function HubPage({ params }: Props) {
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
-          { name: "Live 100", path: "/jobs" },
+          { name: "Live 100", path: "/latest" },
           { name: hub.title, path: hub.path },
         ])}
       />
       <Crumbs
         items={[
           { name: "Home", href: "/" },
-          { name: "Live 100", href: "/jobs" },
+          { name: "Live 100", href: "/latest" },
           { name: hub.title, href: hub.path },
         ]}
       />
@@ -62,6 +63,15 @@ export default async function HubPage({ params }: Props) {
       <h1>{hub.title}</h1>
       <article className="essay">
         <p>{hub.intro}</p>
+        {usPayLinks[hub.slug] ? (
+          <p>
+            What does this work pay in the US? See{" "}
+            <a href={`https://toolfolio.page/salary/us/jobs/${usPayLinks[hub.slug].slug}`}>
+              {usPayLinks[hub.slug].label} salaries and take-home pay
+            </a>
+            .
+          </p>
+        ) : null}
       </article>
 
       <JobsBoard
@@ -95,7 +105,7 @@ export default async function HubPage({ params }: Props) {
       <section className="related-desks-section">
         <h3>Explore Other Role Desks</h3>
         <div className="related-desks-pills">
-          <Link href="/jobs" className="r-desk-pill all-pill">
+          <Link href="/latest" className="r-desk-pill all-pill">
             ← Live 100 Index
           </Link>
           {sisterHubs.map((sister) => (

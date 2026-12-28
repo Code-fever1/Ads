@@ -52,3 +52,13 @@ When you update a set: change the numbers, `checkedOn`, `reviewBy`, and the tool
 ## Ads
 
 Ads stay off. `components/ad-slot.tsx` renders nothing until `NEXT_PUBLIC_ADS_ENABLED=true` and `NEXT_PUBLIC_ADSENSE_SLOT` are set. Before turning ads on, publish Google's consent message for EEA/UK/Switzerland in AdSense → Privacy & messaging. Consent Mode v2 defaults are already set in `app/layout.tsx`.
+
+## Page families outside /tools
+
+| Pages | Built from | Update |
+| --- | --- | --- |
+| `/salary/uk|us|au/...` | `lib/salaries.ts` (which amounts) and `lib/pay.ts` (the maths) | Follow the tax figures |
+| `/salary/us/jobs/...` | `data/us-occupations.json` | `node scripts/update-salaries.mjs`, yearly |
+| `/holidays/...` | `data/holidays.json` | `node scripts/update-holidays.mjs` (also run weekly by GitHub Actions) |
+| `/days-until/...`, `/week-number` | Date rules in `lib/events.ts` and `lib/dates.ts` | Nothing to update |
+

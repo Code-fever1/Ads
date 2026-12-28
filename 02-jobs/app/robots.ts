@@ -29,7 +29,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/api/", "/*?*"],
       })),
     ],
-    sitemap: "https://rolepaper.toolfolio.page/sitemap.xml",
-    host: "https://rolepaper.toolfolio.page",
+    sitemap: "https://toolfolio.page/jobs/sitemap.xml",
+    host: "https://toolfolio.page",
   };
 }

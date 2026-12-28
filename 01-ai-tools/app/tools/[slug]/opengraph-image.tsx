@@ -21,7 +21,7 @@ export default async function Image({
   const name = tool?.name ?? "Kiln Tool Profile";
   const vendor = tool?.vendor ?? "Kiln Directory";
   const price = tool ? formatEntryPrice(tool) : "Verified Pricing";
-  const verified = tool ? `Verified ${formatDate(tool.lastVerified)}` : "kiln.toolfolio.page";
+  const verified = tool ? `Verified ${formatDate(tool.lastVerified)}` : "toolfolio.page/ai";
   const summary = tool?.summary ?? "Independent AI tool review with skip-if criteria.";
 
   return new ImageResponse(

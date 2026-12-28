@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ToolPage } from "@/components/tool-page";
 import { UsPayCalculator } from "@/components/tools/us-pay";
 import { currentUsYear, usYears } from "@/lib/figures";
@@ -85,6 +86,33 @@ export default function Page() {
             base goes up too. If you earn more than the wage base, Social Security stops being withheld for the
             rest of the year, so your last few paychecks get bigger.
           </p>
+          <h2>Common salaries after tax</h2>
+          <ul>
+            <li>
+              <Link href="/salary/us/40000-after-tax">$40,000 after tax</Link>
+            </li>
+            <li>
+              <Link href="/salary/us/50000-after-tax">$50,000 after tax</Link>
+            </li>
+            <li>
+              <Link href="/salary/us/60000-after-tax">$60,000 after tax</Link>
+            </li>
+            <li>
+              <Link href="/salary/us/75000-after-tax">$75,000 after tax</Link>
+            </li>
+            <li>
+              <Link href="/salary/us/80000-after-tax">$80,000 after tax</Link>
+            </li>
+            <li>
+              <Link href="/salary/us/100000-after-tax">$100,000 after tax</Link>
+            </li>
+            <li>
+              <Link href="/salary/us/120000-after-tax">$120,000 after tax</Link>
+            </li>
+            <li>
+              <Link href="/salary/us/150000-after-tax">$150,000 after tax</Link>
+            </li>
+          </ul>
         </>
       }
     />

@@ -41,6 +41,8 @@ export function bandTax(taxable: number, bands: Band[]): number {
 // ---------------------------------------------------------------- UK 2026/27
 
 export const uk2026 = {
+  /** Shown in page titles. */
+  year: "2026/27",
   meta: {
     label: "UK tax year 2026/27 (6 April 2026 to 5 April 2027)",
     checkedOn: "2026-12-27",
@@ -201,6 +203,8 @@ export const usFica = {
 // ---------------------------------------------------------------- Australia 2026–27
 
 export const au2026 = {
+  /** Shown in page titles. */
+  year: "2026–27",
   meta: {
     label: "Australian income year 2026–27 (1 July 2026 to 30 June 2027)",
     checkedOn: "2026-12-27",
@@ -288,3 +292,34 @@ export const salesTax = {
 // ---------------------------------------------------------------- Currency
 
 export const AED_PER_USD = 3.6725; // UAE dirham peg set by the Central Bank of the UAE
+
+// ------------------------------------------- Stamp Duty Land Tax (England and NI)
+
+export const sdlt = {
+  meta: {
+    label: "Stamp Duty Land Tax, England and Northern Ireland (rates from 1 April 2025)",
+    checkedOn: "2026-12-28",
+    reviewBy: "2027-04-05",
+    sources: [
+      { label: "GOV.UK: Stamp Duty Land Tax, residential property rates", url: "https://www.gov.uk/stamp-duty-land-tax/residential-property-rates" },
+      { label: "GOV.UK: Rates of SDLT for non-UK residents", url: "https://www.gov.uk/guidance/rates-of-stamp-duty-land-tax-for-non-uk-residents" },
+    ],
+  } satisfies FigureSet,
+  standard: [
+    { upTo: 125000, rate: 0 },
+    { upTo: 250000, rate: 0.02 },
+    { upTo: 925000, rate: 0.05 },
+    { upTo: 1500000, rate: 0.1 },
+    { upTo: Infinity, rate: 0.12 },
+  ] as Band[],
+  firstTime: [
+    { upTo: 300000, rate: 0 },
+    { upTo: 500000, rate: 0.05 },
+  ] as Band[],
+  /** Above this price a first-time buyer gets no relief. */
+  firstTimeMaxPrice: 500000,
+  additionalSurcharge: 0.05,
+  nonResidentSurcharge: 0.02,
+  /** The surcharges do not apply below this price. */
+  surchargeFrom: 40000,
+};

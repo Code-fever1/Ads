@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Atkinson_Hyperlegible, Libre_Baskerville } from "next/font/google";
 import { JsonLd, NetworkBar, SiteFooter, SiteHeader } from "@/components/chrome";
 import { orgJsonLd, webSiteJsonLd } from "@/lib/jsonld";
-import { ADSENSE_CLIENT_ID } from "@/lib/site";
+import { ADSENSE_CLIENT_ID, BASE_PATH, site } from "@/lib/site";
 import "./globals.css";
 
 const ui = Atkinson_Hyperlegible({
@@ -21,14 +21,14 @@ const description =
   "Live software and machine-learning jobs from public APIs. Electrical and embedded titles appear when the feeds list them. Rolepaper is not the employer — apply on the original posting.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://rolepaper.toolfolio.page"),
+  metadataBase: new URL(site.url),
   title: {
     default: "Rolepaper · live software jobs",
     template: "%s · Rolepaper",
   },
   description,
   applicationName: "Rolepaper",
-  authors: [{ name: "Rolepaper", url: "https://rolepaper.toolfolio.page" }],
+  authors: [{ name: "Rolepaper", url: site.url }],
   creator: "Rolepaper",
   publisher: "Toolfolio",
   category: "jobs",
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Rolepaper · live software jobs",
     description,
-    url: "https://rolepaper.toolfolio.page",
+    url: site.url,
     siteName: "Rolepaper",
     locale: "en_US",
     type: "website",
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     description,
   },
   alternates: {
-    types: { "application/rss+xml": "/feed.xml" },
+    types: { "application/rss+xml": `${site.url}/feed.xml` },
   },
   robots: {
     index: true,
@@ -67,8 +67,8 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: [{ url: "/mark.png", type: "image/png" }],
-    apple: "/mark.png",
+    icon: [{ url: `${BASE_PATH}/mark.png`, type: "image/png" }],
+    apple: `${BASE_PATH}/mark.png`,
   },
 };
 

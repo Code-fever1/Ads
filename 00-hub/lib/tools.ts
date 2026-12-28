@@ -8,7 +8,7 @@ import { currentUsYear } from "@/lib/figures";
 
 export type Market = "US" | "UK" | "CA" | "AU" | "SG" | "AE" | "GLOBAL";
 
-export type Category = "money" | "pay" | "business" | "developer" | "files";
+export type Category = "money" | "pay" | "business" | "developer" | "files" | "dates" | "everyday";
 
 export type ToolEntry = {
   slug: string;
@@ -22,7 +22,12 @@ export type ToolEntry = {
   /** Last time the page or its figures changed (YYYY-MM-DD). Drives sitemap lastmod. */
   updated: string;
   /** schema.org applicationCategory */
-  appCategory: "FinanceApplication" | "DeveloperApplication" | "MultimediaApplication" | "BusinessApplication";
+  appCategory:
+    | "FinanceApplication"
+    | "DeveloperApplication"
+    | "MultimediaApplication"
+    | "BusinessApplication"
+    | "UtilitiesApplication";
 };
 
 export const categories: Record<Category, { label: string; blurb: string }> = {
@@ -31,6 +36,8 @@ export const categories: Record<Category, { label: string; blurb: string }> = {
   business: { label: "Business & freelance", blurb: "VAT, GST and end-of-service pay" },
   developer: { label: "Developer tools", blurb: "Format, check and clean data" },
   files: { label: "File tools", blurb: "Run in your browser. Files never leave your device" },
+  dates: { label: "Dates & time", blurb: "Count days, ages and weeks" },
+  everyday: { label: "Everyday maths", blurb: "Percentages and quick sums" },
 };
 
 export const marketLabels: Record<Market, string> = {
@@ -158,6 +165,56 @@ export const tools: ToolEntry[] = [
     keywords: ["compress image", "reduce image size", "jpg", "png", "webp", "resize", "photo"],
     updated: "2026-12-27",
     appCategory: "MultimediaApplication",
+  },
+  {
+    slug: "date-calculator",
+    name: "Date Calculator",
+    short: "Days between two dates, weekdays, and dates a number of days or months away.",
+    category: "dates",
+    markets: ["GLOBAL"],
+    keywords: ["date", "days between", "add days", "working days", "duration", "calendar"],
+    updated: "2026-12-28",
+    appCategory: "UtilitiesApplication",
+  },
+  {
+    slug: "age-calculator",
+    name: "Age Calculator",
+    short: "Exact age in years, months and days, and days until the next birthday.",
+    category: "dates",
+    markets: ["GLOBAL"],
+    keywords: ["age", "how old am i", "date of birth", "birthday"],
+    updated: "2026-12-28",
+    appCategory: "UtilitiesApplication",
+  },
+  {
+    slug: "stamp-duty-calculator",
+    name: "Stamp Duty Calculator",
+    short: "Stamp Duty Land Tax on a home in England or Northern Ireland, band by band.",
+    category: "money",
+    markets: ["UK"],
+    keywords: ["stamp duty", "sdlt", "land tax", "first time buyer", "second home"],
+    updated: "2026-12-28",
+    appCategory: "FinanceApplication",
+  },
+  {
+    slug: "hourly-to-salary-calculator",
+    name: "Hourly to Salary Calculator",
+    short: "Turn an hourly, daily or monthly rate into a yearly salary, and back.",
+    category: "pay",
+    markets: ["GLOBAL"],
+    keywords: ["hourly to salary", "hourly rate", "annual salary", "wage", "how much a year"],
+    updated: "2026-12-28",
+    appCategory: "FinanceApplication",
+  },
+  {
+    slug: "percentage-calculator",
+    name: "Percentage Calculator",
+    short: "Percent of a number, percentage change, increase and discount.",
+    category: "everyday",
+    markets: ["GLOBAL"],
+    keywords: ["percentage", "percent", "discount", "increase", "percentage change"],
+    updated: "2026-12-28",
+    appCategory: "UtilitiesApplication",
   },
 ];
 

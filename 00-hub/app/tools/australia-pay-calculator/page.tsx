@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ToolPage } from "@/components/tool-page";
 import { AuPayCalculator } from "@/components/tools/au-pay";
 import { au2026 } from "@/lib/figures";
@@ -64,6 +65,33 @@ export default function Page() {
             <li>If you have a HELP or other study loan, extra is withheld.</li>
             <li>Without private hospital cover, higher earners may owe the Medicare levy surcharge at tax time.</li>
             <li>Working holiday makers and foreign residents use different rates.</li>
+          </ul>
+          <h2>Common salaries after tax</h2>
+          <ul>
+            <li>
+              <Link href="/salary/au/60000-after-tax">A$60,000 after tax</Link>
+            </li>
+            <li>
+              <Link href="/salary/au/70000-after-tax">A$70,000 after tax</Link>
+            </li>
+            <li>
+              <Link href="/salary/au/80000-after-tax">A$80,000 after tax</Link>
+            </li>
+            <li>
+              <Link href="/salary/au/90000-after-tax">A$90,000 after tax</Link>
+            </li>
+            <li>
+              <Link href="/salary/au/100000-after-tax">A$100,000 after tax</Link>
+            </li>
+            <li>
+              <Link href="/salary/au/120000-after-tax">A$120,000 after tax</Link>
+            </li>
+            <li>
+              <Link href="/salary/au/150000-after-tax">A$150,000 after tax</Link>
+            </li>
+            <li>
+              <Link href="/salary/au/180000-after-tax">A$180,000 after tax</Link>
+            </li>
           </ul>
         </>
       }

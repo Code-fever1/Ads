@@ -20,7 +20,7 @@ export default function AboutPage() {
       </h1>
       <p className="lede">
         Kiln is an independent, human-verified directory of {tools.length} AI tools at
-        kiln.toolfolio.page, built and maintained by Alijah as part of the Toolfolio network.
+        toolfolio.page/ai, built and maintained by Alijah as part of the Toolfolio network.
       </p>
 
       <article className="prose" style={{ marginTop: "1.5rem" }}>
