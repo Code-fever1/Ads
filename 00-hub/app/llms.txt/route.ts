@@ -1,6 +1,8 @@
 import { categories, tools } from "@/lib/tools";
 
 export const dynamic = "force-static";
+// Re-rendered daily so tool names that carry a year stay current.
+export const revalidate = 86400;
 
 export async function GET() {
   const toolLines = tools

@@ -13,14 +13,16 @@ export type Source = { label: string; url: string };
 export type FigureSet = {
   label: string;
   checkedOn: string; // YYYY-MM-DD
-  reviewBy: string; // YYYY-MM-DD, the date these figures are next expected to change
+  // YYYY-MM-DD, the date these figures are next expected to change. Left out for a
+  // tax year whose successor is already here: its figures are final, not stale.
+  reviewBy?: string;
   sources: Source[];
 };
 
 export type Band = { upTo: number; rate: number }; // upTo is cumulative taxable income; Infinity for the top band
 
 export function isPastReview(set: FigureSet, today = new Date()): boolean {
-  return today.toISOString().slice(0, 10) > set.reviewBy;
+  return set.reviewBy !== undefined && today.toISOString().slice(0, 10) > set.reviewBy;
 }
 
 /** Progressive tax on taxable income across cumulative bands. */
@@ -98,7 +100,6 @@ export const usYears: UsYear[] = [
     meta: {
       label: "US federal tax year 2026",
       checkedOn: "2026-12-27",
-      reviewBy: "2026-12-31",
       sources: [
         { label: "IRS: Tax inflation adjustments for tax year 2026", url: "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill" },
         { label: "Tax Foundation: 2026 tax brackets (head of household)", url: "https://taxfoundation.org/data/all/federal/2026-tax-brackets/" },

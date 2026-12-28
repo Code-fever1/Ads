@@ -31,7 +31,7 @@ export const rankings: Ranking[] = [
     },
     faqs: [
       {
-        question: "What is the best overall AI coding tool in 2026?",
+        question: "What is the best overall AI coding tool?",
         answer:
           "For most full-time web and product developers, Cursor Pro (~$20/mo baseline) is the best all-around daily editor, often paired with Claude Code in the terminal for larger refactors.",
       },

@@ -1,5 +1,31 @@
-import { isStaleDate } from "@/lib/format";
-import { formatDate } from "@/lib/site";
+"use client";
+
+import { useSyncExternalStore } from "react";
+import { formatDate, isStaleDate } from "@/lib/format";
+
+const subscribe = () => () => {};
+
+/**
+ * Older than 45 days on the visitor's own date, so a page built weeks ago still
+ * warns. `referenceNowMs` is the date the server rendered with, used until the
+ * browser takes over so the two match.
+ */
+function useIsStale(date: string, referenceNowMs: number) {
+  return useSyncExternalStore(
+    subscribe,
+    () => isStaleDate(date, 45, Date.now()),
+    () => isStaleDate(date, 45, referenceNowMs),
+  );
+}
+
+export function StalePill({ date, referenceNowMs }: { date: string; referenceNowMs: number }) {
+  if (!useIsStale(date, referenceNowMs)) return null;
+  return (
+    <span className="stale-pill" title={`Last checked ${formatDate(date)} — re-check before paying`}>
+      Check price
+    </span>
+  );
+}
 
 export function VerifiedDate({
   date,
@@ -8,10 +34,10 @@ export function VerifiedDate({
 }: {
   date: string;
   variant?: "inline" | "banner";
-  referenceNowMs?: number;
+  referenceNowMs: number;
 }) {
   const formatted = formatDate(date);
-  const stale = isStaleDate(date, 45, referenceNowMs);
+  const stale = useIsStale(date, referenceNowMs);
 
   if (variant === "banner") {
     return (
@@ -32,11 +58,7 @@ export function VerifiedDate({
   return (
     <span className="verified-inline">
       <time dateTime={date}>{formatted}</time>
-      {stale ? (
-        <span className="stale-pill" title={`Last checked ${formatted} — re-check before paying`}>
-          Check price
-        </span>
-      ) : null}
+      <StalePill date={date} referenceNowMs={referenceNowMs} />
     </span>
   );
 }

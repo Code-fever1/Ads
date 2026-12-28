@@ -4,6 +4,8 @@
  * folder in app/tools/<slug>/. See TOOLS.md.
  */
 
+import { currentUsYear } from "@/lib/figures";
+
 export type Market = "US" | "UK" | "CA" | "AU" | "SG" | "AE" | "GLOBAL";
 
 export type Category = "money" | "pay" | "business" | "developer" | "files";
@@ -94,12 +96,17 @@ export const tools: ToolEntry[] = [
   },
   {
     slug: "us-paycheck-calculator",
-    name: "US Paycheck Calculator 2026",
-    short: "Federal tax, Social Security, Medicare and state tax on every paycheck in 2026.",
+    // Getters, so the year follows the calendar without a deploy.
+    get name() {
+      return `US Paycheck Calculator ${currentUsYear().year}`;
+    },
+    get short() {
+      return `Federal tax, Social Security, Medicare and state tax on every paycheck in ${currentUsYear().year}.`;
+    },
     category: "pay",
     markets: ["US"],
     keywords: ["paycheck", "salary after tax", "take home pay", "federal tax", "fica", "net pay", "w-4"],
-    updated: "2026-12-27",
+    updated: "2026-12-28",
     appCategory: "FinanceApplication",
   },
   {

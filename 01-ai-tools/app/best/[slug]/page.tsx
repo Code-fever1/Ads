@@ -8,7 +8,7 @@ import { ToolLogo } from "@/components/ToolLogo";
 import { VerifiedDate } from "@/components/VerifiedDate";
 import { getRanking, rankings } from "@/data/rankings";
 import { getTool } from "@/data/tools";
-import { BUILD_NOW_MS, formatEntryPrice } from "@/lib/format";
+import { BUILD_NOW_MS, currentYear, formatEntryPrice } from "@/lib/format";
 import {
   breadcrumbJsonLd,
   faqJsonLd,
@@ -19,6 +19,8 @@ import { pageMeta } from "@/lib/seo";
 import { formatDate } from "@/lib/site";
 
 export const dynamic = "force-static";
+// Re-rendered daily so the year in the title follows the calendar.
+export const revalidate = 86400;
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -31,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const ranking = getRanking(slug);
   if (!ranking) return { title: "Not found" };
   return pageMeta({
-    title: `${ranking.title} in 2026 — Tested & Ranked`,
+    title: `${ranking.title} in ${currentYear()} — Tested & Ranked`,
     description: ranking.intro,
     path: `/best/${ranking.slug}`,
     modifiedTime: ranking.updatedDate,
@@ -58,7 +60,7 @@ export default async function RankingPage({ params }: Props) {
     <main>
       <JsonLd
         data={webPageJsonLd({
-          name: `${ranking.title} in 2026`,
+          name: `${ranking.title} in ${currentYear()}`,
           description: ranking.intro,
           path: `/best/${ranking.slug}`,
           dateModified: ranking.updatedDate,
@@ -94,7 +96,7 @@ export default async function RankingPage({ params }: Props) {
           margin: "0 0 0.5rem",
         }}
       >
-        {ranking.title} in 2026
+        {ranking.title} in {currentYear()}
       </h1>
       <article className="prose">
         <p>{ranking.intro}</p>

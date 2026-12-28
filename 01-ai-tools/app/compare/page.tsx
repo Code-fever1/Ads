@@ -1,16 +1,21 @@
 import Link from "next/link";
 import { comparisons } from "@/data/comparisons";
+import { currentYear } from "@/lib/format";
 import { pageMeta } from "@/lib/seo";
 import { formatDate } from "@/lib/site";
 
 export const dynamic = "force-static";
+// Re-rendered daily so the year in the title follows the calendar.
+export const revalidate = 86400;
 
-export const metadata = pageMeta({
-  title: "AI Tool Comparisons (2026) — Head-to-Head Verdicts",
-  description:
-    "Side-by-side comparisons including Cursor vs Claude Code, Cursor vs Windsurf, Lovable vs Bolt.new, and ChatGPT vs Claude with clear use-case verdicts.",
-  path: "/compare",
-});
+export function generateMetadata() {
+  return pageMeta({
+    title: `AI Tool Comparisons (${currentYear()}) — Head-to-Head Verdicts`,
+    description:
+      "Side-by-side comparisons including Cursor vs Claude Code, Cursor vs Windsurf, Lovable vs Bolt.new, and ChatGPT vs Claude with clear use-case verdicts.",
+    path: "/compare",
+  });
+}
 
 export default function CompareIndex() {
   return (

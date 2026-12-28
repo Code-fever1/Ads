@@ -4,6 +4,9 @@ import { breadcrumbJsonLd, itemListJsonLd } from "@/lib/jsonld";
 import { pageMeta } from "@/lib/seo";
 import { tools } from "@/lib/tools";
 
+// Re-rendered daily so tool names that carry a year stay current.
+export const revalidate = 86400;
+
 export const metadata = pageMeta({
   title: "All Free Online Tools and Calculators",
   description:

@@ -3,6 +3,19 @@ import type { Guide, PricingModel, Tool, ToolPricingTier } from "@/lib/types";
 const MS_PER_DAY = 86_400_000;
 export const BUILD_NOW_MS = Date.now();
 
+export function currentYear(): number {
+  return new Date().getUTCFullYear();
+}
+
+export function formatDate(iso: string) {
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
 export function daysSince(isoDate: string, nowMs: number = BUILD_NOW_MS): number {
   const parsed = Date.parse(`${isoDate}T00:00:00Z`);
   if (!Number.isFinite(parsed)) return 999;

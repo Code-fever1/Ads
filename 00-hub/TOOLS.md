@@ -11,7 +11,7 @@ The apex site (toolfolio.page) is a library of free calculators and browser tool
 | "Most used this month" | Each tool pushes a `tool_use` event (with `tool_slug`, never the inputs) to the dataLayer. Once GA4 is wired (below), the home page reads the last 28 days daily and ranks tools by use. Until then it uses an editorial order. | `components/tools/shared.tsx`, `lib/popularity.ts` |
 | US tax year | The paycheck calculator holds 2026 and 2027 figures and defaults to the current calendar year, switching on 1 January without a deploy. | `lib/figures.ts` (`usYears`) |
 | Visitor's country | Calculators pick the visitor's currency and VAT/GST rate from their time zone; the tool list moves their country's tools up. Nothing is sent anywhere. | `guessRegion()` in `components/tools/shared.tsx` |
-| Stale figures | Each figure set has `checkedOn` and `reviewBy`. After `reviewBy`, the page shows a notice that new figures may apply, so nothing silently goes out of date. | `lib/figures.ts`, `components/tool-page.tsx` |
+| Stale figures | Each figure set has `checkedOn` and `reviewBy`. After `reviewBy`, the page shows a notice that new figures may apply, so nothing silently goes out of date. A past tax year has no `reviewBy`: its figures are final. The US paycheck calculator's name and title also follow the calendar. | `lib/figures.ts`, `components/tool-page.tsx` |
 | Sitemap | Rebuilt daily. `lastmod` comes from each tool's `updated` date (today for the currency page). | `app/sitemap.ts` |
 
 ## Wiring analytics (one-time)

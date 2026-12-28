@@ -7,7 +7,7 @@ import { PricingBadge } from "@/components/PricingBadge";
 import { ToolLogo } from "@/components/ToolLogo";
 import { comparisons, getComparison } from "@/data/comparisons";
 import { getTool } from "@/data/tools";
-import { formatEntryPrice } from "@/lib/format";
+import { currentYear, formatEntryPrice } from "@/lib/format";
 import {
   breadcrumbJsonLd,
   comparisonJsonLd,
@@ -19,6 +19,8 @@ import { formatDate } from "@/lib/site";
 import type { Tool } from "@/lib/types";
 
 export const dynamic = "force-static";
+// Re-rendered daily so the year in the title follows the calendar.
+export const revalidate = 86400;
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -31,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const comparison = getComparison(slug);
   if (!comparison) return { title: "Not found" };
   return pageMeta({
-    title: `${comparison.title} (2026): Which Is Better?`,
+    title: `${comparison.title} (${currentYear()}): Which Is Better?`,
     description: comparison.verdict,
     path: `/compare/${comparison.slug}`,
     modifiedTime: comparison.updatedDate,
@@ -53,7 +55,7 @@ export default async function ComparePage({ params }: Props) {
     <main>
       <JsonLd
         data={webPageJsonLd({
-          name: `${comparison.title} (2026): Which Is Better?`,
+          name: `${comparison.title} (${currentYear()}): Which Is Better?`,
           description: comparison.verdict,
           path: `/compare/${comparison.slug}`,
           dateModified: comparison.updatedDate,
@@ -89,7 +91,7 @@ export default async function ComparePage({ params }: Props) {
           margin: "0 0 0.65rem",
         }}
       >
-        {comparison.title} (2026)
+        {comparison.title} ({currentYear()})
       </h1>
 
       <section className="verdict-box" aria-labelledby="verdict-heading">

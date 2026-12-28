@@ -1,16 +1,21 @@
 import Link from "next/link";
 import { rankings } from "@/data/rankings";
+import { currentYear } from "@/lib/format";
 import { pageMeta } from "@/lib/seo";
 import { formatDate } from "@/lib/site";
 
 export const dynamic = "force-static";
+// Re-rendered daily so the year in the title follows the calendar.
+export const revalidate = 86400;
 
-export const metadata = pageMeta({
-  title: "Best AI Tools by Job (2026) — Tested & Ranked",
-  description:
-    "Ranked shortlists for AI coding tools, developers, ChatGPT alternatives, image generators, writing, video, agents, and free AI tools.",
-  path: "/best",
-});
+export function generateMetadata() {
+  return pageMeta({
+    title: `Best AI Tools by Job (${currentYear()}) — Tested & Ranked`,
+    description:
+      "Ranked shortlists for AI coding tools, developers, ChatGPT alternatives, image generators, writing, video, agents, and free AI tools.",
+    path: "/best",
+  });
+}
 
 export default function BestIndex() {
   return (

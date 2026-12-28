@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { CategorySlug, PricingModel, Tool } from "@/lib/types";
-import { formatDate } from "@/lib/site";
-import { formatEntryPrice, isStaleDate } from "@/lib/format";
+import { formatDate, formatEntryPrice } from "@/lib/format";
+import { StalePill } from "@/components/VerifiedDate";
 import { ToolLogo } from "@/components/ToolLogo";
 import { PricingBadge } from "@/components/PricingBadge";
 
@@ -256,7 +256,6 @@ export function ToolExplorer({
       ) : (
         <div className="tool-cards-grid">
           {filteredTools.map((tool) => {
-            const stale = isStaleDate(tool.lastVerified, 45, referenceNowMs);
             return (
               <article key={tool.slug} className="tool-card">
                 <div className="tool-card-top">
@@ -287,7 +286,7 @@ export function ToolExplorer({
                 <div className="tool-card-footer">
                   <span className="verified-inline">
                     Verified <time dateTime={tool.lastVerified}>{formatDate(tool.lastVerified)}</time>
-                    {stale ? <span className="stale-pill">Check price</span> : null}
+                    <StalePill date={tool.lastVerified} referenceNowMs={referenceNowMs} />
                   </span>
                   <Link href={`/tools/${tool.slug}`} className="review-btn">
                     Review →

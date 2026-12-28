@@ -26,7 +26,7 @@ npm run freshness
 
 ## Architecture & Content Model
 
-All pages use build-time static generation (`export const dynamic = "force-static"`) with zero database, zero auth, and zero ISR revalidation writes.
+All pages use build-time static generation (`export const dynamic = "force-static"`) with zero database and zero auth. The `/compare` and `/best` pages also revalidate daily, so the year in their titles follows the calendar.
 
 - **Tools**: `data/tools/<slug>.json` (one JSON file per tool) imported statically in `data/tools.ts`
 - **Categories**: `data/categories.json` equivalent in `data/categories.ts` (10 categories + FAQs)
@@ -55,7 +55,7 @@ Kiln never scrapes vendor pricing pages automatically (scraping breaks and misse
 2. Monthly, open each stale tool's official vendor pricing page by hand.
 3. Update `pricingTiers`, `hasFreeTier`, `freeTierNote`, `priceBand`, and `lastVerified` in `data/tools/<slug>.json`.
 4. Commit, push, and let Vercel rebuild the static site.
-5. In the UI, any tool whose `lastVerified` is >45 days old automatically displays an amber `"re-check on the official site before paying"` warning via `components/VerifiedDate.tsx`.
+5. In the UI, any tool whose `lastVerified` is >45 days old automatically displays an amber `"re-check on the official site before paying"` warning via `components/VerifiedDate.tsx`. The age is checked in the visitor's browser, so the warning appears on time even if nothing has been redeployed.
 
 ## Vercel Deployment & Custom Domain
 

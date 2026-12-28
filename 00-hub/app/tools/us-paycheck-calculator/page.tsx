@@ -6,12 +6,16 @@ import { pageMeta } from "@/lib/seo";
 // Re-rendered daily, so the default tax year switches on January 1 by itself.
 export const revalidate = 86400;
 
-export const metadata = pageMeta({
-  title: "US Paycheck Calculator 2026 & 2027: Take-Home Pay After Taxes",
-  description:
-    "Estimate your take-home pay per paycheck after federal income tax, Social Security, Medicare, 401(k) and state tax, with the IRS 2026 and 2027 brackets.",
-  path: "/tools/us-paycheck-calculator",
-});
+export function generateMetadata() {
+  const current = currentUsYear().year;
+  // This year and any later one we already hold, e.g. "2026 & 2027", then "2027".
+  const years = usYears.filter((y) => y.year >= current).map((y) => y.year).join(" & ");
+  return pageMeta({
+    title: `US Paycheck Calculator ${years}: Take-Home Pay After Taxes`,
+    description: `Estimate your take-home pay per paycheck after federal income tax, Social Security, Medicare, 401(k) and state tax, with the IRS ${years} brackets.`,
+    path: "/tools/us-paycheck-calculator",
+  });
+}
 
 const faqs = [
   {

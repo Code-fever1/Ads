@@ -1,3 +1,4 @@
+export { formatDate } from "@/lib/format";
 import { comparisons } from "@/data/comparisons";
 import { categories } from "@/data/categories";
 import { guides } from "@/data/guides";
@@ -24,15 +25,6 @@ export const site = {
 
 export function absUrl(path: string) {
   return `https://${site.domain}${path}`;
-}
-
-export function formatDate(iso: string) {
-  return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    timeZone: "UTC",
-  });
 }
 
 export function relatedForTool(slug: string) {
