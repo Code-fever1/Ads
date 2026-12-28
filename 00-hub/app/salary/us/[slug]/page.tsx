@@ -147,12 +147,18 @@ export default async function Page({ params }: Props) {
           q: `How much is ${name} a month after tax?`,
           a: `About ${usd(monthly, 2)} a month, or ${usd(result.net / 26, 2)} every two weeks, for a single filer in ${year} before state tax.`,
         },
-        ...(["CA", "TX"] as const).map((code) => ({
-          q: `How much is ${name} after tax in ${usStates.rules[code].name}?`,
-          a: `About ${usd(takeHome(gross, { state: code }).net / 12)} a month for a single filer, after federal tax, Social Security, Medicare and ${
-            code === "TX" ? "no state income tax" : `${usd(takeHome(gross, { state: code }).state)} a year of California income tax (before state disability insurance)`
-          }.`,
-        })),
+        ...(["CA", "TX", "NY"] as const).map((code) => {
+          const there = takeHome(gross, { state: code });
+          const note = {
+            CA: `${usd(there.state)} a year of California income tax (before state disability insurance)`,
+            TX: "no state income tax",
+            NY: `${usd(there.state)} a year of New York State income tax (before New York City or Yonkers tax)`,
+          }[code];
+          return {
+            q: `How much is ${name} after tax in ${usStates.rules[code].name}?`,
+            a: `About ${usd(there.net / 12)} a month for a single filer, after federal tax, Social Security, Medicare and ${note}.`,
+          };
+        }),
         {
           q: `How much federal tax do you pay on ${name}?`,
           a: `About ${usd(result.federal)} of federal income tax, plus ${usd(result.socialSecurity + result.medicare)} of Social Security and Medicare.`,

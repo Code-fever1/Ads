@@ -155,12 +155,18 @@ To add a tool: copy a similar JSON file, rewrite every field, then import it in 
 | Spring each year | `node scripts/update-salaries.mjs` (US pay by job) | `00-hub/data/us-occupations.json` |
 | November each year | `python3 scripts/update-uk-salaries.py` (UK pay by job, ONS) | `00-hub/data/uk-occupations.json` |
 | Before 1 July 2027 | State sales tax rates. South Dakota (July) and DC (October) change by themselves | `00-hub/lib/figures.ts` |
-| December each year | State income tax rules for 19 states, from each tax office | `00-hub/lib/figures.ts` |
+| January 2027 | Ohio: replace the draft 2026 booklet with the final one (check the $332 base amount) | `00-hub/lib/figures.ts` |
+| February 2027 | Colorado: check the tax department's guide for the new 2027 graduated rates | `00-hub/lib/figures.ts` |
+| December each year | State income tax rules for 31 states, from each tax office or legislature | `00-hub/lib/figures.ts` |
 | Before 1 April | VAT, GST and HST rates | `00-hub/lib/figures.ts` |
 | Before 6 April 2027 | UK tax year 2027/28, stamp duty | `00-hub/lib/figures.ts` |
 | Before 1 July 2027 | Australia 2027-28 | `00-hub/lib/figures.ts` |
 | November 2027 | US 2028 figures (IRS announcement) | `00-hub/lib/figures.ts` |
 | December 2027 | Canada 2028 (CRA T4127) | `00-hub/lib/figures.ts` |
+
+No state figures yet for Alabama, Arkansas, Connecticut, DC, Hawaii, Idaho, Louisiana, Maine, Maryland,
+Minnesota, Missouri, Nebraska, North Dakota, Oregon, Rhode Island, South Carolina, Utah, Vermont, West Virginia
+and Wisconsin. New York has a separate high-income rule in its law for each period (601(d-6) covers 2027-2032).
 
 Figures are code as well as data: prepare the change, show the owner old and new values with the official link,
 and publish only after a yes. A new tax year also changes names and titles.

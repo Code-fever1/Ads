@@ -15,19 +15,60 @@ import {
   type CaProvinceCode,
   type FilingStatus,
   type StateCode,
+  type StateRule,
 } from "@/lib/figures";
 
+/** New York's supplemental tax: what the lower brackets saved, taken back from higher incomes. */
+function recaptured(rule: NonNullable<StateRule["recapture"]>, status: FilingStatus, income: number, taxable: number, tax: number) {
+  if (income <= rule.over) return 0;
+  const share = (from: number) => Math.min(Math.max(income - from, 0), rule.span) / rule.span;
+  const first = rule.first[status];
+  if (taxable <= first.upTo) return Math.max(taxable * first.rate - tax, 0) * share(rule.over);
+  const step = [...rule.steps[status]].reverse().find((s) => taxable > s.over);
+  return step ? step.base + step.add * share(step.from) : 0;
+}
+
 /** One year of state income tax on wages, for the states in usStates. */
-export function usStateTax(code: StateCode, gross: number, pretax: number, status: FilingStatus) {
+export function usStateTax(
+  code: StateCode,
+  gross: number,
+  pretax: number,
+  status: FilingStatus,
+  federalStandardDeduction: number,
+) {
   const rule = usStates.rules[code];
   const wages = rule.deferralsTaxed ? gross : Math.max(gross - pretax, 0);
   if (rule.noTaxUpTo && wages <= rule.noTaxUpTo[status]) return 0;
+  const people = rule.people?.[status] ?? 1;
+
   let deduction = rule.deduction?.[status] ?? 0;
+  if (rule.federalDeduction) deduction += federalStandardDeduction;
   if (rule.deductionLimit && wages > rule.deductionLimit[status]) deduction = 0;
+  if (rule.highIncomeDeduction && wages >= rule.highIncomeDeduction.from) {
+    deduction = rule.highIncomeDeduction.amount[status];
+  }
   if (rule.ficaDeductionCap) {
     deduction += Math.min(gross * (usFica.socialSecurityRate + usFica.medicareRate), rule.ficaDeductionCap);
   }
-  let tax = bandTax(Math.max(wages - deduction, 0), rule.brackets[status]);
+  if (rule.exemptionByIncome) {
+    deduction += people * (rule.exemptionByIncome.find(([upTo]) => wages <= upTo)?.[1] ?? 0);
+  }
+  const low = rule.lowIncomeExemption;
+  if (low && wages <= low.limit[status]) {
+    deduction += people * Math.max(low.max - Math.max(wages - low.start[status], 0) * low.cut[status], 0);
+  }
+
+  const taxable = Math.max(wages - deduction, 0);
+  let tax = bandTax(taxable, rule.brackets[status]);
+  if (rule.entryTax && taxable > rule.entryTax.above) tax += rule.entryTax.tax;
+  if (rule.recapture) {
+    tax =
+      wages > rule.recapture.flatOver
+        ? taxable * rule.brackets[status][rule.brackets[status].length - 1].rate
+        : tax + recaptured(rule.recapture, status, wages, taxable, tax);
+  }
+  const perPerson = rule.personCredit;
+  if (perPerson && (perPerson.below === undefined || taxable < perPerson.below)) tax -= people * perPerson.amount;
   if (rule.credit) {
     const above = Math.max(wages - rule.credit.over[status], 0);
     tax -= Math.max(rule.credit.amount[status] - Math.ceil(above / 2500) * rule.credit.cut[status], 0);
@@ -53,7 +94,7 @@ export function usTakeHome(input: {
     input.gross * usFica.medicareRate +
     Math.max(input.gross - usFica.additionalMedicareThreshold[input.status], 0) * usFica.additionalMedicareRate;
   const state = input.state
-    ? usStateTax(input.state, input.gross, pretax, input.status)
+    ? usStateTax(input.state, input.gross, pretax, input.status, f.standardDeduction[input.status])
     : Math.max(input.gross - pretax, 0) * (input.statePct / 100);
   const net = input.gross - pretax - federal - socialSecurity - medicare - state;
   return { pretax, taxable, federal, socialSecurity, medicare, state, net, f };

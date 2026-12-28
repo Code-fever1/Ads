@@ -398,6 +398,35 @@ export type StateRule = {
   credit?: { amount: Record<FilingStatus, number>; over: Record<FilingStatus, number>; cut: Record<FilingStatus, number> };
   /** No tax at all on income up to this. */
   noTaxUpTo?: Record<FilingStatus, number>;
+  /** The state also takes off the federal standard deduction of the year worked out. */
+  federalDeduction?: boolean;
+  /** Colorado: from this income up, only this much is taken off. */
+  highIncomeDeduction?: { from: number; amount: Record<FilingStatus, number> };
+  /** People counted for a per-person exemption or credit: the filer, and a spouse on a joint return. */
+  people?: Record<FilingStatus, number>;
+  /** Ohio: exemption per person, smaller as income rises. */
+  exemptionByIncome?: [upTo: number, amount: number][];
+  /** New Mexico: exemption per person on low incomes, reduced by `cut` for each dollar over `start`. */
+  lowIncomeExemption?: {
+    max: number;
+    limit: Record<FilingStatus, number>;
+    start: Record<FilingStatus, number>;
+    cut: Record<FilingStatus, number>;
+  };
+  /** Ohio: a fixed sum added once taxable income passes `above`. */
+  entryTax?: { above: number; tax: number };
+  /** A credit per person, in Ohio only below a taxable income. */
+  personCredit?: { amount: number; below?: number };
+  /** New York: above an income, what the lower brackets saved is taken back over the next $50,000. */
+  recapture?: {
+    over: number;
+    span: number;
+    /** Above this income the top rate applies to every dollar. */
+    flatOver: number;
+    /** Taxable income still inside the lower brackets: the rate the taking back works towards. */
+    first: Record<FilingStatus, { upTo: number; rate: number }>;
+    steps: Record<FilingStatus, { over: number; from: number; base: number; add: number }[]>;
+  };
   source?: Source;
 };
 
@@ -415,9 +444,27 @@ const njJoint = bands([
   [1000000, 0.0897], [Infinity, 0.1075],
 ]);
 const maBands = bands([[1107750, 0.05], [Infinity, 0.09]]);
+/** The same brackets whatever the filing status. */
+const forAll = (list: [number, number][]) => {
+  const band = bands(list);
+  return { single: band, married: band, head: band };
+};
+const vaBands = forAll([[3000, 0.02], [5000, 0.03], [17000, 0.05], [Infinity, 0.0575]]);
+const nyTop: [number, number][] = [[5000000, 0.0965], [25000000, 0.103], [Infinity, 0.109]];
+const okJoint = bands([[7500, 0], [9800, 0.025], [14400, 0.035], [Infinity, 0.045]]);
+const nmJoint = bands([[8000, 0.015], [25000, 0.032], [50000, 0.043], [100000, 0.047], [315000, 0.049], [Infinity, 0.059]]);
+const onePerAdult = each(1, 2, 1);
+const nyStep = (over: number, base: number, add: number, from = over) => ({ over, from, base, add });
 
 const stateRules = {
   AK: noWageTax("Alaska"),
+  AZ: {
+    name: "Arizona",
+    year: 2026,
+    brackets: flat(0.025),
+    federalDeduction: true,
+    source: { label: "Arizona Joint Legislative Budget Committee: 2026 Tax Handbook", url: "https://www.azjlbc.gov/revenues/26taxbk.pdf" },
+  },
   CA: {
     name: "California",
     year: 2026,
@@ -441,6 +488,23 @@ const stateRules = {
     credit: { amount: each(158, 316, 158), over: each(252203, 504411, 378310), cut: each(6, 12, 6) },
     source: { label: "California Franchise Tax Board: 2026 tax rate schedules", url: "https://www.ftb.ca.gov/forms/2026/2026-540-tax-rate-schedules.pdf" },
   },
+  CO: {
+    name: "Colorado",
+    year: 2027,
+    brackets: forAll([[25000, 0.037], [100000, 0.042], [500000, 0.044], [750000, 0.074], [1000000, 0.079], [Infinity, 0.084]]),
+    federalDeduction: true,
+    highIncomeDeduction: { from: 300000, amount: each(1000, 2000, 1000) },
+    source: { label: "Colorado Legislative Council: Amendment 87, graduated rates from 2027", url: "https://leg.colorado.gov/ballots/graduated-income-tax-2/files/blue-book" },
+  },
+  DE: {
+    name: "Delaware",
+    year: 2027,
+    brackets: forAll([[2000, 0], [5000, 0.022], [10000, 0.039], [20000, 0.048], [25000, 0.052], [60000, 0.0555], [Infinity, 0.066]]),
+    deduction: each(3250, 6500, 3250),
+    people: onePerAdult,
+    personCredit: { amount: 110 },
+    source: { label: "Delaware Code, Title 30: income tax rates", url: "https://delcode.delaware.gov/title30/c011/sc01/index.html" },
+  },
   FL: noWageTax("Florida"),
   GA: {
     name: "Georgia",
@@ -448,6 +512,16 @@ const stateRules = {
     brackets: flat(0.0499),
     deduction: each(15000, 30000, 15000),
     source: { label: "Georgia Department of Revenue: 2026 income tax changes", url: "https://dor.georgia.gov/taxes/important-tax-updates" },
+  },
+  IA: {
+    name: "Iowa",
+    year: 2026,
+    brackets: flat(0.038),
+    federalDeduction: true,
+    people: each(1, 2, 2),
+    personCredit: { amount: 40 },
+    noTaxUpTo: each(9000, 13500, 13500),
+    source: { label: "Iowa Department of Revenue: 2026 IA 1040 instructions", url: "https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/1040-expanded-instructions/iowa-tax" },
   },
   IL: {
     name: "Illinois",
@@ -463,6 +537,18 @@ const stateRules = {
     brackets: flat(0.029),
     deduction: each(1000, 2000, 1000),
     source: { label: "Indiana Department of Revenue: Departmental Notice #1 (2027)", url: "https://www.in.gov/dor/files/dn01.pdf" },
+  },
+  KS: {
+    name: "Kansas",
+    year: 2026,
+    brackets: {
+      single: bands([[23000, 0.052], [Infinity, 0.0558]]),
+      married: bands([[46000, 0.052], [Infinity, 0.0558]]),
+      head: bands([[23000, 0.052], [Infinity, 0.0558]]),
+    },
+    // Standard deduction plus personal exemption.
+    deduction: each(3605 + 9160, 8240 + 18320, 6180 + 11480),
+    source: { label: "Kansas Statutes 79-32,110: income tax rates", url: "https://kslegislature.gov/li_2024/b2023_24/statute/079_000_0000_chapter/079_032_0000_article/079_032_0110_section/079_032_0110_k/" },
   },
   KY: {
     name: "Kentucky",
@@ -485,6 +571,25 @@ const stateRules = {
     brackets: flat(0.0425),
     deduction: each(6100, 12200, 6100),
     source: { label: "Michigan Treasury: 2027 withholding rate and exemption", url: "https://www.michigan.gov/taxes/business-taxes/withholding/calendar-year-tax-information" },
+  },
+  MS: {
+    name: "Mississippi",
+    year: 2027,
+    brackets: forAll([[10000, 0], [Infinity, 0.0375]]),
+    // Exemption plus standard deduction.
+    deduction: each(6000 + 2300, 12000 + 4600, 8000 + 3400),
+    source: { label: "Mississippi Department of Revenue: rates, exemptions and deductions", url: "https://www.dor.ms.gov/general-information" },
+  },
+  MT: {
+    name: "Montana",
+    year: 2027,
+    brackets: {
+      single: bands([[65000, 0.047], [Infinity, 0.054]]),
+      married: bands([[130000, 0.047], [Infinity, 0.054]]),
+      head: bands([[97500, 0.047], [Infinity, 0.054]]),
+    },
+    federalDeduction: true,
+    source: { label: "Montana Department of Revenue: 2026 and 2027 rates", url: "https://revenue.mt.gov/news/recent-news/HB-337" },
   },
   NC: {
     name: "North Carolina",
@@ -509,7 +614,68 @@ const stateRules = {
     noTaxUpTo: each(10000, 20000, 20000),
     source: { label: "New Jersey Division of Taxation: tax rate schedules", url: "https://www.nj.gov/treasury/taxation/pdf/current/njtaxratesch.pdf" },
   },
+  NM: {
+    name: "New Mexico",
+    year: 2025,
+    brackets: {
+      single: bands([[5500, 0.015], [16500, 0.032], [33500, 0.043], [66500, 0.047], [210000, 0.049], [Infinity, 0.059]]),
+      married: nmJoint,
+      head: nmJoint,
+    },
+    federalDeduction: true,
+    people: onePerAdult,
+    lowIncomeExemption: { max: 2500, limit: each(36667, 55000, 55000), start: each(20000, 30000, 30000), cut: each(0.15, 0.1, 0.1) },
+    source: { label: "New Mexico Taxation and Revenue: 2025 tax rate table", url: "https://realfile.tax.newmexico.gov/2025trt.pdf" },
+  },
   NV: noWageTax("Nevada"),
+  NY: {
+    name: "New York",
+    year: 2027,
+    brackets: {
+      single: bands([[8500, 0.038], [11700, 0.043], [13900, 0.0505], [80650, 0.053], [215400, 0.058], [1077550, 0.0685], ...nyTop]),
+      married: bands([[17150, 0.038], [23600, 0.043], [27900, 0.0505], [161550, 0.053], [323200, 0.058], [2155350, 0.0685], ...nyTop]),
+      head: bands([[12800, 0.038], [17650, 0.043], [20900, 0.0505], [107650, 0.053], [269300, 0.058], [1616450, 0.0685], ...nyTop]),
+    },
+    deduction: each(8000, 16050, 11200),
+    // Tax Law section 601(d-6), for 2027 to 2032.
+    recapture: {
+      over: 107650,
+      span: 50000,
+      flatOver: 25000000,
+      first: { single: { upTo: 80650, rate: 0.058 }, married: { upTo: 27900, rate: 0.053 }, head: { upTo: 107650, rate: 0.058 } },
+      steps: {
+        single: [nyStep(80650, 0, 568, 107650), nyStep(215400, 568, 2261), nyStep(1077550, 2829, 30172), nyStep(5000000, 33001, 32500)],
+        married: [
+          nyStep(27900, 0, 333, 107650), nyStep(161550, 333, 808), nyStep(323200, 1141, 3393),
+          nyStep(2155350, 4534, 60350), nyStep(5000000, 64884, 32500),
+        ],
+        head: [nyStep(107650, 0, 787), nyStep(269300, 787, 2827), nyStep(1616450, 3614, 45260), nyStep(5000000, 48874, 32500)],
+      },
+    },
+    source: { label: "New York Tax Law section 601: rates and supplemental tax", url: "https://www.nysenate.gov/legislation/laws/TAX/601" },
+  },
+  OH: {
+    name: "Ohio",
+    year: 2026,
+    brackets: forAll([[26050, 0], [Infinity, 0.0275]]),
+    entryTax: { above: 26050, tax: 332 },
+    people: onePerAdult,
+    exemptionByIncome: [[40000, 2400], [80000, 2150], [499999, 1900], [Infinity, 0]],
+    personCredit: { amount: 20, below: 30000 },
+    source: { label: "Ohio Department of Taxation: 2026 IT 1040 instructions (draft)", url: "https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/forms/DRAFTS/2026/it1040-booklet-draft.pdf" },
+  },
+  OK: {
+    name: "Oklahoma",
+    year: 2026,
+    brackets: {
+      single: bands([[3750, 0], [4900, 0.025], [7200, 0.035], [Infinity, 0.045]]),
+      married: okJoint,
+      head: okJoint,
+    },
+    // Standard deduction plus $1,000 exemptions.
+    deduction: each(6350 + 1000, 12700 + 2000, 9350 + 1000),
+    source: { label: "Oklahoma Tax Commission: 2026 Form 511 instructions", url: "https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/individuals/current/511-Pkt.pdf" },
+  },
   PA: {
     name: "Pennsylvania",
     year: 2027,
@@ -520,6 +686,15 @@ const stateRules = {
   SD: noWageTax("South Dakota"),
   TN: noWageTax("Tennessee"),
   TX: noWageTax("Texas"),
+  VA: {
+    name: "Virginia",
+    year: 2027,
+    brackets: vaBands,
+    // Standard deduction set for 2027, plus $930 exemptions.
+    deduction: each(9200 + 930, 18400 + 1860, 9200 + 930),
+    noTaxUpTo: each(11949, 23899, 11949),
+    source: { label: "Code of Virginia 58.1-320 to 58.1-322.03", url: "https://law.lis.virginia.gov/vacode/title58.1/chapter3/section58.1-322.03/" },
+  },
   WA: noWageTax("Washington"),
   WY: noWageTax("Wyoming"),
 } satisfies Record<string, StateRule>;
@@ -537,7 +712,7 @@ export const usStates = {
   codes: (Object.keys(stateRules) as StateCode[]).sort((a, b) => stateRules[a].name.localeCompare(stateRules[b].name)),
   /** What the figures leave out, said wherever they are shown. */
   excludes:
-    "County and city income taxes and state disability or paid-leave contributions are not included. Other states are not covered yet.",
+    "County, city and school district income taxes and state disability or paid-leave contributions are not included. Other states are not covered yet.",
 };
 
 // ---------------------------------------------------------------- US state sales tax
