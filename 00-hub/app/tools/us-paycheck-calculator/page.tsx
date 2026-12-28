@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ToolPage } from "@/components/tool-page";
 import { UsPayCalculator } from "@/components/tools/us-pay";
-import { currentUsYear, usYears } from "@/lib/figures";
+import { currentUsYear, usStates, usYears } from "@/lib/figures";
 import { pageMeta } from "@/lib/seo";
 
 // Re-rendered daily, so the default tax year switches on January 1 by itself.
@@ -33,7 +33,7 @@ const faqs = [
   },
   {
     q: "Which states have no income tax on wages?",
-    a: "Alaska, Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas, Washington and Wyoming. Enter 0% for state tax if you live in one of them.",
+    a: "Alaska, Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas, Washington and Wyoming. Pick your state in the calculator and no state tax is taken.",
   },
   {
     q: "Why is this different from my actual paycheck?",
@@ -49,7 +49,7 @@ export default function Page() {
       lede="See how much of each paycheck you keep after federal income tax, Social Security, Medicare, your 401(k) and state tax. Uses the IRS figures for 2026 and 2027."
       tool={<UsPayCalculator defaultYear={current.year} />}
       faqs={faqs}
-      figures={usYears.map((y) => y.meta)}
+      figures={[...usYears.map((y) => y.meta), usStates.meta]}
       guide={
         <>
           <h2>How take-home pay is calculated</h2>
@@ -69,7 +69,8 @@ export default function Page() {
               <strong>FICA</strong>: 6.2% Social Security up to the wage base, plus 1.45% Medicare.
             </li>
             <li>
-              <strong>State and local tax</strong>, if your state has one.
+              <strong>State tax</strong>: worked out for {usStates.codes.length} states, from each tax office&apos;s own
+              figures. For other states, enter your rate.
             </li>
           </ol>
 

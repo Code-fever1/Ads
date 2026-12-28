@@ -54,6 +54,7 @@ const glyphs: Record<string, string> = {
   "us-paycheck-calculator": "$",
   "australia-pay-calculator": "A$",
   "canada-pay-calculator": "C$",
+  "us-sales-tax-calculator": "$%",
 };
 
 export function ToolIcon({ tool }: { tool: ToolEntry }) {

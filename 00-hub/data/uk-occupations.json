@@ -1,0 +1,307 @@
+{
+  "checkedOn": "2026-12-28",
+  "year": 2026,
+  "release": "provisional",
+  "occupations": [
+    {
+      "slug": "software-developer",
+      "soc": "2134",
+      "name": "Software developer",
+      "p10": 33352,
+      "p25": 43509,
+      "median": 59862,
+      "p75": 82149,
+      "p90": 114051
+    },
+    {
+      "slug": "it-business-analyst",
+      "soc": "2133",
+      "name": "IT business analyst or architect",
+      "p10": 36577,
+      "p25": 47285,
+      "median": 64326,
+      "p75": 86010,
+      "p90": null
+    },
+    {
+      "slug": "it-project-manager",
+      "soc": "2131",
+      "name": "IT project manager",
+      "p10": 37039,
+      "p25": 46166,
+      "median": 59647,
+      "p75": 73690,
+      "p90": null
+    },
+    {
+      "slug": "it-manager",
+      "soc": "2132",
+      "name": "IT manager",
+      "p10": 35014,
+      "p25": 44526,
+      "median": 58086,
+      "p75": 79585,
+      "p90": 103474
+    },
+    {
+      "slug": "it-network-professional",
+      "soc": "2137",
+      "name": "IT network professional",
+      "p10": 35250,
+      "p25": 45628,
+      "median": 56591,
+      "p75": 71354,
+      "p90": null
+    },
+    {
+      "slug": "cyber-security-professional",
+      "soc": "2135",
+      "name": "Cyber security professional",
+      "p10": 35843,
+      "p25": 45758,
+      "median": 55373,
+      "p75": 74299,
+      "p90": null
+    },
+    {
+      "slug": "it-tester",
+      "soc": "2136",
+      "name": "IT quality and testing professional",
+      "p10": null,
+      "p25": null,
+      "median": 45165,
+      "p75": null,
+      "p90": null
+    },
+    {
+      "slug": "it-support-technician",
+      "soc": "3132",
+      "name": "IT user support technician",
+      "p10": 26081,
+      "p25": 29908,
+      "median": 36320,
+      "p75": 45063,
+      "p90": 56405
+    },
+    {
+      "slug": "data-analyst",
+      "soc": "3544",
+      "name": "Data analyst",
+      "p10": 28498,
+      "p25": 34078,
+      "median": 41247,
+      "p75": 50448,
+      "p90": null
+    },
+    {
+      "slug": "web-designer",
+      "soc": "2141",
+      "name": "Web designer",
+      "p10": null,
+      "p25": 38634,
+      "median": 50963,
+      "p75": null,
+      "p90": null
+    },
+    {
+      "slug": "electrical-engineer",
+      "soc": "2123",
+      "name": "Electrical engineer",
+      "p10": 39006,
+      "p25": 47732,
+      "median": 63136,
+      "p75": 83995,
+      "p90": null
+    },
+    {
+      "slug": "mechanical-engineer",
+      "soc": "2122",
+      "name": "Mechanical engineer",
+      "p10": 34241,
+      "p25": 41938,
+      "median": 52527,
+      "p75": 64856,
+      "p90": null
+    },
+    {
+      "slug": "civil-engineer",
+      "soc": "2121",
+      "name": "Civil engineer",
+      "p10": 33166,
+      "p25": 41252,
+      "median": 52456,
+      "p75": 69429,
+      "p90": null
+    },
+    {
+      "slug": "electrician",
+      "soc": "5241",
+      "name": "Electrician",
+      "p10": 24846,
+      "p25": 32274,
+      "median": 40717,
+      "p75": 50018,
+      "p90": 60164
+    },
+    {
+      "slug": "plumber",
+      "soc": "5315",
+      "name": "Plumber and heating installer",
+      "p10": 26510,
+      "p25": 32721,
+      "median": 39179,
+      "p75": 47096,
+      "p90": null
+    },
+    {
+      "slug": "nurse",
+      "soc": "223",
+      "name": "Nurse",
+      "p10": 32198,
+      "p25": 38161,
+      "median": 44928,
+      "p75": 52470,
+      "p90": 59919
+    },
+    {
+      "slug": "pharmacist",
+      "soc": "2251",
+      "name": "Pharmacist",
+      "p10": 33940,
+      "p25": 44992,
+      "median": 55410,
+      "p75": 64792,
+      "p90": null
+    },
+    {
+      "slug": "paramedic",
+      "soc": "2255",
+      "name": "Paramedic",
+      "p10": 38440,
+      "p25": 43501,
+      "median": 52875,
+      "p75": 60794,
+      "p90": null
+    },
+    {
+      "slug": "physiotherapist",
+      "soc": "2221",
+      "name": "Physiotherapist",
+      "p10": 33026,
+      "p25": 39342,
+      "median": 46303,
+      "p75": 53486,
+      "p90": null
+    },
+    {
+      "slug": "social-worker",
+      "soc": "2461",
+      "name": "Social worker",
+      "p10": 31944,
+      "p25": 39677,
+      "median": 45912,
+      "p75": 51478,
+      "p90": null
+    },
+    {
+      "slug": "care-worker",
+      "soc": "6135",
+      "name": "Care worker",
+      "p10": 19371,
+      "p25": 24274,
+      "median": 28738,
+      "p75": 34111,
+      "p90": 40191
+    },
+    {
+      "slug": "primary-teacher",
+      "soc": "2314",
+      "name": "Primary school teacher",
+      "p10": 32012,
+      "p25": 39451,
+      "median": 47207,
+      "p75": 52932,
+      "p90": 61869
+    },
+    {
+      "slug": "secondary-teacher",
+      "soc": "2313",
+      "name": "Secondary school teacher",
+      "p10": 33297,
+      "p25": 40184,
+      "median": 49492,
+      "p75": 56330,
+      "p90": 65268
+    },
+    {
+      "slug": "police-officer",
+      "soc": "3312",
+      "name": "Police officer (sergeant and below)",
+      "p10": 35590,
+      "p25": 42412,
+      "median": 52569,
+      "p75": 60591,
+      "p90": 69225
+    },
+    {
+      "slug": "accountant",
+      "soc": "2421",
+      "name": "Chartered or certified accountant",
+      "p10": 28314,
+      "p25": 36210,
+      "median": 50745,
+      "p75": 68619,
+      "p90": null
+    },
+    {
+      "slug": "solicitor",
+      "soc": "2412",
+      "name": "Solicitor or lawyer",
+      "p10": null,
+      "p25": 41654,
+      "median": 57198,
+      "p75": 80734,
+      "p90": null
+    },
+    {
+      "slug": "chef",
+      "soc": "5434",
+      "name": "Chef",
+      "p10": 23503,
+      "p25": 27433,
+      "median": 33334,
+      "p75": 40166,
+      "p90": null
+    },
+    {
+      "slug": "sales-assistant",
+      "soc": "7111",
+      "name": "Sales and retail assistant",
+      "p10": 19792,
+      "p25": 23066,
+      "median": 26124,
+      "p75": 30842,
+      "p90": 38036
+    },
+    {
+      "slug": "warehouse-worker",
+      "soc": "9252",
+      "name": "Warehouse operative",
+      "p10": 23388,
+      "p25": 26054,
+      "median": 29379,
+      "p75": 34619,
+      "p90": 41533
+    },
+    {
+      "slug": "receptionist",
+      "soc": "4216",
+      "name": "Receptionist",
+      "p10": 20484,
+      "p25": 23229,
+      "median": 25865,
+      "p75": 30077,
+      "p90": 34625
+    }
+  ]
+}

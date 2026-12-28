@@ -379,3 +379,253 @@ export const ca2027 = {
 };
 
 export type CaProvinceCode = keyof typeof ca2027.provinces;
+
+// ---------------------------------------------------------------- US state income tax
+
+export type StateRule = {
+  name: string;
+  /** Tax year of the figures, the latest the state has published. */
+  year: number;
+  brackets: Record<FilingStatus, Band[]>; // on wages less the deduction
+  deduction?: Record<FilingStatus, number>;
+  /** Pennsylvania taxes 401(k) contributions. */
+  deferralsTaxed?: boolean;
+  /** Illinois: the exemption is lost above this income. */
+  deductionLimit?: Record<FilingStatus, number>;
+  /** Massachusetts: Social Security and Medicare paid can be deducted, up to this much. */
+  ficaDeductionCap?: number;
+  /** A credit taken off the tax, reduced by `cut` for each $2,500 (or part) of income above `over`. */
+  credit?: { amount: Record<FilingStatus, number>; over: Record<FilingStatus, number>; cut: Record<FilingStatus, number> };
+  /** No tax at all on income up to this. */
+  noTaxUpTo?: Record<FilingStatus, number>;
+  source?: Source;
+};
+
+const flat = (rate: number) => {
+  const band = [{ upTo: Infinity, rate }];
+  return { single: band, married: band, head: band };
+};
+const each = (single: number, married: number, head: number) => ({ single, married, head });
+const bands = (list: [number, number][]): Band[] => list.map(([upTo, rate]) => ({ upTo, rate }));
+
+const noWageTax = (name: string): StateRule => ({ name, year: 2027, brackets: flat(0) });
+
+const njJoint = bands([
+  [20000, 0.014], [50000, 0.0175], [70000, 0.0245], [80000, 0.035], [150000, 0.05525], [500000, 0.0637],
+  [1000000, 0.0897], [Infinity, 0.1075],
+]);
+const maBands = bands([[1107750, 0.05], [Infinity, 0.09]]);
+
+const stateRules = {
+  AK: noWageTax("Alaska"),
+  CA: {
+    name: "California",
+    year: 2026,
+    brackets: {
+      // The top step of each includes the 1% surcharge on taxable income over $1,000,000.
+      single: bands([
+        [11456, 0.01], [27157, 0.02], [42861, 0.04], [59498, 0.06], [75197, 0.08], [384109, 0.093],
+        [460927, 0.103], [768213, 0.113], [1000000, 0.123], [Infinity, 0.133],
+      ]),
+      married: bands([
+        [22912, 0.01], [54314, 0.02], [85722, 0.04], [118996, 0.06], [150394, 0.08], [768218, 0.093],
+        [921854, 0.103], [1000000, 0.113], [1536426, 0.123], [Infinity, 0.133],
+      ]),
+      head: bands([
+        [22927, 0.01], [54316, 0.02], [70018, 0.04], [86654, 0.06], [102356, 0.08], [522385, 0.093],
+        [626864, 0.103], [1000000, 0.113], [1044771, 0.123], [Infinity, 0.133],
+      ]),
+    },
+    deduction: each(5900, 11800, 11800),
+    // The income limits are the 2025 ones, the latest published.
+    credit: { amount: each(158, 316, 158), over: each(252203, 504411, 378310), cut: each(6, 12, 6) },
+    source: { label: "California Franchise Tax Board: 2026 tax rate schedules", url: "https://www.ftb.ca.gov/forms/2026/2026-540-tax-rate-schedules.pdf" },
+  },
+  FL: noWageTax("Florida"),
+  GA: {
+    name: "Georgia",
+    year: 2026,
+    brackets: flat(0.0499),
+    deduction: each(15000, 30000, 15000),
+    source: { label: "Georgia Department of Revenue: 2026 income tax changes", url: "https://dor.georgia.gov/taxes/important-tax-updates" },
+  },
+  IL: {
+    name: "Illinois",
+    year: 2027,
+    brackets: flat(0.0495),
+    deduction: each(3025, 6050, 3025),
+    deductionLimit: each(250000, 500000, 250000),
+    source: { label: "Illinois Department of Revenue: 2027 withholding tables", url: "https://tax.illinois.gov/forms/withholding/currentyear/il-700-t-withholding-guide-tables.html" },
+  },
+  IN: {
+    name: "Indiana",
+    year: 2027,
+    brackets: flat(0.029),
+    deduction: each(1000, 2000, 1000),
+    source: { label: "Indiana Department of Revenue: Departmental Notice #1 (2027)", url: "https://www.in.gov/dor/files/dn01.pdf" },
+  },
+  KY: {
+    name: "Kentucky",
+    year: 2027,
+    brackets: flat(0.035),
+    deduction: each(3470, 3470, 3470),
+    source: { label: "Kentucky Department of Revenue: 2027 Form K-4", url: "https://revenue.ky.gov/Forms/2027%2042A804%20(K-4).pdf" },
+  },
+  MA: {
+    name: "Massachusetts",
+    year: 2026,
+    brackets: { single: maBands, married: maBands, head: maBands },
+    deduction: each(4400, 8800, 6800),
+    ficaDeductionCap: 2000,
+    source: { label: "Massachusetts Department of Revenue: tax rates", url: "https://www.mass.gov/info-details/tax-rates" },
+  },
+  MI: {
+    name: "Michigan",
+    year: 2027,
+    brackets: flat(0.0425),
+    deduction: each(6100, 12200, 6100),
+    source: { label: "Michigan Treasury: 2027 withholding rate and exemption", url: "https://www.michigan.gov/taxes/business-taxes/withholding/calendar-year-tax-information" },
+  },
+  NC: {
+    name: "North Carolina",
+    year: 2027,
+    brackets: flat(0.0349),
+    deduction: each(12750, 25500, 19125),
+    source: { label: "North Carolina Department of Revenue: 2027 withholding tables", url: "https://www.ncdor.gov/income-tax-withholding-tables-and-instructions-employers/open" },
+  },
+  NH: noWageTax("New Hampshire"),
+  NJ: {
+    name: "New Jersey",
+    year: 2026,
+    brackets: {
+      single: bands([
+        [20000, 0.014], [35000, 0.0175], [40000, 0.035], [75000, 0.05525], [500000, 0.0637], [1000000, 0.0897],
+        [Infinity, 0.1075],
+      ]),
+      married: njJoint,
+      head: njJoint,
+    },
+    deduction: each(1000, 2000, 1000),
+    noTaxUpTo: each(10000, 20000, 20000),
+    source: { label: "New Jersey Division of Taxation: tax rate schedules", url: "https://www.nj.gov/treasury/taxation/pdf/current/njtaxratesch.pdf" },
+  },
+  NV: noWageTax("Nevada"),
+  PA: {
+    name: "Pennsylvania",
+    year: 2027,
+    brackets: flat(0.0307),
+    deferralsTaxed: true,
+    source: { label: "Pennsylvania Department of Revenue: personal income tax rates", url: "https://www.pa.gov/agencies/revenue/resources/tax-rates/personal-income-tax-rates" },
+  },
+  SD: noWageTax("South Dakota"),
+  TN: noWageTax("Tennessee"),
+  TX: noWageTax("Texas"),
+  WA: noWageTax("Washington"),
+  WY: noWageTax("Wyoming"),
+} satisfies Record<string, StateRule>;
+
+export type StateCode = keyof typeof stateRules;
+
+export const usStates = {
+  meta: {
+    label: "US state income tax rules",
+    checkedOn: "2026-12-28",
+    reviewBy: "2027-12-31",
+    sources: Object.values(stateRules).flatMap((s: StateRule) => (s.source ? [s.source] : [])),
+  },
+  rules: stateRules as Record<StateCode, StateRule>,
+  codes: (Object.keys(stateRules) as StateCode[]).sort((a, b) => stateRules[a].name.localeCompare(stateRules[b].name)),
+  /** What the figures leave out, said wherever they are shown. */
+  excludes:
+    "County and city income taxes and state disability or paid-leave contributions are not included. Other states are not covered yet.",
+};
+
+// ---------------------------------------------------------------- US state sales tax
+
+export type SalesTaxState = {
+  code: string;
+  name: string;
+  /** Percent. */
+  rate: number;
+  note?: string;
+  /** A change already set in law. */
+  next?: { from: string; rate: number };
+};
+
+const st = (code: string, name: string, rate: number, extra: Partial<SalesTaxState> = {}): SalesTaxState => ({
+  code,
+  name,
+  rate,
+  ...extra,
+});
+
+export const usSalesTax = {
+  meta: {
+    label: "US state sales tax rates",
+    checkedOn: "2026-12-28",
+    reviewBy: "2027-06-30",
+    sources: [
+      { label: "IRS: Instructions for Schedule A, state sales tax tables (2025)", url: "https://www.irs.gov/pub/irs-pdf/i1040sca.pdf" },
+      { label: "South Dakota Department of Revenue: sales and use tax", url: "https://dor.sd.gov/businesses/taxes/sales-use-tax/" },
+      { label: "DC Office of Tax and Revenue: tax changes from October 2026", url: "https://otr.cfo.dc.gov/release/notice-oct-1-2026-tax-changes" },
+    ],
+  },
+  states: [
+    st("AL", "Alabama", 4),
+    st("AK", "Alaska", 0, { note: "No state sales tax, but many towns charge their own." }),
+    st("AZ", "Arizona", 5.6),
+    st("AR", "Arkansas", 6.5),
+    st("CA", "California", 7.25, { note: "Includes the 1.25% local tax charged everywhere in California." }),
+    st("CO", "Colorado", 2.9),
+    st("CT", "Connecticut", 6.35),
+    st("DE", "Delaware", 0, { note: "No sales tax." }),
+    st("DC", "District of Columbia", 6, { next: { from: "2027-10-01", rate: 7 } }),
+    st("FL", "Florida", 6),
+    st("GA", "Georgia", 4),
+    st("HI", "Hawaii", 4, { note: "Hawaii's general excise tax, which shops usually pass on." }),
+    st("ID", "Idaho", 6),
+    st("IL", "Illinois", 6.25),
+    st("IN", "Indiana", 7),
+    st("IA", "Iowa", 6),
+    st("KS", "Kansas", 6.5),
+    st("KY", "Kentucky", 6),
+    st("LA", "Louisiana", 5),
+    st("ME", "Maine", 5.5),
+    st("MD", "Maryland", 6),
+    st("MA", "Massachusetts", 6.25),
+    st("MI", "Michigan", 6),
+    st("MN", "Minnesota", 6.875),
+    st("MS", "Mississippi", 7),
+    st("MO", "Missouri", 4.225),
+    st("MT", "Montana", 0, { note: "No general sales tax. Some resort towns charge one." }),
+    st("NE", "Nebraska", 5.5),
+    st("NV", "Nevada", 6.85, { note: "Includes the 2.25% local tax charged everywhere in Nevada." }),
+    st("NH", "New Hampshire", 0, { note: "No general sales tax." }),
+    st("NJ", "New Jersey", 6.625),
+    st("NM", "New Mexico", 4.875, { note: "New Mexico calls it gross receipts tax." }),
+    st("NY", "New York", 4),
+    st("NC", "North Carolina", 4.75),
+    st("ND", "North Dakota", 5),
+    st("OH", "Ohio", 5.75),
+    st("OK", "Oklahoma", 4.5),
+    st("OR", "Oregon", 0, { note: "No sales tax." }),
+    st("PA", "Pennsylvania", 6),
+    st("RI", "Rhode Island", 7),
+    st("SC", "South Carolina", 6),
+    st("SD", "South Dakota", 4.2, { next: { from: "2027-07-01", rate: 4.5 } }),
+    st("TN", "Tennessee", 7),
+    st("TX", "Texas", 6.25),
+    st("UT", "Utah", 4.85, { note: "Local tax is added everywhere in Utah." }),
+    st("VT", "Vermont", 6),
+    st("VA", "Virginia", 4.3, { note: "Local tax of at least 1% is added everywhere, so the lowest total is 5.3%." }),
+    st("WA", "Washington", 6.5),
+    st("WV", "West Virginia", 6),
+    st("WI", "Wisconsin", 5),
+    st("WY", "Wyoming", 4),
+  ],
+};
+
+/** The state rate in force on a date, in percent. */
+export function salesTaxRate(state: SalesTaxState, today = new Date()) {
+  return state.next && today.toISOString().slice(0, 10) >= state.next.from ? state.next.rate : state.rate;
+}

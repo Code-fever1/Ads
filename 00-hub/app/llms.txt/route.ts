@@ -23,6 +23,8 @@ Tax and pay calculators use official figures (IRS, GOV.UK/HMRC, ATO, UAE governm
 
 ## Pay, dates and holidays
 - https://toolfolio.page/salary: take-home pay for common salaries in the UK, US and Australia.
+- https://toolfolio.page/salary/uk/jobs: median UK pay by job (ONS).
+- https://toolfolio.page/salary/us/jobs: median US pay by job (BLS).
 - https://toolfolio.page/holidays: public holidays in the UK, US, Canada and Australia.
 - https://toolfolio.page/days-until: countdowns to common dates.
 

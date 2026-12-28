@@ -19,6 +19,7 @@ export type SalaryPageData = {
   bandsTitle: string;
   bands: { label: string; amount: number; tax: number }[];
   variants: { label: string; takeHome: number }[];
+  states?: { title: string; rows: { name: string; year: string; tax: number; takeHome: number }[]; note: string };
   facts: string[];
   nearby: { label: string; href: string; takeHome: number; current: boolean }[];
   faqs: { q: string; a: string }[];
@@ -170,6 +171,35 @@ export function SalaryPage(data: SalaryPageData) {
           </table>
         </div>
       </section>
+
+      {data.states ? (
+        <section aria-labelledby="states">
+          <h2 id="states">{data.states.title}</h2>
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">State</th>
+                  <th scope="col">Take-home a month</th>
+                  <th scope="col">State tax a year</th>
+                  <th scope="col">Rules for</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.states.rows.map((row) => (
+                  <tr key={row.name}>
+                    <td>{row.name}</td>
+                    <td>{m(row.takeHome / 12)}</td>
+                    <td>{m(row.tax)}</td>
+                    <td>{row.year}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="small">{data.states.note}</p>
+        </section>
+      ) : null}
 
       <section aria-labelledby="adjust">
         <h2 id="adjust">Adjust the figures</h2>

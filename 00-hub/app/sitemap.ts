@@ -4,6 +4,7 @@ import { au2026, currentUsYear, uk2026 } from "@/lib/figures";
 import { countries, holidaysCheckedOn, holidayYears } from "@/lib/holidays";
 import { stories, usedCategories } from "@/lib/news";
 import { occupations, occupationsCheckedOn } from "@/lib/occupations";
+import { ukOccupations, ukOccupationsCheckedOn } from "@/lib/uk-occupations";
 import { auSalaries, hourlySlug, salarySlug, ukHourly, ukSalaries, usHourly, usSalaries } from "@/lib/salaries";
 import { tools } from "@/lib/tools";
 
@@ -63,6 +64,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...occupations.map((o) => ({
       url: `${BASE}/salary/us/jobs/${o.slug}`,
       lastModified: occupationsCheckedOn,
+      changeFrequency: "yearly" as const,
+      priority: 0.6,
+    })),
+    { url: `${BASE}/salary/uk/jobs`, lastModified: ukOccupationsCheckedOn, changeFrequency: "yearly", priority: 0.7 },
+    ...ukOccupations.map((o) => ({
+      url: `${BASE}/salary/uk/jobs/${o.slug}`,
+      lastModified: ukOccupationsCheckedOn,
       changeFrequency: "yearly" as const,
       priority: 0.6,
     })),

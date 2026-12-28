@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { usYears, type FilingStatus } from "@/lib/figures";
+import { usStates, usYears, type FilingStatus, type StateCode } from "@/lib/figures";
 import { money, pct } from "@/lib/format";
 import { usTakeHome } from "@/lib/pay";
 import { Field, n, NumberInput, ResultCard, useTrackUse } from "./shared";
@@ -33,11 +33,20 @@ export function UsPayCalculator({
   const [status, setStatus] = useState<FilingStatus>("single");
   const [pretaxPct, setPretaxPct] = useState(String(defaultPretax));
   const [statePct, setStatePct] = useState("0");
+  const [state, setState] = useState<StateCode | "">("");
 
   const gross = mode === "hourly" ? n(salary) * n(hours) * 52 : n(salary);
   const r = useMemo(
-    () => usTakeHome({ year: Number(year), gross, status, pretaxPct: n(pretaxPct), statePct: n(statePct) }),
-    [year, gross, status, pretaxPct, statePct],
+    () =>
+      usTakeHome({
+        year: Number(year),
+        gross,
+        status,
+        pretaxPct: n(pretaxPct),
+        statePct: n(statePct),
+        state: state || undefined,
+      }),
+    [year, gross, status, pretaxPct, statePct, state],
   );
   useTrackUse("us-paycheck-calculator", gross > 0);
 
@@ -99,12 +108,24 @@ export function UsPayCalculator({
           <NumberInput id="us-401k" value={pretaxPct} onChange={setPretaxPct} suffix="%" />
         </Field>
         <Field
-          label="State and local income tax"
+          label="State"
           htmlFor="us-state"
-          hint="0% in states such as Texas, Florida, Washington and Nevada. Elsewhere, enter your effective rate."
+          hint={state ? `${usStates.rules[state].year} rules. ${usStates.excludes}` : "Pick your state, or enter a rate."}
         >
-          <NumberInput id="us-state" value={statePct} onChange={setStatePct} suffix="%" />
+          <select id="us-state" value={state} onChange={(e) => setState(e.target.value as StateCode | "")}>
+            <option value="">Enter a rate myself</option>
+            {usStates.codes.map((code) => (
+              <option key={code} value={code}>
+                {usStates.rules[code].name}
+              </option>
+            ))}
+          </select>
         </Field>
+        {state ? null : (
+          <Field label="State and local income tax rate" htmlFor="us-state-rate" hint="Your effective rate on wages.">
+            <NumberInput id="us-state-rate" value={statePct} onChange={setStatePct} suffix="%" />
+          </Field>
+        )}
       </div>
 
       <div className="calc-results" aria-live="polite">

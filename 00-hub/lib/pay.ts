@@ -2,14 +2,47 @@
  * Take-home pay for the UK, US and Australia. Pure functions, used both by the
  * interactive calculators and by the pre-built pages under /salary.
  */
-import { au2026, bandTax, ca2027, sdlt, uk2026, usFica, usYears, type Band, type CaProvinceCode, type FilingStatus } from "@/lib/figures";
+import {
+  au2026,
+  bandTax,
+  ca2027,
+  sdlt,
+  uk2026,
+  usFica,
+  usStates,
+  usYears,
+  type Band,
+  type CaProvinceCode,
+  type FilingStatus,
+  type StateCode,
+} from "@/lib/figures";
+
+/** One year of state income tax on wages, for the states in usStates. */
+export function usStateTax(code: StateCode, gross: number, pretax: number, status: FilingStatus) {
+  const rule = usStates.rules[code];
+  const wages = rule.deferralsTaxed ? gross : Math.max(gross - pretax, 0);
+  if (rule.noTaxUpTo && wages <= rule.noTaxUpTo[status]) return 0;
+  let deduction = rule.deduction?.[status] ?? 0;
+  if (rule.deductionLimit && wages > rule.deductionLimit[status]) deduction = 0;
+  if (rule.ficaDeductionCap) {
+    deduction += Math.min(gross * (usFica.socialSecurityRate + usFica.medicareRate), rule.ficaDeductionCap);
+  }
+  let tax = bandTax(Math.max(wages - deduction, 0), rule.brackets[status]);
+  if (rule.credit) {
+    const above = Math.max(wages - rule.credit.over[status], 0);
+    tax -= Math.max(rule.credit.amount[status] - Math.ceil(above / 2500) * rule.credit.cut[status], 0);
+  }
+  return Math.max(tax, 0);
+}
 
 export function usTakeHome(input: {
   year: number;
   gross: number;
   status: FilingStatus;
   pretaxPct: number;
+  /** A flat rate typed in by the user, used when no covered state is chosen. */
   statePct: number;
+  state?: StateCode;
 }) {
   const f = usYears.find((y) => y.year === input.year) ?? usYears[usYears.length - 1];
   const pretax = (input.gross * input.pretaxPct) / 100; // 401(k)/403(b): lowers income tax, not FICA
@@ -19,7 +52,9 @@ export function usTakeHome(input: {
   const medicare =
     input.gross * usFica.medicareRate +
     Math.max(input.gross - usFica.additionalMedicareThreshold[input.status], 0) * usFica.additionalMedicareRate;
-  const state = Math.max(input.gross - pretax, 0) * (input.statePct / 100);
+  const state = input.state
+    ? usStateTax(input.state, input.gross, pretax, input.status)
+    : Math.max(input.gross - pretax, 0) * (input.statePct / 100);
   const net = input.gross - pretax - federal - socialSecurity - medicare - state;
   return { pretax, taxable, federal, socialSecurity, medicare, state, net, f };
 }

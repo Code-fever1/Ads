@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { SalaryPage } from "@/components/salary-page";
 import { UsPayCalculator } from "@/components/tools/us-pay";
-import { currentUsYear, usFica, type FilingStatus } from "@/lib/figures";
+import { currentUsYear, usFica, usStates, type FilingStatus, type StateCode } from "@/lib/figures";
 import { money } from "@/lib/format";
 import { bandSlices, usTakeHome } from "@/lib/pay";
 import {
@@ -27,8 +27,23 @@ type Props = { params: Promise<{ slug: string }> };
 
 const usd = (v: number, decimals = 0) => money(v, "USD", decimals);
 
-function takeHome(gross: number, extra: { status?: FilingStatus; pretaxPct?: number; statePct?: number } = {}) {
+function takeHome(gross: number, extra: { status?: FilingStatus; pretaxPct?: number; state?: StateCode } = {}) {
   return usTakeHome({ year: currentUsYear().year, gross, status: "single", pretaxPct: 0, statePct: 0, ...extra });
+}
+
+/** The states with no wage tax share one row; the rest are listed from most take-home to least. */
+function stateRows(gross: number) {
+  const all = usStates.codes.map((code) => {
+    const result = takeHome(gross, { state: code });
+    const rule = usStates.rules[code];
+    return { code, name: rule.name, year: String(rule.year), tax: result.state, takeHome: result.net };
+  });
+  const free = all.filter((r) => r.tax === 0 && !usStates.rules[r.code].source);
+  const taxed = all.filter((r) => usStates.rules[r.code].source).sort((a, b) => b.takeHome - a.takeHome);
+  return {
+    free: free.map((r) => r.name),
+    rows: [{ name: `${free.length} states with no tax`, year: "All years", tax: 0, takeHome: free[0].takeHome }, ...taxed],
+  };
 }
 
 async function load(params: Props["params"]) {
@@ -54,6 +69,7 @@ export async function generateMetadata({ params }: Props) {
 export default async function Page({ params }: Props) {
   const { slug, query, name, result, year } = await load(params);
   const { gross } = query;
+  const byState = stateRows(gross);
   const figures = result.f;
   const monthly = result.net / 12;
   const keptOf100 = takeHome(gross + 100).net - result.net;
@@ -97,16 +113,20 @@ export default async function Page({ params }: Props) {
         { label: "Take-home pay", yearly: result.net },
       ]}
       hoursAYear={HOURS_A_YEAR.us}
-      assumptions={`${year} federal rules, single filer, standard deduction, no 401(k). State and local income taxes are not included.`}
+      assumptions={`${year} federal rules, single filer, standard deduction, no 401(k). State tax is not in these figures; see the table by state below.`}
       bandsTitle={`Federal tax by bracket (${year}, single)`}
       bands={bands}
       variants={[
         { label: "Married filing jointly (one earner)", takeHome: takeHome(gross, { status: "married" }).net },
         { label: "Head of household", takeHome: takeHome(gross, { status: "head" }).net },
         { label: "5% into a traditional 401(k)", takeHome: takeHome(gross, { pretaxPct: 5 }).net },
-        { label: "With a 5% state income tax (example)", takeHome: takeHome(gross, { statePct: 5 }).net },
       ]}
       facts={facts}
+      states={{
+        title: `${name} after tax by state`,
+        rows: byState.rows,
+        note: `No tax on wages: ${byState.free.join(", ")}. Figures are for a single filer with only the standard deduction or exemption: ${year} federal tax plus each state's rules for the year shown. ${usStates.excludes}`,
+      }}
       nearby={neighbours(list, query.value).map((v) => ({
         label: query.kind === "salary" ? usd(v) : `${usd(v)} an hour`,
         href: `/salary/us/${toSlug(v)}`,
@@ -127,6 +147,12 @@ export default async function Page({ params }: Props) {
           q: `How much is ${name} a month after tax?`,
           a: `About ${usd(monthly, 2)} a month, or ${usd(result.net / 26, 2)} every two weeks, for a single filer in ${year} before state tax.`,
         },
+        ...(["CA", "TX"] as const).map((code) => ({
+          q: `How much is ${name} after tax in ${usStates.rules[code].name}?`,
+          a: `About ${usd(takeHome(gross, { state: code }).net / 12)} a month for a single filer, after federal tax, Social Security, Medicare and ${
+            code === "TX" ? "no state income tax" : `${usd(takeHome(gross, { state: code }).state)} a year of California income tax (before state disability insurance)`
+          }.`,
+        })),
         {
           q: `How much federal tax do you pay on ${name}?`,
           a: `About ${usd(result.federal)} of federal income tax, plus ${usd(result.socialSecurity + result.medicare)} of Social Security and Medicare.`,
@@ -140,7 +166,7 @@ export default async function Page({ params }: Props) {
           defaultPretax={0}
         />
       }
-      figures={[figures.meta]}
+      figures={[figures.meta, usStates.meta]}
     />
   );
 }

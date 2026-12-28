@@ -42,7 +42,8 @@ git pull
 node scripts/daily-check.mjs
 ```
 
-GitHub also runs it daily and keeps an issue titled "Daily check is failing" while something fails.
+GitHub also runs it daily and keeps an issue titled "Daily check is failing" while something fails. The owner has
+lost access to Name.com, so the DNS and mail failures appear every day until that is recovered. Look for new ones.
 
 | Result | What to do |
 | --- | --- |
@@ -152,6 +153,9 @@ To add a tool: copy a similar JSON file, rewrite every field, then import it in 
 | --- | --- | --- |
 | Weekly (automatic) | Holidays refresh | `00-hub/data/holidays.json` |
 | Spring each year | `node scripts/update-salaries.mjs` (US pay by job) | `00-hub/data/us-occupations.json` |
+| November each year | `python3 scripts/update-uk-salaries.py` (UK pay by job, ONS) | `00-hub/data/uk-occupations.json` |
+| Before 1 July 2027 | State sales tax rates. South Dakota (July) and DC (October) change by themselves | `00-hub/lib/figures.ts` |
+| December each year | State income tax rules for 19 states, from each tax office | `00-hub/lib/figures.ts` |
 | Before 1 April | VAT, GST and HST rates | `00-hub/lib/figures.ts` |
 | Before 6 April 2027 | UK tax year 2027/28, stamp duty | `00-hub/lib/figures.ts` |
 | Before 1 July 2027 | Australia 2027-28 | `00-hub/lib/figures.ts` |

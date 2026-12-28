@@ -61,7 +61,8 @@ export default function SalaryIndex() {
       </header>
 
       <p>
-        Not sure what a job pays? See <Link href="/salary/us/jobs">US pay by job</Link>.
+        Not sure what a job pays? See <Link href="/salary/uk/jobs">UK pay by job</Link> or{" "}
+        <Link href="/salary/us/jobs">US pay by job</Link>.
       </p>
 
       <h2>UK salaries ({uk2026.year})</h2>

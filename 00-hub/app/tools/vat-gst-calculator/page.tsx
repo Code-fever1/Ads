@@ -31,7 +31,7 @@ const faqs = [
   },
   {
     q: "Does the US have VAT?",
-    a: "No. US states and cities charge sales tax instead, at rates that differ by location. Choose Custom rate and enter your local rate.",
+    a: "No. US states and cities charge sales tax instead, at rates that differ by location. Use our US sales tax calculator, which has every state's rate filled in.",
   },
 ];
 

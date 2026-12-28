@@ -157,6 +157,16 @@ export const tools: ToolEntry[] = [
     appCategory: "BusinessApplication",
   },
   {
+    slug: "us-sales-tax-calculator",
+    name: "US Sales Tax Calculator",
+    short: "Add or remove sales tax with the state rate for all 50 states and DC.",
+    category: "business",
+    markets: ["US"],
+    keywords: ["sales tax", "sales tax calculator", "reverse sales tax", "sales tax by state", "us tax"],
+    updated: "2026-12-28",
+    appCategory: "BusinessApplication",
+  },
+  {
     slug: "json-formatter",
     name: "JSON Formatter & Validator",
     short: "Pretty-print, minify and validate JSON, with the exact line of any error.",

@@ -98,6 +98,8 @@ function checkFigures() {
   if (ageInDays(holidays) > 100) warns.push(`Holiday data last refreshed ${holidays}: run 00-hub/scripts/update-holidays.mjs`);
   const salaries = JSON.parse(read("00-hub/data/us-occupations.json")).checkedOn;
   if (ageInDays(salaries) > 400) warns.push(`US salary data last refreshed ${salaries}: run 00-hub/scripts/update-salaries.mjs`);
+  const ukSalaries = JSON.parse(read("00-hub/data/uk-occupations.json")).checkedOn;
+  if (ageInDays(ukSalaries) > 400) warns.push(`UK salary data last refreshed ${ukSalaries}: run 00-hub/scripts/update-uk-salaries.py`);
 }
 
 // Ordinary lookups answer from whichever server replies, so a half-broken setup
