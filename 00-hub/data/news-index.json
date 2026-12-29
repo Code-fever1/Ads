@@ -1,5 +1,109 @@
 [
  {
+  "slug": "us-401k-limit-2027",
+  "title": "401(k) limit rises to $25,500 for 2027: what savers can put in",
+  "description": "From 1 January 2027 employees can contribute up to $25,500 to a 401(k), $1,000 more than in 2026. The IRA limit stays at $7,500.",
+  "published": "2026-12-29T12:35:00Z",
+  "category": "money",
+  "region": "us",
+  "keyPoints": [
+   "The 401(k) employee contribution limit rises to $25,500 for 2027, up from $24,500 in 2026, the IRS announced on 12 November 2026.",
+   "The same $25,500 limit applies to 403(b), governmental 457 and Thrift Savings Plan participants.",
+   "Workers aged 50 and over can add an $8,500 catch-up, for a total of $34,000; ages 60 to 63 can add $11,750 instead.",
+   "The IRA contribution limit stays at $7,500, with a $1,100 catch-up for people aged 50 and over."
+  ],
+  "body": [
+   {
+    "p": "Employees who save through a workplace retirement plan can put in more from the start of 2027. The Internal Revenue Service announced on 12 November 2026 that the amount individuals can contribute to a 401(k) plan in 2027 rises to $25,500, up from $24,500 for 2026. The same annual limit applies to employees in 403(b) plans, governmental 457 plans and the federal government's Thrift Savings Plan. The figures are set out in IRS Notice 2026-66."
+   },
+   {
+    "h2": "What it means for you"
+   },
+   {
+    "p": "The increase is worth $1,000 of extra tax-advantaged saving over the year. Spread evenly, the full $25,500 limit is $2,125 a month, or about $981 from each of 26 biweekly paychecks. If you already contribute the maximum and want to use the new headroom, you will usually need to raise your contribution rate or dollar amount with your plan provider, because many plans do not adjust a fixed election for you. If your employer matches contributions, check how the match is calculated before changing your rate, so a higher contribution early in the year does not cost you match later in the year."
+   },
+   {
+    "p": "Older workers get more room. The catch-up contribution limit for employees aged 50 and over in most 401(k), 403(b), governmental 457 and Thrift Savings Plans rises to $8,500, up from $8,000, so those participants can generally contribute up to $34,000 in 2027. Under the SECURE 2.0 Act, a higher catch-up applies at ages 60, 61, 62 and 63: $11,750 instead of $8,500, which takes the possible total to $37,250 for that age group."
+   },
+   {
+    "h2": "IRAs and other limits"
+   },
+   {
+    "list": [
+     "IRA contribution limit: $7,500 in 2027, unchanged; catch-up at 50 and over stays at $1,100",
+     "Roth IRA income phase-out: $158,000 to $173,000 for singles and heads of household; $250,000 to $260,000 for married couples filing jointly",
+     "SIMPLE retirement accounts: general limit rises to $17,500, up from $17,000",
+     "Traditional IRA deduction phase-out for single filers covered by a workplace plan: $83,000 to $93,000"
+    ]
+   },
+   {
+    "p": "These are annual limits for the 2027 tax year, not a recommendation about how much to save. How much you can afford depends on your pay, debts and other goals, and plan rules can set lower limits than the IRS maximum. The next step, if you want the extra $1,000, is to update your contribution election in time for your first January paycheck."
+   }
+  ],
+  "sources": [
+   {
+    "name": "IRS: 401(k) limit increases to $25,500 for 2027, IRA limit remains $7,500 (IR-2026-136)",
+    "url": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500"
+   }
+  ],
+  "related": [
+   "/tools/us-paycheck-calculator",
+   "/tools/compound-interest-calculator"
+  ]
+ },
+ {
+  "slug": "us-social-security-cola-2027",
+  "title": "Social Security payments rise 3.6% for 2027, starting this week",
+  "description": "The 2027 cost-of-living rise is 3.6%. SSI recipients see higher payments from 31 December, and Social Security beneficiaries from January.",
+  "published": "2026-12-29T12:30:00Z",
+  "category": "money",
+  "region": "us",
+  "keyPoints": [
+   "Social Security and SSI benefits for 76 million Americans increase 3.6% for 2027, the Social Security Administration says.",
+   "Increased SSI payments begin on 31 December 2026; nearly 72 million Social Security beneficiaries see the rise in January 2027 payments.",
+   "A $2,000 monthly benefit rises by $72 to $2,072 before any deductions such as Medicare premiums.",
+   "The maximum earnings subject to Social Security tax rises to $192,300 for 2027."
+  ],
+  "body": [
+   {
+    "p": "The annual cost-of-living adjustment, known as COLA, is 3.6% for 2027. The Social Security Administration (SSA) says Social Security and Supplemental Security Income (SSI) benefits for 76 million Americans will increase by that amount. The first higher payments arrive this week: increased payments to about 7.3 million SSI recipients begin on 31 December 2026, while nearly 72 million Social Security beneficiaries see the increase in benefits payable in January 2027. Some people receive both benefits, so the two groups overlap."
+   },
+   {
+    "h2": "What it means for you"
+   },
+   {
+    "p": "The rise is a percentage of your current benefit, so larger benefits gain more in cash terms. A monthly benefit of $1,500 rises by $54 to $1,554. A benefit of $2,000 rises by $72 to $2,072, which is $864 over a full year. A benefit of $2,500 rises by $90 to $2,590. These are gross figures: if Medicare premiums or other deductions come out of your payment, the amount that lands in your account will differ, and premium changes for 2027 are set separately from the COLA."
+   },
+   {
+    "p": "You do not need to apply for the increase. The SSA says COLA notices were made available online in late November 2026 in the Message Center of a personal my Social Security account for people who had created an account by 18 November 2026, and notices with updated benefit amounts are mailed during December to recipients who are not enrolled in paperless notices. If your January payment does not reflect the rise, check your notice first, then contact the SSA."
+   },
+   {
+    "h2": "Other 2027 figures that change"
+   },
+   {
+    "list": [
+     "Maximum earnings subject to Social Security tax: $192,300 in 2027",
+     "Earnings limit below full retirement age: $25,560, with $1 deducted from benefits for each $2 earned over the limit",
+     "Earnings limit in the year you reach full retirement age: $67,920, with $1 deducted for each $3 earned over the limit until the month before you reach full retirement age",
+     "No earnings limit once you are at full retirement age or older for the entire year"
+    ]
+   },
+   {
+    "p": "The COLA is not set by a vote or a budget decision. By law it follows the rise in the Consumer Price Index for Urban Wage Earners and Clerical Workers, measured by the Bureau of Labor Statistics, from the third quarter of one year to the third quarter of the next. That is why the 2027 figure was fixed in the autumn, and why later inflation news does not change it."
+   }
+  ],
+  "sources": [
+   {
+    "name": "Social Security Administration: Cost-of-Living Adjustment Information for 2027",
+    "url": "https://www.ssa.gov/news/en/cola/index.html"
+   }
+  ],
+  "related": [
+   "/tools/us-paycheck-calculator",
+   "/tools/percentage-calculator"
+  ]
+ },
+ {
   "slug": "uk-national-living-wage-april-2027",
   "body": [
    {

@@ -1,0 +1,51 @@
+{
+ "title": "Social Security payments rise 3.6% for 2027, starting this week",
+ "description": "The 2027 cost-of-living rise is 3.6%. SSI recipients see higher payments from 31 December, and Social Security beneficiaries from January.",
+ "published": "2026-12-29T12:30:00Z",
+ "category": "money",
+ "region": "us",
+ "keyPoints": [
+  "Social Security and SSI benefits for 76 million Americans increase 3.6% for 2027, the Social Security Administration says.",
+  "Increased SSI payments begin on 31 December 2026; nearly 72 million Social Security beneficiaries see the rise in January 2027 payments.",
+  "A $2,000 monthly benefit rises by $72 to $2,072 before any deductions such as Medicare premiums.",
+  "The maximum earnings subject to Social Security tax rises to $192,300 for 2027."
+ ],
+ "body": [
+  {
+   "p": "The annual cost-of-living adjustment, known as COLA, is 3.6% for 2027. The Social Security Administration (SSA) says Social Security and Supplemental Security Income (SSI) benefits for 76 million Americans will increase by that amount. The first higher payments arrive this week: increased payments to about 7.3 million SSI recipients begin on 31 December 2026, while nearly 72 million Social Security beneficiaries see the increase in benefits payable in January 2027. Some people receive both benefits, so the two groups overlap."
+  },
+  {
+   "h2": "What it means for you"
+  },
+  {
+   "p": "The rise is a percentage of your current benefit, so larger benefits gain more in cash terms. A monthly benefit of $1,500 rises by $54 to $1,554. A benefit of $2,000 rises by $72 to $2,072, which is $864 over a full year. A benefit of $2,500 rises by $90 to $2,590. These are gross figures: if Medicare premiums or other deductions come out of your payment, the amount that lands in your account will differ, and premium changes for 2027 are set separately from the COLA."
+  },
+  {
+   "p": "You do not need to apply for the increase. The SSA says COLA notices were made available online in late November 2026 in the Message Center of a personal my Social Security account for people who had created an account by 18 November 2026, and notices with updated benefit amounts are mailed during December to recipients who are not enrolled in paperless notices. If your January payment does not reflect the rise, check your notice first, then contact the SSA."
+  },
+  {
+   "h2": "Other 2027 figures that change"
+  },
+  {
+   "list": [
+    "Maximum earnings subject to Social Security tax: $192,300 in 2027",
+    "Earnings limit below full retirement age: $25,560, with $1 deducted from benefits for each $2 earned over the limit",
+    "Earnings limit in the year you reach full retirement age: $67,920, with $1 deducted for each $3 earned over the limit until the month before you reach full retirement age",
+    "No earnings limit once you are at full retirement age or older for the entire year"
+   ]
+  },
+  {
+   "p": "The COLA is not set by a vote or a budget decision. By law it follows the rise in the Consumer Price Index for Urban Wage Earners and Clerical Workers, measured by the Bureau of Labor Statistics, from the third quarter of one year to the third quarter of the next. That is why the 2027 figure was fixed in the autumn, and why later inflation news does not change it."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Social Security Administration: Cost-of-Living Adjustment Information for 2027",
+   "url": "https://www.ssa.gov/news/en/cola/index.html"
+  }
+ ],
+ "related": [
+  "/tools/us-paycheck-calculator",
+  "/tools/percentage-calculator"
+ ]
+}
