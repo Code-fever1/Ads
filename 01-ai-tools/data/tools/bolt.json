@@ -19,10 +19,15 @@
     {
       "name": "Pro",
       "priceUsdPerMonth": 25,
-      "note": "$25/mo monthly, or $18/mo billed annually ($216/yr)"
+      "note": "Starts at 10M tokens/mo with rollover, no daily token limit"
+    },
+    {
+      "name": "Teams",
+      "priceUsdPerMonth": 30,
+      "note": "Per paid seat; starts at 10M tokens/mo with rollover"
     }
   ],
-  "priceBand": "Free tier (1M tokens/mo); Pro $25/mo ($18/mo annual) (Nov 2026)",
+  "priceBand": "Free tier (1M tokens/mo); Pro $25/mo (Dec 2026)",
   "bestFor": "Spiking a front-end in the browser with WebContainers",
   "skipIf": "You need native mobile or a long-lived backend",
   "keyFeatures": [
@@ -34,7 +39,7 @@
     "Token burn spikes during debugging loops",
     "Not suited for native mobile or heavy backend services"
   ],
-  "lastVerified": "2026-11-25",
+  "lastVerified": "2026-12-29",
   "verifiedBy": "Kiln editorial",
   "status": "active",
   "summary": "StackBlitz’s agentic browser builder. Fast demos. Token meters bite.",

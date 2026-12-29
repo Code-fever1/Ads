@@ -23,9 +23,19 @@
       "name": "Pro",
       "priceUsdPerMonth": 20,
       "note": "$20/mo monthly, or $17/mo billed annually ($200/yr)"
+    },
+    {
+      "name": "Max",
+      "priceUsdPerMonth": 100,
+      "note": "5x Pro usage, billed monthly"
+    },
+    {
+      "name": "Ultra",
+      "priceUsdPerMonth": 200,
+      "note": "10x Pro weekly usage, billed monthly"
     }
   ],
-  "priceBand": "Free tier; Pro $20/mo ($17/mo annual) (Nov 2026)",
+  "priceBand": "Free tier; Pro $20/mo ($17/mo annual), Max $100/mo (Dec 2026)",
   "bestFor": "Long documents, careful edits, and coding work that needs a large context window",
   "skipIf": "You want the cheapest Google-integrated assistant or a consumer image studio",
   "keyFeatures": [
@@ -38,7 +48,7 @@
     "Not a dedicated live-web citation engine",
     "Fewer native Google Drive integrations than Gemini"
   ],
-  "lastVerified": "2026-11-25",
+  "lastVerified": "2026-12-29",
   "verifiedBy": "Kiln editorial",
   "status": "active",
   "summary": "The professional writing and coding assistant. Slower to collect consumer toys, stronger on long context and Claude Code.",

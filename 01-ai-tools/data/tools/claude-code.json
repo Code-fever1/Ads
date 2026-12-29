@@ -20,10 +20,20 @@
     {
       "name": "Pro",
       "priceUsdPerMonth": 20,
-      "note": "$20/mo monthly, or $17/mo billed annually ($200/yr upfront); included in all paid Claude plans"
+      "note": "$20/mo monthly, or $17/mo billed annually ($200/yr upfront); Claude Code included in all paid Claude plans"
+    },
+    {
+      "name": "Max",
+      "priceUsdPerMonth": 100,
+      "note": "5x Pro usage; Claude Code included"
+    },
+    {
+      "name": "Ultra",
+      "priceUsdPerMonth": 200,
+      "note": "10x Pro weekly usage; Claude Code included"
     }
   ],
-  "priceBand": "Included in Claude Pro $20/mo ($17/mo annual); no free Claude Code (Nov 2026)",
+  "priceBand": "Included in Claude Pro $20/mo ($17/mo annual); no free Claude Code (Dec 2026)",
   "bestFor": "Architecture, debugging, and multi-file refactors from the terminal",
   "skipIf": "You want inline tab completion as the main experience",
   "keyFeatures": [
@@ -36,7 +46,7 @@
     "No inline IDE tab completion",
     "Heavy afternoon runs quickly push users to Max or API billing"
   ],
-  "lastVerified": "2026-11-25",
+  "lastVerified": "2026-12-29",
   "verifiedBy": "Kiln editorial",
   "status": "active",
   "summary": "A terminal agent with the whole repo in context. Slow and pricey if you use it for every semicolon.",

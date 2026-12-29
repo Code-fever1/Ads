@@ -29,9 +29,14 @@
       "name": "Plus",
       "priceUsdPerMonth": 20,
       "note": "Monthly billing only"
+    },
+    {
+      "name": "Pro",
+      "priceUsdPerMonth": 100,
+      "note": "From $100/mo; higher usage tiers available"
     }
   ],
-  "priceBand": "Free tier; Go $8/mo, Plus $20/mo (Nov 2026)",
+  "priceBand": "Free tier; Go $8/mo, Plus $20/mo, Pro from $100/mo (Dec 2026)",
   "bestFor": "Everyday writing, data analysis, and a single tab that does many jobs adequately",
   "skipIf": "You need cited web answers first, or your work is already inside Google Workspace",
   "keyFeatures": [
@@ -44,7 +49,7 @@
     "Weak source citations compared to Perplexity",
     "Not a repository-aware coding IDE"
   ],
-  "lastVerified": "2026-11-25",
+  "lastVerified": "2026-12-29",
   "verifiedBy": "Kiln editorial",
   "status": "active",
   "summary": "The default assistant for hundreds of millions of people. Strong at writing, analysis, and light coding. Weak when you need sources or a specialist IDE.",

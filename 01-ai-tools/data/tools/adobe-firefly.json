@@ -19,11 +19,26 @@
   "pricingTiers": [
     {
       "name": "Standard",
-      "priceUsdPerMonth": null,
-      "note": "Check official pricing"
+      "priceUsdPerMonth": 9.99,
+      "note": "2,000 monthly generative credits"
+    },
+    {
+      "name": "Pro",
+      "priceUsdPerMonth": 19.99,
+      "note": "4,000 monthly generative credits"
+    },
+    {
+      "name": "Pro Plus",
+      "priceUsdPerMonth": 49.99,
+      "note": "10,000 monthly generative credits"
+    },
+    {
+      "name": "Premium",
+      "priceUsdPerMonth": 199.99,
+      "note": "50,000 monthly generative credits"
     }
   ],
-  "priceBand": "Free tier; Standard — check official pricing",
+  "priceBand": "Free tier; Standard $9.99/mo, Pro $19.99/mo (Dec 2026)",
   "bestFor": "Designers who must stay inside Photoshop, Illustrator, and a commercial license story",
   "skipIf": "You want the wildest aesthetic and do not own Adobe already",
   "keyFeatures": [
@@ -35,7 +50,7 @@
     "Less stylistic flair than Midjourney",
     "Credit limits deplete fast on heavy campaigns"
   ],
-  "lastVerified": "2026-11-25",
+  "lastVerified": "2026-12-29",
   "verifiedBy": "Kiln editorial",
   "status": "active",
   "summary": "The safe commercial image tool for teams that already pay Adobe. Less swagger than Midjourney, better paperwork.",

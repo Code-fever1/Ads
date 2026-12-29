@@ -22,7 +22,7 @@
       "note": "No paid subscription — free open source (Apache-2.0); pay only your LLM provider's token rates (BYO key)"
     }
   ],
-  "priceBand": "Free open source (Apache-2.0); BYO API key (Nov 2026)",
+  "priceBand": "Free open source (Apache-2.0); BYO API key (Dec 2026)",
   "bestFor": "Terminal-centric developers who want a local agent and a known git workflow",
   "skipIf": "You want a GUI and a vendor to invoice",
   "keyFeatures": [
@@ -34,7 +34,7 @@
     "No GUI or hosted SaaS SSO",
     "Requires managing your own API keys and model choices"
   ],
-  "lastVerified": "2026-11-25",
+  "lastVerified": "2026-12-29",
   "verifiedBy": "Kiln editorial",
   "status": "active",
   "summary": "Open-source pair programmer in the terminal. You bring the API keys.",
