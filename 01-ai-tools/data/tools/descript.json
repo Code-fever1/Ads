@@ -16,15 +16,25 @@
   ],
   "pricing": "freemium",
   "hasFreeTier": true,
-  "freeTierNote": "Free tier with limited media hours and starter credits — check official limits.",
+  "freeTierNote": "Free: 60 media minutes a month, 100 one-time AI credits, 720p watermarked export.",
   "pricingTiers": [
     {
       "name": "Hobbyist",
-      "priceUsdPerMonth": null,
-      "note": "Check official pricing"
+      "priceUsdPerMonth": 24,
+      "note": "$24/mo monthly, or $16/mo billed annually; 10 media hrs/mo, 400 AI credits/mo"
+    },
+    {
+      "name": "Creator",
+      "priceUsdPerMonth": 35,
+      "note": "$35/mo monthly, or $24/mo billed annually; 30 media hrs/mo, 800 AI credits/mo"
+    },
+    {
+      "name": "Business",
+      "priceUsdPerMonth": 65,
+      "note": "$65/mo monthly, or $50/mo billed annually; 40 media hrs/mo, 1,500 AI credits/mo"
     }
   ],
-  "priceBand": "Free tier; Hobbyist — check official pricing",
+  "priceBand": "Free tier; Hobbyist $24/mo ($16/mo annual) (Dec 2026)",
   "bestFor": "Editing podcasts and talking-head video as if they were a doc",
   "skipIf": "You need cinematic generative video",
   "keyFeatures": [
@@ -36,7 +46,7 @@
     "Not a generative cinematic video tool",
     "Proper nouns still need manual transcript review"
   ],
-  "lastVerified": "2026-11-25",
+  "lastVerified": "2026-12-30",
   "verifiedBy": "Kiln editorial",
   "status": "active",
   "summary": "Transcript-first editing. The AI is in service of cutting ums, not inventing a movie.",

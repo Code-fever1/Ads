@@ -1,0 +1,47 @@
+{
+  "title": "Benefits due on 1 January are paid early on 31 December",
+  "description": "Benefit and State Pension payments due on Friday 1 January 2027 arrive on Thursday 31 December 2026 instead, because New Year's Day is a bank holiday.",
+  "published": "2026-12-30T06:52:00Z",
+  "category": "money",
+  "region": "uk",
+  "keyPoints": [
+    "Payments due on Friday 1 January 2027 are paid on Thursday 31 December 2026, the last working day before the bank holiday.",
+    "The amount does not change and there is no second payment on 1 January: the early payment is the payment for that due date.",
+    "Payments due on 29, 30 or 31 December are not moved by the New Year bank holiday.",
+    "In Scotland, 4 January 2027 is also a bank holiday, so payments following the same rule move to 31 December too."
+  ],
+  "body": [
+    {
+      "p": "If your benefit or State Pension payment is due on Friday 1 January 2027, expect it a day early. GOV.UK's official payment guidance says that when a usual payment date falls on a bank holiday, the payment is made on the last working day before that bank holiday. New Year's Day is a bank holiday, so payments due on 1 January are paid on Thursday 31 December 2026 instead."
+    },
+    {
+      "h2": "What this means for you"
+    },
+    {
+      "p": "The early payment is not extra money. The amount is exactly what you would have received on 1 January, and no second payment follows on New Year's Day. It also means a longer gap than usual before your next payment, because the money for the 1 January due date arrives on 31 December while the following due date stays where it was. If you budget week by week, plan for that gap rather than treating the early arrival as a bonus."
+    },
+    {
+      "list": [
+        "Due Thursday 31 December 2026: paid on 31 December, as normal",
+        "Due Friday 1 January 2027: paid early on Thursday 31 December 2026",
+        "Due Monday 4 January 2027 in Scotland: also a bank holiday there, so payments under the same rule are paid on 31 December"
+      ]
+    },
+    {
+      "p": "Payments due on 29, 30 or 31 December are not affected by the New Year bank holiday and arrive on their usual dates. In Scotland, Monday 4 January 2027 is a bank holiday as well, with the weekend of 2 and 3 January in between, so the last working day before it is also Thursday 31 December. Some payments follow separate timetables, so if your money has not arrived when you expect it, check your usual payment date first and then contact the office that pays your benefit."
+    },
+    {
+      "p": "The practical step is simple: check whether your usual payment date is 1 January, or 4 January in Scotland. If it is, look for the money on 31 December, and set aside enough of it to cover the days until your next regular payment."
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: How and when your benefits are paid",
+      "url": "https://www.gov.uk/how-to-have-your-benefits-paid"
+    }
+  ],
+  "related": [
+    "/tools/date-calculator",
+    "/tools/uk-take-home-pay-calculator"
+  ]
+}

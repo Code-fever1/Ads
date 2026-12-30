@@ -20,9 +20,19 @@
       "name": "Professional (Full seat)",
       "priceUsdPerMonth": 20,
       "note": "$20/mo monthly, or $16/mo billed annually (3,000 AI credits/mo inside Figma seats)"
+    },
+    {
+      "name": "Organization (Full seat)",
+      "priceUsdPerMonth": 55,
+      "note": "$55/mo billed annually (3,500 AI credits/mo)"
+    },
+    {
+      "name": "Enterprise (Full seat)",
+      "priceUsdPerMonth": 90,
+      "note": "$90/mo billed annually (4,250 AI credits/mo)"
     }
   ],
-  "priceBand": "Starter $0 (500 AI credits/mo); Professional Full seat $20/mo ($16/mo annual) (Nov 2026)",
+  "priceBand": "Starter $0 (500 AI credits/mo); Professional Full seat $20/mo ($16/mo annual) (Dec 2026)",
   "bestFor": "Designers already in Figma who want first-pass layers, not a new tool",
   "skipIf": "You do not have a Figma seat",
   "keyFeatures": [
@@ -34,7 +44,7 @@
     "Requires an existing paid Figma seat for full access",
     "Generated screens still need contrast and design-system review"
   ],
-  "lastVerified": "2026-11-25",
+  "lastVerified": "2026-12-30",
   "verifiedBy": "Kiln editorial",
   "status": "active",
   "summary": "AI that emits Figma objects. That single fact beats a hundred screenshot generators.",

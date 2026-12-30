@@ -15,15 +15,15 @@
   ],
   "pricing": "freemium",
   "hasFreeTier": true,
-  "freeTierNote": "Limited Agent and Chat usage.",
+  "freeTierNote": "Free tier terms were not shown on the official pricing page on 30 Dec 2026 — check the official site.",
   "pricingTiers": [
     {
       "name": "Paid plans",
       "priceUsdPerMonth": null,
-      "note": "Check official pricing"
+      "note": "Check official pricing — cursor.com/pricing redirected to Grok pricing on 30 Dec 2026, showing no Cursor tiers"
     }
   ],
-  "priceBand": "Free tier; paid plans — check official pricing",
+  "priceBand": "Paid plans — check official pricing (page redirected Dec 2026)",
   "bestFor": "Daily product work in an AI-native editor, especially multi-file edits",
   "skipIf": "You must stay inside JetBrains or you only want cheap autocomplete",
   "keyFeatures": [
@@ -36,7 +36,7 @@
     "Frontier usage beyond included pool incurs extra cost",
     "Requires leaving JetBrains or Neovim"
   ],
-  "lastVerified": "2026-11-25",
+  "lastVerified": "2026-12-30",
   "verifiedBy": "Kiln editorial",
   "status": "active",
   "summary": "A VS Code fork where tab completion, chat, and agents are the editor. The default pick for many full-time builders.",

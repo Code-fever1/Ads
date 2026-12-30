@@ -14,15 +14,25 @@
   ],
   "pricing": "freemium",
   "hasFreeTier": true,
-  "freeTierNote": "Free non-commercial monthly credits — check official limits.",
+  "freeTierNote": "Free: 10,000 credits a month, non-commercial use.",
   "pricingTiers": [
     {
       "name": "Starter",
-      "priceUsdPerMonth": null,
-      "note": "Check official pricing"
+      "priceUsdPerMonth": 6,
+      "note": "$6/mo monthly, or $5/mo billed yearly; 30,000 credits/mo"
+    },
+    {
+      "name": "Creator",
+      "priceUsdPerMonth": 22,
+      "note": "$22/mo monthly, or $18.33/mo billed yearly; 121,000 credits/mo"
+    },
+    {
+      "name": "Pro",
+      "priceUsdPerMonth": 99,
+      "note": "$99/mo monthly, or $82.50/mo billed yearly; 600,000 credits/mo"
     }
   ],
-  "priceBand": "Free non-commercial tier; Starter — check official pricing",
+  "priceBand": "Free 10k credits/mo; Starter $6/mo ($5/mo yearly) (Dec 2026)",
   "bestFor": "Product voiceover, localization, and realistic TTS",
   "skipIf": "You want to clone a person who did not consent",
   "keyFeatures": [
@@ -34,7 +44,7 @@
     "Character meters punish uncached regeneration",
     "Requires strict consent checks for voice cloning"
   ],
-  "lastVerified": "2026-11-25",
+  "lastVerified": "2026-12-30",
   "verifiedBy": "Kiln editorial",
   "status": "active",
   "summary": "The default high-quality voice API. Cheap to start, easy to overspend on characters.",

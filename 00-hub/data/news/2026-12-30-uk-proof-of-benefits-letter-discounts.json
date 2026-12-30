@@ -1,0 +1,55 @@
+{
+  "title": "Proof of benefits letter can unlock £150 energy discount",
+  "description": "Around one million people have downloaded proof of benefits since September 2025. It can unlock £150 off energy and over £200 off broadband.",
+  "published": "2026-12-30T06:50:00Z",
+  "category": "money",
+  "region": "uk",
+  "keyPoints": [
+    "Around one million households have downloaded proof of benefits letters since the service moved online in September 2025, the DWP said on 29 December 2026.",
+    "The proof can unlock the £150 Warm Home Discount and broadband or mobile social tariffs saving more than £200 a year.",
+    "You can download it on GOV.UK with a GOV.UK One Login in around five minutes, instead of waiting for a letter by post.",
+    "It covers benefits including Pension Credit, PIP, ESA, JSA, DLA, Attendance Allowance and the State Pension."
+  ],
+  "body": [
+    {
+      "p": "The Department for Work and Pensions said on 29 December 2026 that around one million households have downloaded proof of benefits letters since the service was digitised in September 2025. The letter is not a new payment. It is evidence of the benefit you already receive, in a form you can show to energy companies, broadband providers, councils and other organisations that offer discounts to people on certain benefits."
+    },
+    {
+      "h2": "What it can unlock"
+    },
+    {
+      "list": [
+        "Warm Home Discount: £150 off an energy bill",
+        "Broadband and mobile social tariffs: savings of more than £200 a year",
+        "Council Tax reductions, which the DWP describes as significant",
+        "Blue Badges, energy company tariffs and grants, and disability discounts"
+      ]
+    },
+    {
+      "p": "Added together, the two savings the DWP puts a number on come to more than £350 a year: £150 from the Warm Home Discount plus over £200 from a social tariff for broadband or mobile. That is before any Council Tax reduction, which depends on your council and circumstances, so there is no single national figure for it. None of this money arrives automatically because you downloaded the letter. You still need to apply to each provider or council and show the proof when they ask for it."
+    },
+    {
+      "h2": "Who can get one and how"
+    },
+    {
+      "p": "The GOV.UK service page lists Attendance Allowance, Disability Living Allowance, Employment and Support Allowance, Jobseeker's Allowance, Pension Credit, Personal Independence Payment and the State Pension. Universal Credit is not on that list. To get your proof, go to GOV.UK, sign in to a GOV.UK One Login or create one, confirm your identity, then download, save or share the proof. The DWP says this takes around five minutes, rather than waiting for a letter to arrive by post."
+    },
+    {
+      "p": "If you receive one of the listed benefits, the practical next step is to download the proof once, then check three places in order: your energy supplier for the Warm Home Discount, your broadband or mobile provider for a social tariff, and your council for a Council Tax reduction. Ask each one what discount your proof unlocks, because eligibility rules differ between schemes even when the same letter is used as evidence."
+    }
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK: Up to one million households access vital support",
+      "url": "https://www.gov.uk/government/news/up-to-one-million-households-access-vital-support-thanks-to-government-innovation-are-you-missing-out"
+    },
+    {
+      "name": "GOV.UK: Get proof of your benefits and State Pension",
+      "url": "https://www.gov.uk/proof-benefits-state-pension"
+    }
+  ],
+  "related": [
+    "/tools/uk-take-home-pay-calculator",
+    "/tools/percentage-calculator"
+  ]
+}

@@ -15,15 +15,20 @@
   ],
   "pricing": "free",
   "hasFreeTier": true,
-  "freeTierNote": "Chat app is free with no paid subscription.",
+  "freeTierNote": "Chat app is free with no paid subscription; API is pay-as-you-go.",
   "pricingTiers": [
     {
-      "name": "API Pay-Per-Use",
+      "name": "API DeepSeek-V4-Flash",
       "priceUsdPerMonth": null,
-      "note": "No paid subscription — free chat app; pay-as-you-go API ($0.15/1M input, $0.60/1M output off-peak)"
+      "note": "Off-peak per 1M tokens: $0.15 input (cache miss), $0.60 output; peak is double"
+    },
+    {
+      "name": "API DeepSeek-V4-Pro",
+      "priceUsdPerMonth": null,
+      "note": "Off-peak per 1M tokens: $0.66 input (cache miss), $1.98 output; peak is double"
     }
   ],
-  "priceBand": "Free chat app; API pay-per-use only (Nov 2026)",
+  "priceBand": "Free chat app; API from $0.15/1M input, $0.60/1M output off-peak (Dec 2026)",
   "bestFor": "Cost-sensitive API use and people who will read the data-residency notes",
   "skipIf": "You cannot send prompts to a China-based provider",
   "keyFeatures": [
@@ -35,7 +40,7 @@
     "China-based provider may fail Western data-residency reviews",
     "Latency and output quality vary by endpoint"
   ],
-  "lastVerified": "2026-11-25",
+  "lastVerified": "2026-12-30",
   "verifiedBy": "Kiln editorial",
   "status": "active",
   "summary": "A capable, cheap model family that forced US labs to talk about price. Procurement and data rules decide if you can use it.",

@@ -107,6 +107,110 @@
   "title": "IRS mileage rate rises to 76.5 cents a business mile for 2027"
  },
  {
+  "slug": "uk-benefit-payments-1-january-early",
+  "title": "Benefits due on 1 January are paid early on 31 December",
+  "description": "Benefit and State Pension payments due on Friday 1 January 2027 arrive on Thursday 31 December 2026 instead, because New Year's Day is a bank holiday.",
+  "published": "2026-12-30T06:52:00Z",
+  "category": "money",
+  "region": "uk",
+  "keyPoints": [
+   "Payments due on Friday 1 January 2027 are paid on Thursday 31 December 2026, the last working day before the bank holiday.",
+   "The amount does not change and there is no second payment on 1 January: the early payment is the payment for that due date.",
+   "Payments due on 29, 30 or 31 December are not moved by the New Year bank holiday.",
+   "In Scotland, 4 January 2027 is also a bank holiday, so payments following the same rule move to 31 December too."
+  ],
+  "body": [
+   {
+    "p": "If your benefit or State Pension payment is due on Friday 1 January 2027, expect it a day early. GOV.UK's official payment guidance says that when a usual payment date falls on a bank holiday, the payment is made on the last working day before that bank holiday. New Year's Day is a bank holiday, so payments due on 1 January are paid on Thursday 31 December 2026 instead."
+   },
+   {
+    "h2": "What this means for you"
+   },
+   {
+    "p": "The early payment is not extra money. The amount is exactly what you would have received on 1 January, and no second payment follows on New Year's Day. It also means a longer gap than usual before your next payment, because the money for the 1 January due date arrives on 31 December while the following due date stays where it was. If you budget week by week, plan for that gap rather than treating the early arrival as a bonus."
+   },
+   {
+    "list": [
+     "Due Thursday 31 December 2026: paid on 31 December, as normal",
+     "Due Friday 1 January 2027: paid early on Thursday 31 December 2026",
+     "Due Monday 4 January 2027 in Scotland: also a bank holiday there, so payments under the same rule are paid on 31 December"
+    ]
+   },
+   {
+    "p": "Payments due on 29, 30 or 31 December are not affected by the New Year bank holiday and arrive on their usual dates. In Scotland, Monday 4 January 2027 is a bank holiday as well, with the weekend of 2 and 3 January in between, so the last working day before it is also Thursday 31 December. Some payments follow separate timetables, so if your money has not arrived when you expect it, check your usual payment date first and then contact the office that pays your benefit."
+   },
+   {
+    "p": "The practical step is simple: check whether your usual payment date is 1 January, or 4 January in Scotland. If it is, look for the money on 31 December, and set aside enough of it to cover the days until your next regular payment."
+   }
+  ],
+  "sources": [
+   {
+    "name": "GOV.UK: How and when your benefits are paid",
+    "url": "https://www.gov.uk/how-to-have-your-benefits-paid"
+   }
+  ],
+  "related": [
+   "/tools/date-calculator",
+   "/tools/uk-take-home-pay-calculator"
+  ]
+ },
+ {
+  "slug": "uk-proof-of-benefits-letter-discounts",
+  "title": "Proof of benefits letter can unlock £150 energy discount",
+  "description": "Around one million people have downloaded proof of benefits since September 2025. It can unlock £150 off energy and over £200 off broadband.",
+  "published": "2026-12-30T06:50:00Z",
+  "category": "money",
+  "region": "uk",
+  "keyPoints": [
+   "Around one million households have downloaded proof of benefits letters since the service moved online in September 2025, the DWP said on 29 December 2026.",
+   "The proof can unlock the £150 Warm Home Discount and broadband or mobile social tariffs saving more than £200 a year.",
+   "You can download it on GOV.UK with a GOV.UK One Login in around five minutes, instead of waiting for a letter by post.",
+   "It covers benefits including Pension Credit, PIP, ESA, JSA, DLA, Attendance Allowance and the State Pension."
+  ],
+  "body": [
+   {
+    "p": "The Department for Work and Pensions said on 29 December 2026 that around one million households have downloaded proof of benefits letters since the service was digitised in September 2025. The letter is not a new payment. It is evidence of the benefit you already receive, in a form you can show to energy companies, broadband providers, councils and other organisations that offer discounts to people on certain benefits."
+   },
+   {
+    "h2": "What it can unlock"
+   },
+   {
+    "list": [
+     "Warm Home Discount: £150 off an energy bill",
+     "Broadband and mobile social tariffs: savings of more than £200 a year",
+     "Council Tax reductions, which the DWP describes as significant",
+     "Blue Badges, energy company tariffs and grants, and disability discounts"
+    ]
+   },
+   {
+    "p": "Added together, the two savings the DWP puts a number on come to more than £350 a year: £150 from the Warm Home Discount plus over £200 from a social tariff for broadband or mobile. That is before any Council Tax reduction, which depends on your council and circumstances, so there is no single national figure for it. None of this money arrives automatically because you downloaded the letter. You still need to apply to each provider or council and show the proof when they ask for it."
+   },
+   {
+    "h2": "Who can get one and how"
+   },
+   {
+    "p": "The GOV.UK service page lists Attendance Allowance, Disability Living Allowance, Employment and Support Allowance, Jobseeker's Allowance, Pension Credit, Personal Independence Payment and the State Pension. Universal Credit is not on that list. To get your proof, go to GOV.UK, sign in to a GOV.UK One Login or create one, confirm your identity, then download, save or share the proof. The DWP says this takes around five minutes, rather than waiting for a letter to arrive by post."
+   },
+   {
+    "p": "If you receive one of the listed benefits, the practical next step is to download the proof once, then check three places in order: your energy supplier for the Warm Home Discount, your broadband or mobile provider for a social tariff, and your council for a Council Tax reduction. Ask each one what discount your proof unlocks, because eligibility rules differ between schemes even when the same letter is used as evidence."
+   }
+  ],
+  "sources": [
+   {
+    "name": "GOV.UK: Up to one million households access vital support",
+    "url": "https://www.gov.uk/government/news/up-to-one-million-households-access-vital-support-thanks-to-government-innovation-are-you-missing-out"
+   },
+   {
+    "name": "GOV.UK: Get proof of your benefits and State Pension",
+    "url": "https://www.gov.uk/proof-benefits-state-pension"
+   }
+  ],
+  "related": [
+   "/tools/uk-take-home-pay-calculator",
+   "/tools/percentage-calculator"
+  ]
+ },
+ {
   "slug": "us-401k-limit-2027",
   "title": "401(k) limit rises to $25,500 for 2027: what savers can put in",
   "description": "From 1 January 2027 employees can contribute up to $25,500 to a 401(k), $1,000 more than in 2026. The IRA limit stays at $7,500.",

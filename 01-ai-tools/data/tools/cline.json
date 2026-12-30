@@ -14,15 +14,15 @@
   ],
   "pricing": "freemium",
   "hasFreeTier": true,
-  "freeTierNote": "Open Source $0, BYOK, inference at cost.",
+  "freeTierNote": "Open source extension, bring your own API key; ClinePass subscriptions are being wound down (Dec 2026).",
   "pricingTiers": [
     {
-      "name": "ClinePass",
-      "priceUsdPerMonth": 9.99,
-      "note": "$9.99/mo monthly (no annual price shown)"
+      "name": "Open source (BYOK)",
+      "priceUsdPerMonth": null,
+      "note": "Free extension; pay your API provider. No ClinePass price listed on the official site on 30 Dec 2026 — subscriptions winding down"
     }
   ],
-  "priceBand": "Free open source (BYOK); ClinePass $9.99/mo (Nov 2026)",
+  "priceBand": "Free open source (BYOK); ClinePass winding down (Dec 2026)",
   "bestFor": "VS Code users who want an autonomous agent without switching IDEs",
   "skipIf": "You refuse to manage API keys",
   "keyFeatures": [
@@ -34,11 +34,11 @@
     "Unbounded agent loops can run up API bills if uncapped",
     "Requires setting up and managing provider API keys"
   ],
-  "lastVerified": "2026-11-25",
+  "lastVerified": "2026-12-30",
   "verifiedBy": "Kiln editorial",
   "status": "active",
   "summary": "Bring-your-own-key coding agent in VS Code. Cost is honest because you see the provider invoice.",
-  "body": "Cline (and similar BYO-key agents) is how you learn what an agent actually spends. The core VS Code extension is open source and free with your own API key, and ClinePass ($9.99/mo) sits alongside BYOK for users who want a hosted pass. Watching real inference spend is healthier than an opaque credit pool.",
+  "body": "Cline (and similar BYO-key agents) is how you learn what an agent actually spends. The core VS Code extension is open source and free with your own API key. In December 2026 the official site announced Cline is joining Replit and ClinePass subscriptions are being wound down, with users directed to bring their own API keys. Watching real inference spend is healthier than an opaque credit pool.",
   "notes": [
     "Set hard spend limits on the provider dashboard",
     "Review diffs like a human junior",
