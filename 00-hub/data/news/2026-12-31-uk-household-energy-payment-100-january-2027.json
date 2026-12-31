@@ -1,0 +1,50 @@
+{
+ "title": "£100 Household Energy Payment starts 4 January for bands A to D",
+ "description": "Over 20 million households in England in council tax bands A to D get a one-off £100 energy payment from 4 January 2027.",
+ "published": "2026-12-31T06:55:00Z",
+ "category": "money",
+ "region": "uk",
+ "keyPoints": [
+  "A one-off £100 Household Energy Payment goes to over 20 million households in England in council tax bands A to D.",
+  "Payments start from 4 January 2027, with the vast majority expected by 31 March 2027.",
+  "If your council holds verified Direct Debit bank details, the £100 should arrive automatically, marked GOV ENERGY PAYMENT.",
+  "If the council has no bank details by 1 March 2027, it should normally credit £100 to your council tax account instead."
+ ],
+ "body": [
+  {
+   "p": "Households in England are due a one-off £100 payment towards energy bills in the new year. The government's Household Energy Payment factsheet says over 20 million households will receive it from January 2027. The main payment covers homes in council tax bands A to D where the property is the household's main home, including student-only properties in bands A to D, households whose council tax bill is reduced to zero by Local Council Tax Support, and eligible households on the disabled band reduction scheme."
+  },
+  {
+   "h2": "What it means for you"
+  },
+  {
+   "p": "Payments start from 4 January 2027. Councils have been asked to pay as quickly as possible, with the vast majority of payments expected by 31 March 2027, and the scheme closes on 31 May 2027. The payment is £100 per eligible household, not per person, and a second home in bands A to D does not earn a second payment. It is additional support: it does not replace the Winter Fuel Payment or other help, it is not taxable, and it does not count as income for income-related benefits."
+  },
+  {
+   "p": "How you receive it depends on how you pay council tax. If your council already holds verified bank details from your Direct Debit and confirms you are eligible, the £100 should be paid automatically into your bank account, appearing as GOV ENERGY PAYMENT, and you should not need to apply. If the council does not have your bank details, it should contact you to ask for them, with a route for people who cannot provide details online. If no bank details are received by 1 March 2027, the council should normally put the £100 as a credit on your council tax account instead."
+  },
+  {
+   "list": [
+    "4 January 2027: payments start; eligibility is based on your main home in bands A to D",
+    "1 March 2027: no bank details by now normally means a council tax credit instead",
+    "31 March 2027: vast majority of payments expected by this date",
+    "31 May 2027: scheme closes"
+   ]
+  },
+  {
+   "h2": "If you are not in bands A to D"
+  },
+  {
+   "p": "Households in bands E to H do not automatically qualify for the main payment. A separate £100 million Discretionary Fund lets councils support households facing financial hardship who miss out, including some low-income, disabled and vulnerable households in bands E to H. Councils will publish their own criteria for that fund, so check your council's website in January and February rather than assuming you cannot get help. The main payment is for England only; the Scottish and Welsh governments have said they will replicate energy support, with details in their own budgets."
+  }
+ ],
+ "sources": [
+  {
+   "name": "GOV.UK: £100 Household Energy Payment factsheet",
+   "url": "https://www.gov.uk/government/news/100-household-energy-payment-factsheet"
+  }
+ ],
+ "related": [
+  "/tools/uk-take-home-pay-calculator"
+ ]
+}

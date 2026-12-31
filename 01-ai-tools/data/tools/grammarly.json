@@ -20,10 +20,10 @@
     {
       "name": "Pro",
       "priceUsdPerMonth": 30,
-      "note": "$30/mo monthly, or $12/mo billed annually"
+      "note": "$30/mo monthly, $60 per three months quarterly, or $144/yr billed annually ($12/mo average); 2,000 AI prompts/member/mo"
     }
   ],
-  "priceBand": "Free tier; Pro $30/mo ($12/mo annual) (Nov 2026)",
+  "priceBand": "Free tier; Pro $30/mo monthly, $12/mo billed annually",
   "bestFor": "Non-native and native writers who need a always-on editor in the browser",
   "skipIf": "You want long-form strategy or SEO briefs from a content platform",
   "keyFeatures": [
@@ -35,7 +35,7 @@
     "Tone suggestions can flatten personal voice",
     "Not built for long-form research or coding"
   ],
-  "lastVerified": "2026-11-25",
+  "lastVerified": "2026-12-31",
   "verifiedBy": "Kiln editorial",
   "status": "active",
   "summary": "The grammar layer. Unsexy, widely installed, still the right first paid writing tool for many people.",

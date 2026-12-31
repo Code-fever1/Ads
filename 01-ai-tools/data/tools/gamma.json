@@ -15,15 +15,25 @@
   ],
   "pricing": "freemium",
   "hasFreeTier": true,
-  "freeTierNote": "$0 plan with starter one-time credits and watermarked exports — check official limits.",
+  "freeTierNote": "Free plan: up to 10 slides per prompt; prices were not shown in the official pricing page text on 31 Dec 2026 — check the official site.",
   "pricingTiers": [
     {
       "name": "Plus",
       "priceUsdPerMonth": null,
       "note": "Check official pricing"
+    },
+    {
+      "name": "Pro",
+      "priceUsdPerMonth": null,
+      "note": "Check official pricing"
+    },
+    {
+      "name": "Ultra",
+      "priceUsdPerMonth": null,
+      "note": "Check official pricing"
     }
   ],
-  "priceBand": "Free starter credits; Plus — check official pricing",
+  "priceBand": "Free plan; Plus, Pro and Ultra — check official pricing",
   "bestFor": "First-pass slides when PowerPoint is a tax",
   "skipIf": "You must deliver a strictly branded Keynote with a designer in the loop",
   "keyFeatures": [
@@ -35,7 +45,7 @@
     "Generated decks need manual fact and contrast checks",
     "Cannot match custom designer Keynote/Figma templates"
   ],
-  "lastVerified": "2026-11-25",
+  "lastVerified": "2026-12-31",
   "verifiedBy": "Kiln editorial",
   "status": "active",
   "summary": "Prompt-to-deck. Fine for internal reviews. Dangerous if you present it to a client without editing.",

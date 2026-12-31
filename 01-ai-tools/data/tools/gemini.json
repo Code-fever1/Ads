@@ -16,15 +16,25 @@
   ],
   "pricing": "freemium",
   "hasFreeTier": true,
-  "freeTierNote": "Baseline limits and 15 GB storage.",
+  "freeTierNote": "Free tier available; Plus gives 2x higher usage than free and 400 GB storage.",
   "pricingTiers": [
     {
       "name": "Google AI Plus",
       "priceUsdPerMonth": 4.99,
-      "note": "Monthly billing only"
+      "note": "Monthly; 2x higher usage than free, 400 GB storage"
+    },
+    {
+      "name": "Google AI Pro",
+      "priceUsdPerMonth": 19.99,
+      "note": "Monthly; 4x higher usage than free"
+    },
+    {
+      "name": "Google AI Ultra",
+      "priceUsdPerMonth": 99.99,
+      "note": "Monthly; 5x Pro limits, or $199.99/mo for 20x"
     }
   ],
-  "priceBand": "Free tier; Google AI Plus $4.99/mo (Nov 2026)",
+  "priceBand": "Free tier; Google AI Plus $4.99/mo, Pro $19.99/mo, Ultra from $99.99/mo",
   "bestFor": "People whose files, mail, and calendar already live in Google",
   "skipIf": "You need an independent vendor or a coding-first IDE",
   "keyFeatures": [
@@ -37,7 +47,7 @@
     "Coding assistance lags dedicated IDEs like Cursor",
     "Tied closely to the Google ecosystem"
   ],
-  "lastVerified": "2026-11-25",
+  "lastVerified": "2026-12-31",
   "verifiedBy": "Kiln editorial",
   "status": "active",
   "summary": "The assistant that wins on distribution: Gmail, Docs, Drive, and Android. Image models are competitive. Coding IDEs are not the point.",

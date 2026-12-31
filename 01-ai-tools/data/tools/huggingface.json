@@ -15,15 +15,20 @@
   ],
   "pricing": "freemium",
   "hasFreeTier": true,
-  "freeTierNote": "Free Hub account with CPU Basic and ZeroGPU.",
+  "freeTierNote": "Free Hub account; CPU Basic and ZeroGPU listed free on official pricing page.",
   "pricingTiers": [
     {
       "name": "PRO",
-      "priceUsdPerMonth": null,
-      "note": "Check official pricing"
+      "priceUsdPerMonth": 9,
+      "note": "Per month; 8x ZeroGPU quota and highest queue priority"
+    },
+    {
+      "name": "Team",
+      "priceUsdPerMonth": 20,
+      "note": "Per month on official pricing page"
     }
   ],
-  "priceBand": "Free Hub account; PRO — check official pricing",
+  "priceBand": "Free Hub account; PRO $9/mo, Team $20/mo",
   "bestFor": "Finding, running, and shipping open models without pretending they are consumer apps",
   "skipIf": "You want a chat UI with a support phone number",
   "keyFeatures": [
@@ -35,7 +40,7 @@
     "Infrastructure hub, not a consumer chat app",
     "Production inference requires separate compute billing"
   ],
-  "lastVerified": "2026-11-25",
+  "lastVerified": "2026-12-31",
   "verifiedBy": "Kiln editorial",
   "status": "active",
   "summary": "The model hub. Not an assistant. If you cannot tell the difference, you are not the customer yet.",

@@ -1,0 +1,55 @@
+{
+ "title": "Single bus fares capped at £2 in England outside London from 1 January",
+ "description": "From 1 January 2027 eligible single bus fares in England outside London are capped at £2, down from £3, for the whole of 2027.",
+ "published": "2026-12-31T06:50:00Z",
+ "category": "money",
+ "region": "uk",
+ "keyPoints": [
+  "Eligible single bus fares in England outside London are capped at £2 from 1 January to 31 December 2027.",
+  "The cap replaces the £3 cap, so a return made of two singles costs at most £4 instead of £6.",
+  "It applies on participating buses only, so check your operator before you travel.",
+  "London is not included in this cap."
+ ],
+ "body": [
+  {
+   "p": "Bus passengers in England outside London will pay less for a single journey from the new year. The government has confirmed that eligible single bus fares on participating services are capped at £2 from 1 January 2027, and the cap runs for the rest of 2027, to 31 December. Until 1 January, most single fares outside London remain capped at £3, so the change cuts the maximum single fare by £1, a third."
+  },
+  {
+   "h2": "What it means for you"
+  },
+  {
+   "p": "If you currently pay the £3 maximum, each single journey saves £1 from 1 January. A return trip bought as two singles falls from a maximum of £6 to a maximum of £4. Someone making that return journey five days a week would save up to £10 a week, or about £40 over four weeks, compared with the £3 cap. Journeys that already cost less than £2 do not change, because a cap is a ceiling, not a fixed fare."
+  },
+  {
+   "p": "The cap covers participating buses in all areas of England outside London. It does not cover London, where fares are set separately, and it is an England scheme: Scotland, Wales and Northern Ireland set their own bus fares, with devolved governments receiving funding through the Barnett formula in the usual way. The government says the cap is backed by £400 million of extra funding."
+  },
+  {
+   "list": [
+    "1 January 2027: £2 cap starts in England outside London",
+    "Before that: most single fares outside London capped at £3",
+    "31 December 2027: £2 cap is due to end",
+    "Maximum return from two singles: £4, down from £6"
+   ]
+  },
+  {
+   "h2": "What to do"
+  },
+  {
+   "p": "Check that your bus operator and route are participating before you rely on the £2 fare, especially on longer rural journeys where single fares can otherwise be much higher. If you buy a weekly or monthly ticket, compare it with paying £2 singles for the journeys you actually make in 2027: for occasional travel, singles may now work out cheaper than a pass bought out of habit."
+  }
+ ],
+ "sources": [
+  {
+   "name": "GOV.UK: Cheaper travel for millions with a third off fares",
+   "url": "https://www.gov.uk/government/news/cheaper-travel-for-millions-with-a-third-off-fares"
+  },
+  {
+   "name": "GOV.UK: £2 bus fares from January 2027",
+   "url": "https://www.gov.uk/government/speeches/2-bus-fares-from-january-2027"
+  }
+ ],
+ "related": [
+  "/tools/uk-take-home-pay-calculator",
+  "/tools/percentage-calculator"
+ ]
+}

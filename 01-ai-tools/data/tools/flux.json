@@ -14,15 +14,15 @@
   ],
   "pricing": "usage",
   "hasFreeTier": false,
-  "freeTierNote": "No hosted free tier — free only via self-hosting Klein weights.",
+  "freeTierNote": "No hosted free tier shown on the official pricing page; pay as you go, no subscriptions or seat fees.",
   "pricingTiers": [
     {
-      "name": "Pay-as-you-go API",
+      "name": "FLUX 3.1 Image Fast (API)",
       "priceUsdPerMonth": null,
-      "note": "Pay-as-you-go API, ~$0.048/image"
+      "note": "$0.015 per image list price on official pricing page (25% off shown to 31 Dec 2026)"
     }
   ],
-  "priceBand": "Pay-as-you-go API (~$0.048/image); self-host Klein weights free",
+  "priceBand": "Pay-as-you-go API; FLUX 3.1 Image Fast $0.015/image list price",
   "bestFor": "Developers who want a modern image model in their own product",
   "skipIf": "You want a consumer subscription with a pretty gallery",
   "keyFeatures": [
@@ -34,7 +34,7 @@
     "No consumer creative gallery subscription",
     "Third-party wrappers vary on which FLUX checkpoint they run"
   ],
-  "lastVerified": "2026-11-25",
+  "lastVerified": "2026-12-31",
   "verifiedBy": "Kiln editorial",
   "status": "active",
   "summary": "A model family, not a social network. Shows up inside many third-party UIs.",

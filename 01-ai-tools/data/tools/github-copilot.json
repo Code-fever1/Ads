@@ -14,15 +14,25 @@
   ],
   "pricing": "freemium",
   "hasFreeTier": true,
-  "freeTierNote": "Limited chat/agent and 2,000 completions/mo.",
+  "freeTierNote": "Free plan with 2,000 completions a month and entry-level models.",
   "pricingTiers": [
     {
       "name": "Pro",
       "priceUsdPerMonth": 10,
-      "note": "$10/mo monthly, or ~$8.33/mo billed annually ($100/yr)"
+      "note": "Per user/month"
+    },
+    {
+      "name": "Pro+",
+      "priceUsdPerMonth": 39,
+      "note": "Per user/month, premium models"
+    },
+    {
+      "name": "Max",
+      "priceUsdPerMonth": 100,
+      "note": "Per user/month"
     }
   ],
-  "priceBand": "Free tier; Pro $10/mo (~$8.33/mo annual) (Nov 2026)",
+  "priceBand": "Free tier; Pro $10/mo, Pro+ $39/mo, Max $100/mo",
   "bestFor": "Teams already on GitHub who want the cheapest serious assistant inside VS Code or JetBrains",
   "skipIf": "You want an AI-native editor as the whole product",
   "keyFeatures": [
@@ -35,7 +45,7 @@
     "Weaker as an autonomous multi-file agent than Cursor or Claude Code",
     "Credit metering applies on premium models"
   ],
-  "lastVerified": "2026-11-25",
+  "lastVerified": "2026-12-31",
   "verifiedBy": "Kiln editorial",
   "status": "active",
   "summary": "The low-friction plugin. Half the price of Cursor Pro for many individuals. Weaker as a standalone agentic IDE.",
