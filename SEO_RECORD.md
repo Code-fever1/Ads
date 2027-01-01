@@ -37,11 +37,11 @@ Duplicate from Kiln, then change names/domains:
 
 ## AdSense (network-wide)
 
-> **Status (28 Dec 2026): SUBMITTED, getting ready.** `toolfolio.page` is added in AdSense with publisher `ca-pub-5974580626732926`, the same ID that was removed on 10 Dec 2026 as terminated. The hub serves the `google-adsense-account` meta tag and `ads.txt`. No ad script is loaded: `ADSENSE_CLIENT_ID` stays empty until the site is **Ready**.
+> **Status (1 Jan 2027): RESUBMITTED, getting ready.** Declined on 1 Jan 2027 with no reason given. Fixed the same day (Rolepaper's copied job pages and broken links, Kiln's privacy page, salary pages cut from 144 to 30) and sent again. `toolfolio.page` is added in AdSense with publisher `ca-pub-5974580626732926`, the same ID that was removed on 10 Dec 2026 as terminated. The hub serves the `google-adsense-account` meta tag and `ads.txt`. No ad script is loaded: `ADSENSE_CLIENT_ID` stays empty until the site is **Ready**.
 
 | Item | Value |
 | --- | --- |
-| Status | **Getting ready** (submitted 28 Dec 2026) |
+| Status | **Getting ready** (resubmitted 1 Jan 2027) |
 | Publisher | `ca-pub-5974580626732926` (meta tag in `00-hub/app/layout.tsx`) |
 | ads.txt | `00-hub/public/ads.txt`, apex only |
 | Privacy | `https://toolfolio.page/privacy` |

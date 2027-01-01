@@ -123,6 +123,8 @@ git push
 ```
 
 If the check names a problem, fix the story. Do not edit the check. After 10 minutes open the story and check it.
+If it is missing, look at the Vercel build. A build that fails while downloading Google Fonts is a passing fault:
+redeploy it, or ask the owner to.
 
 To correct a story, edit its file, set `"updated"` to now, keep the address, and say in the text what changed.
 Never change `published` to make an old story look new.
