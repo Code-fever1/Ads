@@ -25,6 +25,8 @@ const nextConfig: NextConfig = {
         basePath: false,
         permanent: true,
       },
+      // Job pages were removed: each listing now links straight to the original posting.
+      { source: "/job/:id", destination: "/latest", permanent: true },
       {
         source: "/electrical-jobs",
         destination: "/electrical-engineer-jobs",

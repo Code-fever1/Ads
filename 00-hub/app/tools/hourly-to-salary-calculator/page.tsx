@@ -28,6 +28,8 @@ const faqs = [
   },
 ];
 
+const guideRates = [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23];
+
 export default function Page() {
   return (
     <ToolPage
@@ -40,11 +42,9 @@ export default function Page() {
           <h2>Hourly rate to yearly salary</h2>
           <p>Multiply the rate by the hours in a week and by the paid weeks in a year. At 40 hours and 52 weeks:</p>
           <ul>
-            {usHourly.slice(0, 12).map((rate) => (
+            {guideRates.map((rate) => (
               <li key={rate}>
-                <Link href={`/salary/us/${hourlySlug(rate)}`}>
-                  ${rate} an hour
-                </Link>{" "}
+                {usHourly.includes(rate) ? <Link href={`/salary/us/${hourlySlug(rate)}`}>${rate} an hour</Link> : `$${rate} an hour`}{" "}
                 is ${num(rate * 2080, 0)} a year
               </li>
             ))}

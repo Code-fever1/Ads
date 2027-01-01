@@ -58,15 +58,15 @@ Duplicate from Kiln, then change names/domains:
 ## One domain (from December 2026)
 
 Kiln is `toolfolio.page/ai` and Rolepaper is `toolfolio.page/jobs`. Lotbook is retired (410). New pages go
-under `toolfolio.page`, never a new subdomain. Root `robots.txt` lists all three sitemaps. Individual job ads are
-`noindex` and carry no JobPosting markup. Grow page families (salary amounts, occupations) only after most of
+under `toolfolio.page`, never a new subdomain. Root `robots.txt` lists all three sitemaps. Rolepaper has no page per job
+(removed January 2027; `/jobs/job/*` redirects to `/jobs/latest`) and never copies ad text. Grow page families (salary amounts, occupations) only after most of
 the existing ones are indexed. Sections below that mention subdomains describe the old layout.
 
 ## Query targeting (honest)
 
 **Kiln** — mid-tail tool queries: `best AI coding tools`, `ChatGPT vs Claude`, `ChatGPT alternatives`, named tool reviews. Not navigational `ChatGPT`.
 
-**Rolepaper** — mid-tail role queries: `remote software jobs`, `frontend developer jobs`, `machine learning jobs`. Electrical hub exists but public feeds are thin. Not `jobs`, Indeed, or electrician-near-me. Google for Jobs may pick `/job/[id]` after `JobPosting` is indexed.
+**Rolepaper** — mid-tail role queries: `remote software jobs`, `frontend developer jobs`, `machine learning jobs`. Electrical hub exists but public feeds are thin. Not `jobs`, Indeed, or electrician-near-me. Listings link straight to the original posting.
 
 **Hub (toolfolio.page)** — free calculators and browser tools for the US, UK, Canada, Australia, Singapore and UAE. Mid-tail tool queries: `uk take home pay calculator`, `paycheck calculator 2027`, `uae gratuity calculator`, `vat calculator uk`, `mortgage calculator with pmi`, `json formatter`, `compress image`. Not head terms like `calculator` or `currency`. Each tool is one indexable page with its own guide, FAQ, sources and checked dates. See `00-hub/TOOLS.md`.
 
@@ -104,7 +104,7 @@ the existing ones are indexed. Sections below that mention subdomains describe t
 
 - **Niche**: Software jobs aggregator (electrical/embedded is a supporting filter when feeds match)
 - **Live**: yes
-- **Shipped**: `pageMeta` + canonicals, JobPosting / ItemList / Article / Breadcrumb, OG/Twitter + `opengraph-image` (`force-static`), robots (disallow `/api/` and `/*?*`, AI crawlers included), sitemap from the cached job snapshot (`revalidate = 21600`), `/feed.xml`, `/llms.txt`, `lib/site.ts` `ADSENSE_CLIENT_ID` conditional hook (inactive; old AdSense tag removed 10 Dec 2026), Privacy + Ads footer, software-first titles, 301 `/electrical-jobs` → `/electrical-engineer-jobs`, public pages `revalidate = 7200`, one `unstable_cache` snapshot (`revalidate: 14400`, ≤100 normalized jobs; HTML stripped once), `/api/jobs/live` serves that snapshot with `s-maxage=3600`, Google Tag Manager `GTM-MHVKR5DM` (shared with the hub, cookie domain `toolfolio.page`)
+- **Shipped**: `pageMeta` + canonicals, Article / Breadcrumb, OG/Twitter + `opengraph-image` (`force-static`), robots (disallow `/api/` and `/*?*`, AI crawlers included), sitemap from the cached job snapshot (`revalidate = 21600`), `/feed.xml`, `/llms.txt`, `lib/site.ts` `ADSENSE_CLIENT_ID` conditional hook (inactive; old AdSense tag removed 10 Dec 2026), Privacy + Ads footer, software-first titles, 301 `/electrical-jobs` → `/electrical-engineer-jobs`, public pages `revalidate = 7200`, one `unstable_cache` snapshot (`revalidate: 14400`, ≤100 normalized jobs; HTML stripped once), `/api/jobs/live` serves that snapshot with `s-maxage=3600`, Google Tag Manager `GTM-MHVKR5DM` (shared with the hub, cookie domain `toolfolio.page`)
 - **Search Console**:
   - [x] URL-prefix property: `https://rolepaper.toolfolio.page`
   - [x] Sitemap submitted: `https://rolepaper.toolfolio.page/sitemap.xml` — **Status: SUCCESS** (20 Sep 2026)

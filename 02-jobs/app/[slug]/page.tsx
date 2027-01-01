@@ -8,7 +8,7 @@ import { careerPages } from "@/data/career";
 import { hubs } from "@/data/hubs";
 import { usPayLinks } from "@/data/us-pay-links";
 import { fetchLiveJobs, matchesHub, toBoardJob } from "@/lib/jobs";
-import { breadcrumbJsonLd, hubListJsonLd } from "@/lib/jsonld";
+import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { pageMeta } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -44,7 +44,6 @@ export default async function HubPage({ params }: Props) {
 
   return (
     <main>
-      <JsonLd data={hubListJsonLd(hub, jobs)} />
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },

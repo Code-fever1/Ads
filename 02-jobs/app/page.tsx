@@ -1,10 +1,8 @@
 import Link from "next/link";
 import { Faq } from "@/components/faq";
-import { JsonLd } from "@/components/chrome";
 import { careerPages } from "@/data/career";
 import { hubs } from "@/data/hubs";
 import { fetchLiveJobs, toBoardJob } from "@/lib/jobs";
-import { itemListJsonLd } from "@/lib/jsonld";
 import { pageMeta } from "@/lib/seo";
 import { shortDate, whereLabel } from "@/lib/display";
 import { site } from "@/lib/site";
@@ -27,16 +25,6 @@ export default async function Home() {
 
   return (
     <main>
-      <JsonLd
-        data={itemListJsonLd(
-          "Latest jobs on Rolepaper",
-          "/",
-          preview.map((job) => ({
-            name: `${job.title} at ${job.company}`,
-            path: `/job/${job.id}`,
-          })),
-        )}
-      />
       <section className="front">
         <div>
           <p className="flag">
@@ -71,12 +59,12 @@ export default async function Home() {
             <ol>
               {preview.slice(0, 5).map((job) => (
                 <li key={job.id}>
-                  <Link href={`/job/${job.id}`}>
+                  <a href={job.applyUrl} rel="noopener noreferrer" target="_blank">
                     <span className="wire-title">{job.title}</span>
                     <span className="wire-meta">
                       {job.company} · {whereLabel(job)} · {shortDate(job.postedAt)}
                     </span>
-                  </Link>
+                  </a>
                 </li>
               ))}
             </ol>
@@ -128,7 +116,7 @@ export default async function Home() {
           {
             question: "How do I apply?",
             answer:
-              "Open the listing, then use Apply on the original posting. Rolepaper does not host applications, CVs, or accounts.",
+              "Click the job title or Apply. Both open the original posting, where you apply. Rolepaper does not host applications, CVs, or accounts.",
           },
         ]}
       />

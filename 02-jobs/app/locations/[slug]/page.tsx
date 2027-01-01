@@ -5,7 +5,7 @@ import { Crumbs, Faq } from "@/components/faq";
 import { JobsBoard } from "@/components/JobsBoard";
 import { hubs } from "@/data/hubs";
 import { fetchLiveJobs, matchesHub, toBoardJob } from "@/lib/jobs";
-import { breadcrumbJsonLd, hubListJsonLd } from "@/lib/jsonld";
+import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { pageMeta } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -37,7 +37,6 @@ export default async function GeoPage({ params }: Props) {
 
   return (
     <main>
-      <JsonLd data={hubListJsonLd(hub, jobs)} />
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },

@@ -137,7 +137,6 @@ function finalize(draft: Draft): Job {
     employmentType: draft.employmentType,
     salary: draft.salary,
     excerpt: plain.slice(0, 280),
-    description: plain.slice(0, 4000),
     applyUrl: draft.applyUrl,
     source: draft.source,
     sourceLabel: draft.sourceLabel,
@@ -350,7 +349,7 @@ const loadCachedSnapshot = unstable_cache(
     recentPartial = null;
     return snapshot;
   },
-  ["rolepaper-live-jobs-v3"],
+  ["rolepaper-live-jobs-v4"],
   { revalidate: 14400, tags: ["rolepaper-live-jobs"] },
 );
 
@@ -371,9 +370,4 @@ export const getJobSnapshot = cache(async (): Promise<JobSnapshot> => {
 export async function fetchLiveJobs(limit = BOARD_LIMIT): Promise<Job[]> {
   const { jobs } = await getJobSnapshot();
   return limit >= jobs.length ? jobs : jobs.slice(0, limit);
-}
-
-export async function fetchJobById(id: string) {
-  const { jobs } = await getJobSnapshot();
-  return jobs.find((job) => job.id === id) ?? null;
 }

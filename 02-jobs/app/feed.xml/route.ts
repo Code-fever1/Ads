@@ -9,8 +9,8 @@ export async function GET() {
     .map(
       (job) => `    <item>
       <title>${escapeXml(`${job.title} at ${job.company}`)}</title>
-      <link>${absUrl(`/job/${job.id}`)}</link>
-      <guid>${absUrl(`/job/${job.id}`)}</guid>
+      <link>${escapeXml(job.applyUrl)}</link>
+      <guid>${escapeXml(job.applyUrl)}</guid>
       <pubDate>${new Date(job.postedAt).toUTCString()}</pubDate>
       <description>${escapeXml(job.excerpt)}</description>
     </item>`,

@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL, GA4_MEASUREMENT_ID } from "@/lib/site";
+import { CONTACT_EMAIL } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
 
 export const dynamic = "force-static";
@@ -6,7 +6,7 @@ export const dynamic = "force-static";
 export const metadata = pageMeta({
   title: "Privacy Policy",
   description:
-    "Plain-language privacy policy for Kiln: no user accounts, no personal data sold, and optional Google Analytics 4 disclosure.",
+    "How Kiln handles data: no user accounts, Google Analytics cookies to count visits, and possible Google AdSense advertising.",
   path: "/privacy",
 });
 
@@ -25,9 +25,20 @@ export default function PrivacyPage() {
 
         <h2>Analytics &amp; cookies</h2>
         <p>
-          {GA4_MEASUREMENT_ID
-            ? "Kiln uses Google Analytics 4 (GA4) to understand aggregate page traffic and which tool comparisons readers find useful. GA4 may set first-party measurement cookies in your browser."
-            : "Kiln is configured to support Google Analytics 4 (GA4) for aggregate traffic measurement when enabled. No advertising networks, retargeting pixels, or user-tracking cookies are active on this site."}
+          Kiln uses Google Tag Manager (container GTM-MHVKR5DM) and Google Analytics to count visits and see
+          which pages are used, as one network with toolfolio.page. These services use cookies with the domain
+          toolfolio.page.
+        </p>
+
+        <h2>Advertising</h2>
+        <p>
+          Pages on this site may show ads from Google AdSense. Third-party vendors, including Google, use
+          cookies to serve ads based on your previous visits to this website or other websites. You can opt out
+          of personalised advertising in{" "}
+          <a href="https://www.google.com/settings/ads" rel="noopener" target="_blank">
+            Google Ads Settings
+          </a>
+          , or block or delete cookies in your browser.
         </p>
 
         <h2>Outbound links</h2>

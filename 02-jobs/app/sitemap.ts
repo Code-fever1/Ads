@@ -7,7 +7,6 @@ import { absUrl } from "@/lib/site";
 export const revalidate = 21600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  // Individual ads are noindex (see app/job/[id]), so only the desks and guides are listed.
   const snapshot = await getJobSnapshot();
   const updated = new Date(snapshot.fetchedAt);
   const staticPaths = [

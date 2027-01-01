@@ -1,4 +1,4 @@
-import type { CareerPage, Hub, Job } from "@/lib/types";
+import type { CareerPage } from "@/lib/types";
 import { absUrl, site } from "@/lib/site";
 
 export const rolepaperOrg = {
@@ -46,38 +46,6 @@ export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
       item: absUrl(item.path),
     })),
   };
-}
-
-export function itemListJsonLd(
-  name: string,
-  path: string,
-  items: { name: string; path: string }[],
-) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    name,
-    url: absUrl(path),
-    numberOfItems: items.length,
-    itemListOrder: "https://schema.org/ItemListOrderDescending",
-    itemListElement: items.map((item, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: item.name,
-      url: absUrl(item.path),
-    })),
-  };
-}
-
-export function hubListJsonLd(hub: Hub, jobs: Job[]) {
-  return itemListJsonLd(
-    hub.title,
-    hub.path,
-    jobs.slice(0, 20).map((job) => ({
-      name: `${job.title} at ${job.company}`,
-      path: `/job/${job.id}`,
-    })),
-  );
 }
 
 export function articleJsonLd(page: CareerPage) {

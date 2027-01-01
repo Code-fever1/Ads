@@ -1,26 +1,18 @@
 /**
- * The amounts that get their own page under /salary. A fixed list on purpose:
- * add amounts only once Google has indexed these and they earn impressions
- * (see the growth plan). Anything else returns 404.
+ * The amounts that get their own page under /salary. A short list on purpose: the
+ * pages differ only by the amount, so add one only once Google has indexed these
+ * and they earn impressions. next.config.ts redirects the amounts removed on
+ * 1 January 2027; take an amount out of that list before adding it back here.
  */
 const thousands = (list: number[]) => list.map((n) => n * 1000);
 
-export const ukSalaries = thousands([
-  20, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 42, 44, 45, 47, 48, 50, 52, 55, 58, 60,
-  65, 70, 75, 80, 85, 90, 95, 100, 110, 120, 125, 130, 150, 200,
-]);
-export const ukHourly = [12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 25, 30];
+export const ukSalaries = thousands([25, 30, 35, 40, 50, 60, 70, 100]);
+export const ukHourly = [13, 15, 20];
 
-export const usSalaries = thousands([
-  30, 35, 40, 45, 50, 52, 55, 58, 60, 62, 65, 68, 70, 72, 75, 78, 80, 85, 90, 95, 100, 105, 110, 115, 120, 125, 130, 140,
-  150, 160, 175, 180, 200, 250, 300,
-]);
-export const usHourly = [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 35, 38, 40, 45, 50];
+export const usSalaries = thousands([40, 50, 60, 75, 80, 100, 120, 150]);
+export const usHourly = [15, 20, 25];
 
-export const auSalaries = thousands([
-  45, 48, 50, 52, 55, 58, 60, 62, 65, 68, 70, 72, 75, 78, 80, 85, 88, 90, 95, 100, 110, 120, 130, 140, 150, 160, 180, 200,
-  250,
-]);
+export const auSalaries = thousands([60, 70, 80, 90, 100, 120, 150, 180]);
 
 /** Paid hours a year used to turn an hourly rate into a salary. */
 export const HOURS_A_YEAR = { uk: 37.5 * 52, us: 40 * 52, au: 38 * 52 };

@@ -132,9 +132,9 @@ Never change `published` to make an old story look new.
 Listings arrive and expire by themselves.
 
 - Daily: the health check covers the feed.
-- Weekly: open `toolfolio.page/jobs`, three job pages and two role pages. Text readable, Apply works.
+- Weekly: open `toolfolio.page/jobs` and two role pages. Titles and Apply open the original posting.
 - Monthly: add one career article in `02-jobs/data/career.ts`, or improve the introduction of one role page in
-  `02-jobs/data/hubs.ts`. Individual job ads stay out of search on purpose.
+  `02-jobs/data/hubs.ts`. Rolepaper has no page per job and never copies ad text.
 
 ## 7. AI tools (Kiln)
 
@@ -182,8 +182,8 @@ and publish only after a yes. A new tax year also changes names and titles.
 
 ## 10. Every month
 
-- Salary pages: add more amounts only when at least 70% of the existing ones are indexed
-  (`00-hub/lib/salaries.ts`, with the owner's yes).
+- Salary pages: add more amounts only when AdSense has approved the site and at least 70% of the existing ones
+  are indexed (`00-hub/lib/salaries.ts` and the redirect list in `00-hub/next.config.ts`, with the owner's yes).
 - Check the privacy, disclosure, About and news policy pages still describe what happens.
 - Send the monthly report.
 

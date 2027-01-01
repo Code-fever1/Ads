@@ -9,7 +9,6 @@ export type Job = {
   employmentType: string;
   salary: string;
   excerpt: string;
-  description: string;
   applyUrl: string;
   source: JobSource;
   sourceLabel: string;
@@ -19,7 +18,7 @@ export type Job = {
   tags: string[];
 };
 
-/** Fields the live board actually renders. Descriptions stay on the job page only. */
+/** Fields the live board actually renders. */
 export type BoardJob = Pick<
   Job,
   | "id"

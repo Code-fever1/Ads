@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { BoardJob } from "@/lib/types";
 import { matchesHub } from "@/lib/match";
@@ -289,9 +288,9 @@ export function JobsBoard({
                     </button>
                   </div>
 
-                  <Link className="job-card-title" href={`/job/${job.id}`}>
+                  <a className="job-card-title" href={job.applyUrl} rel="noopener noreferrer" target="_blank">
                     {job.title}
-                  </Link>
+                  </a>
                   <p className="job-card-co">{job.company}</p>
                   <p className="job-card-pay">{job.salary}</p>
 
@@ -300,9 +299,6 @@ export function JobsBoard({
                       {job.sourceLabel}
                     </a>
                     <div className="card-btn-cluster">
-                      <Link href={`/job/${job.id}`} className="view-detail-btn">
-                        Details →
-                      </Link>
                       <a className="stamp small" href={job.applyUrl} rel="noopener noreferrer" target="_blank">
                         Apply ↗
                       </a>
@@ -347,9 +343,9 @@ export function JobsBoard({
                         <time dateTime={job.postedAt}>{shortDate(job.postedAt)}</time>
                       </td>
                       <td>
-                        <Link href={`/job/${job.id}`} className="table-role-link">
+                        <a href={job.applyUrl} className="table-role-link" rel="noopener noreferrer" target="_blank">
                           {job.title}
-                        </Link>
+                        </a>
                       </td>
                       <td className="cell-company">{job.company}</td>
                       <td>{whereLabel(job)}</td>
