@@ -1,0 +1,59 @@
+{
+ "title": "Unfair dismissal protection now starts after six months in a job",
+ "description": "From 1 January 2027 workers in England, Scotland and Wales need six months' service, not two years, to claim ordinary unfair dismissal.",
+ "published": "2027-01-01T06:55:00Z",
+ "category": "jobs",
+ "region": "uk",
+ "keyPoints": [
+  "From 1 January 2027, ordinary unfair dismissal protection needs six months' service instead of two years.",
+  "The right to request written reasons for dismissal also drops from two years to six months.",
+  "The cap on compensatory awards at employment tribunal is removed from the same date.",
+  "The changes apply in England, Scotland and Wales, not Northern Ireland."
+ ],
+ "body": [
+  {
+   "p": "Workers in England, Scotland and Wales gain protection against ordinary unfair dismissal much earlier in a job from today, 1 January 2027. The qualifying period falls from two years' service to six months under the Employment Rights Act 2025, for dismissals taking effect from 1 January 2027. Dismissals that took effect before today still use the old two-year rule."
+  },
+  {
+   "p": "In practice, anyone who already has six months' service today is covered straight away. Someone who started a job on 1 July 2026 reaches six months around the turn of the year, while a person who started in October 2026 will qualify during spring 2027, roughly eighteen months sooner than under the old rules. The same six-month threshold now applies to requesting written reasons for a dismissal, and the qualifying period for dismissal over spent convictions is removed altogether."
+  },
+  {
+   "h2": "What it means for you"
+  },
+  {
+   "p": "Employers can still dismiss people for legitimate reasons such as poor performance, but once an employee passes six months they need the decision to be fair and reached through a suitable fair process. The government guidance specifically warns employers to think about how contractual probation periods work alongside a six-month qualifying period, so probation reviews may happen earlier or be documented more carefully."
+  },
+  {
+   "list": [
+    "Before 1 January 2027: two years' service needed for ordinary unfair dismissal claims",
+    "From 1 January 2027: six months' service needed",
+    "Written reasons for dismissal: also six months, down from two years",
+    "Compensatory award cap: removed; awards still based on actual and projected losses",
+    "Northern Ireland: not covered, as unfair dismissal law there is devolved"
+   ]
+  },
+  {
+   "p": "The second big change is money. The statutory cap on the compensatory award a tribunal can make in unfair dismissal cases is removed from 1 January 2027. Awards are still calculated from the claimant's actual and projected losses, and the government notes most awards are already well below the old cap, so the change matters most for higher earners who lose a well-paid job and take a long time to replace the income."
+  },
+  {
+   "h2": "What to do"
+  },
+  {
+   "p": "If you are in your first two years in a job, note the date you reach six months' service: that is now the point your ordinary unfair dismissal protection starts. Keep your contract, probation letters and any performance feedback. Existing day-one protections, such as against discrimination and automatically unfair dismissal, are unchanged. If you are dismissed, check the effective date of termination first, because that decides whether the six-month or two-year rule applies to you."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Business.gov.uk: Unfair dismissal rights guidance for employers",
+   "url": "https://www.business.gov.uk/campaign/employment-changes/employers/unfair-dismissal-rights/"
+  },
+  {
+   "name": "GOV.UK: Plan to Make Work Pay and Employment Rights Act timeline update",
+   "url": "https://www.gov.uk/government/publications/implementing-the-plan-to-make-work-pay-and-employment-rights-act/plan-to-make-work-pay-and-employment-rights-act-timeline-update"
+  }
+ ],
+ "related": [
+  "/jobs",
+  "/tools/uk-take-home-pay-calculator"
+ ]
+}

@@ -15,15 +15,25 @@
   ],
   "pricing": "freemium",
   "hasFreeTier": true,
-  "freeTierNote": "Copilot app free at free limits.",
+  "freeTierNote": "Copilot app is free at free usage limits; paid Microsoft 365 plans raise Copilot usage.",
   "pricingTiers": [
     {
+      "name": "Microsoft 365 Personal",
+      "priceUsdPerMonth": 9.99,
+      "note": "Or $99.99/yr; Copilot chat with higher usage than free, 1 person"
+    },
+    {
+      "name": "Microsoft 365 Family",
+      "priceUsdPerMonth": 12.99,
+      "note": "Or $129.99/yr; 1 to 6 people, AI for subscription owner only"
+    },
+    {
       "name": "Microsoft 365 Premium",
-      "priceUsdPerMonth": null,
-      "note": "Check official pricing"
+      "priceUsdPerMonth": 19.99,
+      "note": "Or $199.99/yr; extensive Copilot usage and agentic AI features, AI for owner only"
     }
   ],
-  "priceBand": "Free Copilot app; paid Microsoft 365 Premium — check official pricing",
+  "priceBand": "Free Copilot app; Microsoft 365 Personal $9.99/mo, Premium $19.99/mo",
   "bestFor": "Teams already paying for Word, Excel, Outlook, and Teams",
   "skipIf": "You do not live in Microsoft 365 and do not want another consumer chatbot",
   "keyFeatures": [
@@ -35,7 +45,7 @@
     "Confusing product & SKU naming",
     "Excel quality depends heavily on clean tables"
   ],
-  "lastVerified": "2026-11-25",
+  "lastVerified": "2027-01-01",
   "verifiedBy": "Kiln editorial",
   "status": "active",
   "summary": "Two products sharing a name: a free consumer assistant, and a paid Office copilot. Do not mix the pricing pages.",

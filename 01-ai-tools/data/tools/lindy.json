@@ -14,15 +14,25 @@
   ],
   "pricing": "free-trial",
   "hasFreeTier": false,
-  "freeTierNote": "No permanent free tier — 7-day trial credits (check official pricing).",
+  "freeTierNote": "No permanent free tier; teammates joining through Slack get a 7-day free trial, direct signups are billed right away.",
   "pricingTiers": [
     {
-      "name": "Team",
-      "priceUsdPerMonth": null,
-      "note": "Check official pricing"
+      "name": "Plus",
+      "priceUsdPerMonth": 29.99,
+      "note": "Per user/mo; 3,000 credits/user/mo, pooled across the team"
+    },
+    {
+      "name": "Pro",
+      "priceUsdPerMonth": 99.99,
+      "note": "Per user/mo; 15,000 credits/user/mo"
+    },
+    {
+      "name": "Max",
+      "priceUsdPerMonth": 199.99,
+      "note": "Per user/mo; 35,000 credits/user/mo"
     }
   ],
-  "priceBand": "7-day trial; Team — check official pricing",
+  "priceBand": "7-day Slack trial; Plus $29.99/user/mo, Pro $99.99, Max $199.99",
   "bestFor": "Hosted “AI employees” for email and CRM busywork",
   "skipIf": "You need transparent, versioned workflows you can diff in git",
   "keyFeatures": [
@@ -34,7 +44,7 @@
     "Opaque execution graph compared with n8n",
     "Requires careful permission scoping on email/CRM access"
   ],
-  "lastVerified": "2026-11-25",
+  "lastVerified": "2027-01-01",
   "verifiedBy": "Kiln editorial",
   "status": "active",
   "summary": "A no-code agent platform. Convenient. Opaque compared with n8n.",

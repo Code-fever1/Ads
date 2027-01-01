@@ -14,15 +14,30 @@
   ],
   "pricing": "freemium",
   "hasFreeTier": true,
-  "freeTierNote": "Free monthly watermarked 720p credits — check official limits.",
+  "freeTierNote": "Basic is free; official comparison lists no monthly credits, no commercial use and no watermark removal on Basic.",
   "pricingTiers": [
     {
       "name": "Standard",
-      "priceUsdPerMonth": null,
-      "note": "Check official pricing"
+      "priceUsdPerMonth": 8.8,
+      "note": "Renewal price after first-purchase offer; 660 credits/mo, commercial use"
+    },
+    {
+      "name": "Pro",
+      "priceUsdPerMonth": 32.56,
+      "note": "Renewal price after first-purchase offer; 3,000 credits/mo"
+    },
+    {
+      "name": "Premier (18,000 credits)",
+      "priceUsdPerMonth": 181.99,
+      "note": "Renewal price after first-purchase offer; 18,000 credits/mo, other credit sizes offered"
+    },
+    {
+      "name": "Ultra+",
+      "priceUsdPerMonth": 544.99,
+      "note": "Renewal price after first-purchase offer; 57,000 credits/mo"
     }
   ],
-  "priceBand": "Free watermarked credits; Standard — check official pricing",
+  "priceBand": "Free Basic; Standard $8.80/mo, Pro $32.56/mo, Premier from $181.99/mo at 18,000 credits",
   "bestFor": "People chasing the current “best motion” demo and willing to use a separate vendor",
   "skipIf": "You need Adobe-shaped procurement or US-only data residency",
   "keyFeatures": [
@@ -34,7 +49,7 @@
     "Thinner editing suite than Runway",
     "Check data-residency and commercial terms for client footage"
   ],
-  "lastVerified": "2026-11-25",
+  "lastVerified": "2027-01-01",
   "verifiedBy": "Kiln editorial",
   "status": "active",
   "summary": "A fast-moving video model with loud demos. Treat region, terms, and credit math as first-class.",

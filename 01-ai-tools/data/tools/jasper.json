@@ -14,15 +14,20 @@
   ],
   "pricing": "paid",
   "hasFreeTier": false,
-  "freeTierNote": "",
+  "freeTierNote": "No free plan; 7-day free trial of Pro on the official pricing page.",
   "pricingTiers": [
     {
       "name": "Pro (1 seat)",
       "priceUsdPerMonth": 69,
-      "note": "$69/mo monthly, or $59/mo billed annually"
+      "note": "$69/mo billed monthly, or $59/mo billed yearly; 1 seat, 2 Brand Voices"
+    },
+    {
+      "name": "Business",
+      "priceUsdPerMonth": null,
+      "note": "Custom pricing, 12-month commitment"
     }
   ],
-  "priceBand": "No free tier; Pro $69/mo ($59/mo annual) (Nov 2026)",
+  "priceBand": "No free tier; Pro $69/mo ($59/mo billed yearly), Business custom",
   "bestFor": "Marketing teams that want brand voices, templates, and seats, not a single chat box",
   "skipIf": "You are a solo blogger. ChatGPT plus a style guide is cheaper.",
   "keyFeatures": [
@@ -34,7 +39,7 @@
     "Overpriced for solo bloggers vs ChatGPT or Claude",
     "Requires clear team workflow to justify B2B pricing"
   ],
-  "lastVerified": "2026-11-25",
+  "lastVerified": "2027-01-01",
   "verifiedBy": "Kiln editorial",
   "status": "active",
   "summary": "A content platform with AI inside. Priced like B2B software because that is what it is.",

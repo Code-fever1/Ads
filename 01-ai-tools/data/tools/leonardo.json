@@ -14,15 +14,25 @@
   ],
   "pricing": "freemium",
   "hasFreeTier": true,
-  "freeTierNote": "Free daily Fast Tokens — check official limits.",
+  "freeTierNote": "Free plan: 150 Fast Tokens a day, public creations, Auto model access only.",
   "pricingTiers": [
     {
       "name": "Essential",
-      "priceUsdPerMonth": null,
-      "note": "Check official pricing"
+      "priceUsdPerMonth": 12,
+      "note": "Ex. tax; 8,500 Fast Tokens/mo, 80+ models, private creations"
+    },
+    {
+      "name": "Premium",
+      "priceUsdPerMonth": 30,
+      "note": "Ex. tax; 25,000 Fast Tokens/mo, unlimited relaxed image generation on selected models"
+    },
+    {
+      "name": "Ultimate",
+      "priceUsdPerMonth": 60,
+      "note": "Ex. tax; 60,000 Fast Tokens/mo, unlimited relaxed image and video on selected models"
     }
   ],
-  "priceBand": "Free daily tokens; Essential — check official pricing",
+  "priceBand": "Free 150 tokens/day; Essential $12/mo, Premium $30/mo, Ultimate $60/mo ex. tax",
   "bestFor": "Game-adjacent concept art and people who want a web UI on top of multiple models",
   "skipIf": "You already live in Midjourney and do not need a second subscription",
   "keyFeatures": [
@@ -34,7 +44,7 @@
     "Output consistency varies across selected models",
     "Weaker commercial IP story than Adobe Firefly"
   ],
-  "lastVerified": "2026-11-25",
+  "lastVerified": "2027-01-01",
   "verifiedBy": "Kiln editorial",
   "status": "active",
   "summary": "A web studio with model choice and a real free token bucket. Quality depends on which model you pick that day.",

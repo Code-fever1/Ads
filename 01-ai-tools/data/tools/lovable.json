@@ -15,15 +15,20 @@
   ],
   "pricing": "freemium",
   "hasFreeTier": true,
-  "freeTierNote": "Daily build credits on free tier — check official limits.",
+  "freeTierNote": "Free plan: 5 daily build credits, capped at 30 a month, plus daily chat allowance.",
   "pricingTiers": [
     {
-      "name": "Pro",
-      "priceUsdPerMonth": null,
-      "note": "Check official pricing"
+      "name": "Pro (100 credits)",
+      "priceUsdPerMonth": 25,
+      "note": "100 credits/mo plus 5 daily build credits; $250/yr billed annually, higher credit tiers up to 10,000/mo"
+    },
+    {
+      "name": "Business (100 credits)",
+      "priceUsdPerMonth": 50,
+      "note": "100 credits/mo plus 5 daily build credits; $500/yr billed annually, higher credit tiers up to 10,000/mo"
     }
   ],
-  "priceBand": "Free tier; Pro — check official pricing",
+  "priceBand": "Free tier; Pro from $25/mo, Business from $50/mo for 100 credits",
   "bestFor": "Non-engineers who need a working web app mock that can become a repo",
   "skipIf": "You are already fast in a real IDE",
   "keyFeatures": [
@@ -35,7 +40,7 @@
     "Free message cap throttles exploration quickly",
     "Generated apps require tests and cleanup before production"
   ],
-  "lastVerified": "2026-11-25",
+  "lastVerified": "2027-01-01",
   "verifiedBy": "Kiln editorial",
   "status": "active",
   "summary": "Chat-to-app for people who do not want to name a folder. Engineers outgrow it. Founders use it to see the idea.",
