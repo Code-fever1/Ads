@@ -1,1 +1,38 @@
-[]
+[
+ {
+  "date": "2027-01-02",
+  "type": "price",
+  "provider": "google",
+  "id": "gemini-3.6-flash",
+  "input": 1.5,
+  "output": 7.5,
+  "was": {
+   "input": 0.75,
+   "output": 3.75
+  }
+ },
+ {
+  "date": "2027-01-02",
+  "type": "price",
+  "provider": "google",
+  "id": "gemini-3.7-flash",
+  "input": 1.5,
+  "output": 7.5,
+  "was": {
+   "input": 0.75,
+   "output": 3.75
+  }
+ },
+ {
+  "date": "2027-01-02",
+  "type": "price",
+  "provider": "google",
+  "id": "gemini-3.8-flash",
+  "input": 1.5,
+  "output": 7.5,
+  "was": {
+   "input": 0.75,
+   "output": 3.75
+  }
+ }
+]

@@ -1,5 +1,5 @@
 {
- "updatedOn": "2026-12-28",
+ "updatedOn": "2027-01-02",
  "models": [
   {
    "provider": "anthropic",
@@ -367,9 +367,9 @@
   {
    "provider": "google",
    "id": "gemini-3.6-flash",
-   "input": 0.75,
-   "output": 3.75,
-   "cached": 0.075,
+   "input": 1.5,
+   "output": 7.5,
+   "cached": 0.15,
    "context": 1048576,
    "maxOutput": 65536,
    "retires": null,
@@ -378,9 +378,9 @@
   {
    "provider": "google",
    "id": "gemini-3.7-flash",
-   "input": 0.75,
-   "output": 3.75,
-   "cached": 0.075,
+   "input": 1.5,
+   "output": 7.5,
+   "cached": 0.15,
    "context": 1048576,
    "maxOutput": 65536,
    "retires": null,
@@ -389,9 +389,9 @@
   {
    "provider": "google",
    "id": "gemini-3.8-flash",
-   "input": 0.75,
-   "output": 3.75,
-   "cached": 0.075,
+   "input": 1.5,
+   "output": 7.5,
+   "cached": 0.15,
    "context": 1048576,
    "maxOutput": 65536,
    "retires": null,
